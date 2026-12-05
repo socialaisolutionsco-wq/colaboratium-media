@@ -1,5 +1,5 @@
 {
- "nota": "Calendario de reels de @colaboratium. Tres por día a las 09:00, 14:00 y 19:00 (hora de Argentina). Cada reel se carga en n8n el mismo día, antes de su hora (máximo 24 h antes).",
+ "nota": "Calendario de reels de @colaboratium. Desde el 5 de diciembre de 2026: tres por día a las 10:00, 15:00 y 20:00 (hora de Argentina). Cada reel se carga en n8n el mismo día, antes de su hora (máximo 24 h antes). Los reels producidos y todavía sin fecha están en reels/pendientes.json.",
  "reels": [
   {
    "n": 11,
@@ -268,6 +268,76 @@
    "portada": "reels/reel62_dos_coma_dos_portada.jpg",
    "texto": "En octubre, tu plata perdió valor sin que hicieras nada. 2,2 %. Parece poco.\n\nFue la suba de precios más alta desde abril. Y la inflación no se suma: se acumula. Cada mes sube sobre lo que ya subió.\nEn diez meses, los precios subieron 26,3 %. En un año, 33,1 %. Lo que en diciembre costaba $100.000 hoy cuesta más de $126.000.\nLa inflación no te saca billetes. Te saca lo que podés comprar con ellos.\n\n¿Y vos, qué hacés con la plata que no gastás?\n\nFuente: INDEC, índice de precios al consumidor de octubre de 2026.\n\n#Inflacion #Indec #Precios #EducacionFinanciera #FinanzasPersonales #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión.",
    "publicado": "https://www.instagram.com/reel/Df5y9eLhabn/"
+  },
+  {
+   "n": "73",
+   "fecha_publicacion": "2026-12-05T10:00:00-03:00",
+   "video": "reels/reel73_doce_bancos.mp4",
+   "portada": "reels/reel73_doce_bancos_portada.jpg",
+   "texto": "Esta semana, una empresa argentina consiguió 1.700 millones de dólares prestados. Y no se los prestó un banco: se los prestaron doce.\n\nSe llama préstamo sindicado: cada banco pone una parte, y así nadie arriesga todo en un solo préstamo. Lo firmó YPF, es el crédito más grande que tomó una empresa argentina y vence en 2032.\nRepartir el riesgo entre muchos no lo inventaron los gigantes. Es la misma idea de los préstamos entre personas.\n\n¿Y vos, pondrías todos los huevos en la misma canasta?\n\nFuente: comunicado de YPF del 3 de diciembre de 2026.\n\n#Prestamos #PrestamosEntrePersonas #Economia #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión."
+  },
+  {
+   "n": "72",
+   "fecha_publicacion": "2026-12-05T15:00:00-03:00",
+   "video": "reels/reel72_riesgo_pais.mp4",
+   "portada": "reels/reel72_riesgo_pais_portada.jpg",
+   "texto": "Esta semana, un número se movió 61 puntos en un día. Y los mercados respiraron.\n\nEs el riesgo país. El lunes había pasado los 1.000 puntos y el viernes cerró en 923. No lo decide el gobierno: lo calcula un banco, el JP Morgan. Mide cuánto más hay que pagarle a alguien para que le preste a la Argentina: cada 100 puntos son un 1 % más de interés.\nNo mide petróleo ni soja. Mide confianza. Y la confianza tiene precio.\n\n¿Y vos, cuánto vale tu palabra cuando pedís prestado?\n\nFuente: índice de riesgo país de JP Morgan, cierre del 4 de diciembre de 2026 (vía Infobae).\n\n#RiesgoPais #Economia #Confianza #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión."
+  },
+  {
+   "n": "64",
+   "fecha_publicacion": "2026-12-05T20:00:00-03:00",
+   "video": "reels/reel64_ia_paga_sola.mp4",
+   "portada": "reels/reel64_ia_paga_sola_portada.jpg",
+   "texto": "Una inteligencia artificial pidió nueve pizzas. Y las pagó ella sola.\n\nPasó en el Reino Unido, a fines de noviembre: nadie sacó la tarjeta. Primero las máquinas te recomendaban qué comprar. Después empezaron a comparar precios. Ahora ya pagan: una billetera nueva deja que un agente compre con tu tarjeta, pero cada pago lo aprobás vos, con tu huella o tu cara.\nLa plata puede moverse sola. La confianza, no.\n\n¿Y vos, le darías tu tarjeta a una máquina?\n\nFuente: The Guardian (27 de noviembre de 2026, citado por Mundiario) y lanzamiento de ChatGPT Wallet (noviembre de 2026).\n\n#InteligenciaArtificial #Pagos #Fintech #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión."
+  },
+  {
+   "n": "66",
+   "fecha_publicacion": "2026-12-06T10:00:00-03:00",
+   "video": "reels/reel66_aguinaldo_gastado.mp4",
+   "portada": "reels/reel66_aguinaldo_gastado_portada.jpg",
+   "texto": "El aguinaldo de uno de cada cuatro argentinos ya está gastado. Y todavía no lo cobraron.\n\nSe paga hasta el 18 de diciembre, pero una encuesta a más de 3.600 personas preguntó en qué se va a ir. Primero, deudas: 26 %. Tarjetas, préstamos, cuotas atrasadas. Segundo, vacaciones: 23 %. Recién después, invertir: 15,5 % en acciones y 10 % en dólares.\nMedio sueldo extra que, para muchos, llega tarde: ya se lo debían a alguien.\n\n¿Y vos, el tuyo ya tiene dueño?\n\nFuente: relevamiento de Focus Market sobre 3.603 casos (diciembre de 2026).\n\n#Aguinaldo #Deudas #FinanzasPersonales #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión."
+  },
+  {
+   "n": "65",
+   "fecha_publicacion": "2026-12-06T15:00:00-03:00",
+   "video": "reels/reel65_bitcoin_noviembre.mp4",
+   "portada": "reels/reel65_bitcoin_noviembre_portada.jpg",
+   "texto": "En un solo mes, se esfumaron 350.000 millones de dólares. No los robó nadie.\n\nEra lo que valía bitcoin, hasta noviembre. Cayó 23 %: su peor mes desde junio de 2022. De los fondos que lo compran en Estados Unidos salieron 6.200 millones de dólares, un récord. Y nadie lo decidió: no hay un banco central detrás, el precio es lo que la gente cree que vale.\nCuando esa confianza se mueve, el precio se mueve con ella.\n\n¿Y vos, sabés qué respalda lo que tenés ahorrado?\n\nFuente: La República e iProUP, 1 de diciembre de 2026.\n\n#Bitcoin #Cripto #Ahorro #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión."
+  },
+  {
+   "n": "67",
+   "fecha_publicacion": "2026-12-06T20:00:00-03:00",
+   "video": "reels/reel67_colchon_268.mp4",
+   "portada": "reels/reel67_colchon_268_portada.jpg",
+   "texto": "Los argentinos tienen guardados 268.000 millones de dólares donde nadie los ve.\n\nEn colchones, cajas de seguridad y cuentas afuera. El dato es oficial: lo midió el INDEC. En un año, esa montaña creció 14.000 millones más. El blanqueo de 2024 sacó a la luz apenas el 8 %. Y esa plata no está perdida: está quieta. No le presta a nadie, no financia nada.\nNo es falta de plata. Es falta de confianza.\n\n¿Y vos, qué necesitarías para sacar la tuya del colchón?\n\nFuente: INDEC, posición de inversión internacional del 2.º trimestre de 2026 (vía El Economista).\n\n#Dolares #Ahorro #Confianza #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión."
+  },
+  {
+   "n": "70",
+   "fecha_publicacion": "2026-12-07T10:00:00-03:00",
+   "video": "reels/reel70_antifraude_diciembre.mp4",
+   "portada": "reels/reel70_antifraude_diciembre_portada.jpg",
+   "texto": "Desde el 1 de diciembre, tu banco está obligado a vigilar tus transferencias.\n\nNo es una promo: es una norma nueva del Banco Central. Todos los bancos tienen que tener un programa contra el fraude funcionando. Cada persona va a tener un puntaje de riesgo, para frenar a tiempo las cuentas sospechosas. Y las billeteras virtuales se suman por etapas, hasta septiembre de 2027.\nOjo: la norma no dice que te devuelvan la plata. Dice que tienen que cuidarla mejor.\n\n¿Y vos, confiás en cualquiera que te pasa un alias?\n\nFuente: Banco Central, Comunicaciones A 8471 y A 8473 (vigentes para los bancos desde el 1 de diciembre de 2026).\n\n#Estafas #Transferencias #SeguridadBancaria #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión."
+  },
+  {
+   "n": "68",
+   "fecha_publicacion": "2026-12-07T15:00:00-03:00",
+   "video": "reels/reel68_bancos_prestan_menos.mp4",
+   "portada": "reels/reel68_bancos_prestan_menos_portada.jpg",
+   "texto": "Los bancos argentinos nunca tuvieron tantos depósitos. Y cada vez prestan menos.\n\nParece un error. No lo es. En octubre el crédito volvió a caer: 1,1 %, seis meses seguidos para abajo. Hay más de 16.000 millones de dólares guardados en el sistema, sin prestar. Lo único que crece es el crédito hipotecario.\nLa plata está. Lo que falta es confianza para prestarla.\n\n¿Y vos, a quién le prestarías?\n\nFuente: iProUP con datos del Banco Central (6 de noviembre de 2026).\n\n#Bancos #Credito #Prestamos #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión."
+  },
+  {
+   "n": "71",
+   "fecha_publicacion": "2026-12-07T20:00:00-03:00",
+   "video": "reels/reel71_hipotecas_caen.mp4",
+   "portada": "reels/reel71_hipotecas_caen_portada.jpg",
+   "texto": "En diez meses, en toda la Argentina, se dieron menos de 24.000 créditos para comprar una casa.\n\nEn un país de más de 46 millones de personas. Son casi 40 % menos que el año pasado. En octubre fueron poco más de 3.200, en todo el país. Y aun así, 2026 va camino a ser el sexto mejor año del siglo.\nAsí de difícil es conseguir que alguien te preste a veinte años.\n\n¿Y vos, conocés a alguien que esté pagando una hipoteca?\n\nFuente: Monitor de Crédito Hipotecario de la Fundación Tejido Urbano (noviembre de 2026).\n\n#CreditoHipotecario #Vivienda #Prestamos #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión."
+  },
+  {
+   "n": "69",
+   "fecha_publicacion": "2026-12-08T10:00:00-03:00",
+   "video": "reels/reel69_la_mora_bajo.mp4",
+   "portada": "reels/reel69_la_mora_bajo_portada.jpg",
+   "texto": "La mora de las familias argentinas bajó. Pero no porque la gente pagó.\n\nLa noticia es de noviembre, y tiene letra chica. Muchas deudas no se cancelaron: se refinanciaron. Más plazo, cuota nueva. Hoy casi 4 de cada 100 pesos prestados a los hogares son deuda refinanciada: casi cuatro veces el promedio de los últimos diez años.\nRefinanciar no es pagar. Es comprar tiempo. Y el tiempo también cuesta.\n\n¿Y vos, sabés cuánto pagás de verdad por tu cuota?\n\nFuente: UNO Santa Fe con datos del sistema financiero (21 de noviembre de 2026).\n\n#Deudas #Mora #Prestamos #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión."
   }
  ]
 }

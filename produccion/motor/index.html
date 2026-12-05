@@ -1,0 +1,58 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Motor de reels · Colaboratium</title>
+<style>
+@font-face{font-family:Anton;src:url(fonts/Anton-Regular.ttf)}
+@font-face{font-family:"DM Sans";src:url("fonts/DMSans[opsz,wght].ttf");font-weight:100 1000}
+@font-face{font-family:"Anonymous Pro";src:url(fonts/AnonymousPro-Regular.ttf);font-weight:400}
+@font-face{font-family:"Anonymous Pro";src:url(fonts/AnonymousPro-Bold.ttf);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#ui,#fin{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 52%,rgba(0,0,0,.5) 100%)}
+#top{position:absolute;left:0;top:0;width:100%;height:470px;background:linear-gradient(to bottom,rgba(9,7,4,.94) 0%,rgba(9,7,4,.86) 52%,rgba(9,7,4,.45) 80%,rgba(9,7,4,0) 100%)}
+#brand{position:absolute;left:62px;top:96px;display:flex;align-items:center;gap:18px;color:#c9a75a;font:400 23px "Anonymous Pro";letter-spacing:.3em}
+#brand img{height:46px}
+#cap{position:absolute;left:50px;right:50px;top:190px;text-align:center;font:700 60px/1.36 "DM Sans";color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.7)}
+#cap .w{opacity:.3;filter:blur(1.2px);padding:2px 10px;border-radius:12px;display:inline-block}
+#cap .w.on{opacity:1;filter:none}
+#cap .w.k.on{background:#dcb65c;color:#1b1407;text-shadow:none;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+#tag{position:absolute;left:62px;top:486px;background:rgba(14,11,6,.84);border:2px solid #a28444;border-radius:8px;padding:11px 20px 9px;font:700 27px "Anonymous Pro";letter-spacing:.2em;color:#f1dba0;text-transform:uppercase;white-space:nowrap}
+#tit{position:absolute;left:0;width:100%;text-align:center;font:400 108px/1.08 Anton;text-transform:uppercase;letter-spacing:.01em;text-shadow:0 6px 34px rgba(0,0,0,.9),0 2px 6px rgba(0,0,0,.9)}
+#tit div{white-space:nowrap;display:inline-block;transform-origin:50% 60%}
+#t1{color:#fff}#t2{color:#e8c36d}
+#big{position:absolute;left:0;width:100%;text-align:center;transform-origin:50% 50%}
+#b1{font:400 200px/1 Anton;color:#e8c36d;white-space:nowrap;display:inline-block;text-shadow:0 8px 40px rgba(0,0,0,.9),0 2px 8px rgba(0,0,0,.9)}
+#b2{margin:18px auto 0;display:table;background:rgba(14,11,6,.84);border:2px solid #a28444;border-radius:8px;padding:11px 20px 9px;font:700 28px "Anonymous Pro";letter-spacing:.18em;color:#f1dba0;text-transform:uppercase;white-space:nowrap}
+#b2:empty{display:none}
+#trk{position:absolute;left:0;top:1236px;width:100%;height:380px;background:linear-gradient(to bottom,rgba(9,7,4,0) 0%,rgba(9,7,4,.86) 22%,rgba(9,7,4,.86) 80%,rgba(9,7,4,0) 100%)}
+#trkt{position:absolute;left:78px;top:128px;font:700 23px "Anonymous Pro";letter-spacing:.24em;color:#d8c38c}
+#suma{position:absolute;left:78px;width:924px;top:62px;height:54px;background:#dcb65c;color:#1b1407;font:400 35px/56px Anton;text-align:center;letter-spacing:.03em;border-radius:8px;text-transform:uppercase;transform-origin:50% 50%}
+#trk .chips{position:absolute;left:78px;top:170px;width:924px;display:flex;align-items:center;justify-content:space-between}
+.chip{width:280px;height:150px;border:2px dashed rgba(255,255,255,.28);border-radius:14px;background:rgba(18,15,10,.78);position:relative;color:#e8c36d}
+.chip .q{position:absolute;inset:0;text-align:center;font:400 70px/146px Anton;color:rgba(255,255,255,.3)}
+.chip .in{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 12px}
+.chip .in svg{width:50px;height:50px}
+.chip .in span{font:700 22px/1.15 "Anonymous Pro";letter-spacing:.14em;text-transform:uppercase;text-align:center;color:#f3e6bf}
+.chip.on{border:2px solid #a28444;background:rgba(22,17,8,.92)}
+.chip.on .q{display:none}.chip.on .in{display:flex}
+.chip.act{border-color:#f0d184;box-shadow:0 0 26px rgba(232,195,109,.45)}
+.mas{font:700 30px "Anonymous Pro";color:rgba(232,195,109,.6)}
+#dip{position:absolute;inset:0;background:#000;opacity:0}
+#fin{display:none;background:radial-gradient(ellipse at 50% 36%,rgba(128,96,34,.34) 0%,rgba(40,30,12,.2) 30%,rgba(8,7,6,0) 56%),#080706}
+#fin img{position:absolute;left:200px;top:480px;width:680px}
+#fcap{position:absolute;left:62px;top:96px;font:700 44px "DM Sans";color:#fff}
+#f1{position:absolute;left:0;width:100%;top:952px;text-align:center;font:500 46px "DM Sans";color:#ece6d6}
+#f2{position:absolute;left:0;width:100%;top:1054px;display:flex;justify-content:center;align-items:center;gap:26px}
+#fbtn{font:700 35px "DM Sans";padding:15px 34px;border-radius:12px;border:2.5px solid #dcb65c;background:#dcb65c;color:#1b1407}
+#fbtn.on{background:transparent;color:#f0d184}
+#f2 span{font:400 34px "Anonymous Pro";color:#f2ecdc}
+#f3{position:absolute;left:0;width:100%;top:1200px;text-align:center;font:400 34px "DM Sans";color:#958e7c}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="ui"><div id="vig"></div><div id="top"></div><div id="brand"><img alt=""><span>COLABORATIUM</span></div><div id="cap"></div><div id="tag"></div>
+<div id="tit"><div id="t1"></div><br><div id="t2"></div></div><div id="big"><div id="b1"></div><div id="b2"></div></div>
+<div id="trk"><div id="suma"></div><div id="trkt"></div><div class="chips"></div></div><div id="dip"></div></div>
+<div id="fin"><div id="fcap">Seguinos</div><img alt=""><div id="f1">Préstamos entre personas</div><div id="f2"><div id="fbtn">Seguir</div><span>@colaboratium</span></div><div id="f3">Historias reales de plata y confianza.</div></div>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="motor.js"></script>
+</body></html>
