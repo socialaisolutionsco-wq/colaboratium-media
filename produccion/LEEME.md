@@ -4,12 +4,12 @@ Todo lo necesario para producir una tanda de reels 3D con la identidad de Colabo
 
 ## Qué es cada cosa
 
-- `motor/mundo.js`: los mundos 3D (ciudad, calle, mesa, bóveda, montaña de dólares, dormitorio, gráfico, barrio, plaza, servidores, yacimiento, ronda, teléfono, playa).
-- `motor/reels.js`: el guion visual de cada reel (una toma por segmento de locución, claves, títulos, números grandes).
+- `motor/mundo.js`: los mundos 3D (ciudad, calle, mesa, bóveda, montaña de dólares, dormitorio, gráfico, barrio, plaza, servidores, yacimiento, ronda, teléfono, playa). Objetos de la mesa: pizzas, teléfono, monedas, billetes, calendario, contrato, lupa, tarjeta, casa, canasta, pan dulce y botella.
+- `motor/reels.js`: el guion visual de cada reel (una toma por segmento de locución, claves, títulos, números grandes). En las pantallas del teléfono en manos (414x896), lo importante va por encima de y≈620: abajo lo tapan los pulgares y el rastreador de claves. Para el teléfono sobre la mesa, envolver la pantalla con `esc(...)`.
 - `motor/motor.js` + `motor/index.html`: cámara, subtítulos palabra por palabra, etiquetas, rastreador de claves y cierre con el logo.
 - `motor/render.mjs`: render por tomas (`node motor/render.mjs <n> --w 1080`); `--prueba` saca un cuadro por toma en `salida/reel<n>/hoja.jpg`.
 - `guiones.json`: locución de cada reel en 8 segmentos (0 gancho, 1 contexto, 2–4 "Primero/Segundo/Tercero", 5 remate, 6 pregunta, 7 "Seguinos.").
-- `extraer_v2.py`: saca el audio y los tiempos exactos por palabra de las filas de n8n guardadas en disco → `audio/reel<n>.mp3` y `alineacion.json`.
+- `extraer_v2.py`: saca el audio y los tiempos exactos por palabra de las filas de n8n guardadas en disco → `audio/reel<n>.mp3` y `alineacion.json`. Busca los resultados en `/tmp/claude-tool-results/` y en `~/.claude/projects/<proyecto>/<sesión>/tool-results/`.
 - `mezcla.py` + `armar.sh`: mezcla voz + cama musical + efectos y deja `../reels/<slug>.mp4` y `<slug>_portada.jpg`.
 
 ## Pasos de una tanda

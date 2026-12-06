@@ -2,7 +2,9 @@
 import json,base64,glob,os,re,subprocess
 os.makedirs('audio',exist_ok=True)
 G=json.load(open('guiones.json')); out=json.load(open('alineacion.json')) if os.path.exists('alineacion.json') else {}
-for f in sorted(glob.glob('/tmp/claude-tool-results/*/*get_data_table_rows*')):
+# Los resultados grandes quedan en /tmp/claude-tool-results/ o, según el entorno, en ~/.claude/projects/<proyecto>/<sesión>/tool-results/
+RUTAS=['/tmp/claude-tool-results/*/*get_data_table_rows*',os.path.expanduser('~/.claude/projects/*/*/tool-results/*get_data_table_rows*')]
+for f in sorted(x for r in RUTAS for x in glob.glob(r)):
     try: d=json.loads(open(f).read())
     except Exception: continue
     for r in d.get('rows',[]):

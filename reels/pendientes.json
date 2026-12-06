@@ -1,4 +1,95 @@
 {
  "nota": "Reels producidos y listos para subir, todavía sin fecha de publicación. La tarea diaria de producción agrega acá; para publicarlos hay que pasarlos a plan.json con fecha.",
- "reels": []
+ "reels": [
+  {
+   "n": "74",
+   "slug": "reel74_compra_ahora_paga_despues",
+   "video": "reels/reel74_compra_ahora_paga_despues.mp4",
+   "portada": "reels/reel74_compra_ahora_paga_despues_portada.jpg",
+   "texto": "En un solo día, Estados Unidos gastó 15.600 millones de dólares sin salir de casa.\n\nFue el Cyber Monday, a fines de noviembre: un récord, según Adobe. En la hora pico se gastaron 17,5 millones de dólares por minuto. Las visitas que llegan desde inteligencias artificiales casi se duplicaron (+91 %). Y el dato que nadie mira: 1.100 millones se pagaron con \"comprá ahora, pagá después\". Otro récord.\nUna parte de esa fiesta no se pagó. Se quedó debiendo.\n\n¿Y vos, cuántas cuotas tenés abiertas ahora mismo?\n\nFuente: Adobe Analytics, comunicado del 1 de diciembre de 2026.\n\n#CyberMonday #Cuotas #Credito #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión.",
+   "fuente": "Adobe Analytics, comunicado del 1 de diciembre de 2026 · https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record",
+   "fecha_produccion": "2026-12-06"
+  },
+  {
+   "n": "75",
+   "slug": "reel75_inquilinos_prestado",
+   "video": "reels/reel75_inquilinos_prestado.mp4",
+   "portada": "reels/reel75_inquilinos_prestado_portada.jpg",
+   "texto": "Casi 6 de cada 10 inquilinos pidieron plata prestada en el último año. Y no fue por gusto.\n\nLo dice la Encuesta Inquilina 2026, hecha en Buenos Aires y alrededores: el 59 % pidió prestado; un año antes era el 37 %. Más de la mitad (53 %) gasta en alquiler más de la mitad de lo que gana. Y de los que pidieron, 7 de cada 10 lo usaron para pagar el alquiler.\nPedir prestado para tener techo. Y solo 1 de cada 10 logra ahorrar.\n\n¿Y vos, a quién le pedirías para llegar al alquiler?\n\nFuente: Encuesta Inquilina 2026 de ACIJ, CELS, CEUR-CONICET, EIDAES-UNSAM e IEALC-UBA (vía elDiarioAR, 26 de noviembre de 2026).\n\n#Alquileres #Inquilinos #Deudas #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión.",
+   "fuente": "Encuesta Inquilina 2026 (ACIJ, CELS, CEUR-CONICET, EIDAES-UNSAM, IEALC-UBA; AMBA, 1.245 casos) vía elDiarioAR e Indymedia, 26 de noviembre de 2026 · https://www.eldiarioar.com/economia/inquilinos-crisis-endeudamiento-ahorro-contratos-vez-precarios_1_13695539.html",
+   "fecha_produccion": "2026-12-06"
+  },
+  {
+   "n": "76",
+   "slug": "reel76_canasta_navidena",
+   "video": "reels/reel76_canasta_navidena.mp4",
+   "portada": "reels/reel76_canasta_navidena_portada.jpg",
+   "texto": "Armar la mesa de Navidad este año cuesta 115.853 pesos.\n\nEs la canasta navideña que midió la consultora Focus Market: 21 % más que hace un año. Lo que más subió fue el brindis: un espumante, 55 %. Hubo una sorpresa: el pan dulce con chips de chocolate bajó 18 %. ¿Y cómo se paga? Casi 7 de cada 10 buscan promociones y descuentos; 14 de cada 100 eligen cuotas.\nLa Navidad dura una noche. Las cuotas, bastante más.\n\n¿Y vos, la pagás de contado o en cuotas?\n\nFuente: relevamiento de Focus Market (vía Bloomberg Línea, 4 de diciembre de 2026).\n\n#Navidad #CanastaNavidena #Cuotas #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión.",
+   "fuente": "Focus Market, canasta navideña y encuesta a 3.041 consumidores, vía Bloomberg Línea, 4 de diciembre de 2026 · https://www.bloomberglinea.com/latinoamerica/argentina/cuanto-cuesta-la-canasta-navidena-en-argentina-un-21-mas-que-en-2025-segun-focus-market/",
+   "fecha_produccion": "2026-12-06"
+  },
+  {
+   "n": "77",
+   "slug": "reel77_remesas_mexico",
+   "video": "reels/reel77_remesas_mexico.mp4",
+   "portada": "reels/reel77_remesas_mexico_portada.jpg",
+   "texto": "En un mes, México recibió más de 6.000 millones de dólares. Y no los mandó ningún banco.\n\nLos mandaron personas. Son remesas: plata que alguien gana lejos y manda a su familia. En octubre fueron 6.069 millones de dólares: un récord desde que hay registros, en 1993. Lo informó el Banco de México. Y casi todo viaja por transferencia electrónica: 99 de cada 100 dólares.\nPlata que va de una persona a otra. Eso también mueve un país.\n\n¿Y vos, alguna vez le mandaste plata a alguien?\n\nFuente: Banco de México, remesas de octubre de 2026 (vía La Jornada, 1 de diciembre de 2026).\n\n#Remesas #Mexico #Familia #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión.",
+   "fuente": "Banco de México, remesas de octubre de 2026, vía La Jornada (publicada en Termómetro en Línea, 1 de diciembre de 2026) · https://www.termometroenlinea.com.mx/vernoticiasN.php?artid=135535&cat=254",
+   "fecha_produccion": "2026-12-06"
+  },
+  {
+   "n": "78",
+   "slug": "reel78_robo_cripto",
+   "video": "reels/reel78_robo_cripto.mp4",
+   "portada": "reels/reel78_robo_cripto_portada.jpg",
+   "texto": "Les robaron 6.300 millones de dólares. Y hasta ahora recuperaron menos de 28.\n\nPasó en Binance, una plataforma de criptomonedas, el 29 de octubre. Es el robo más grande en la historia de las cripto. El FBI apuntó a un grupo de hackers de Corea del Norte. A principios de diciembre volvió la primera parte: casi 28 millones de dólares que estaban congelados.\nMenos de medio por ciento. La plata digital se va en segundos. Volver, vuelve de a poco.\n\n¿Y vos, sabés quién cuida tu plata?\n\nFuente: Korea JoongAng Daily, 3 de diciembre de 2026.\n\n#Cripto #Seguridad #Ciberdelito #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión.",
+   "fuente": "Korea JoongAng Daily, 3 de diciembre de 2026 · https://www.koreajoongangdaily.com/world/binance-claws-back-first-slice-of-63-billion-it-lost-in-north-korean-heistnbsp/13004718",
+   "fecha_produccion": "2026-12-06"
+  },
+  {
+   "n": "79",
+   "slug": "reel79_compraron_dolares",
+   "video": "reels/reel79_compraron_dolares.mp4",
+   "portada": "reels/reel79_compraron_dolares_portada.jpg",
+   "texto": "En un solo mes, 1,7 millones de argentinos compraron dólares.\n\nFue en octubre. El dato es del Banco Central y se conoció a fines de noviembre. Entre todos compraron más de 3.000 millones de dólares en billetes. Por cada persona que vendió, hubo dos que compraron. Y de toda esa plata, apenas 500 millones quedaron depositados en los bancos.\nNo es una corrida. Es un reflejo: cuando dudamos, compramos dólares. Y los guardamos.\n\n¿Y vos, en qué ahorrás cuando no sabés qué va a pasar?\n\nFuente: Banco Central, informe de Evolución del Mercado de Cambios y Balance Cambiario de octubre de 2026 (vía Infobae, 27 de noviembre de 2026).\n\n#Dolares #Ahorro #Confianza #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión.",
+   "fuente": "BCRA, Evolución del Mercado de Cambios y Balance Cambiario de octubre de 2026, vía Infobae, 27 de noviembre de 2026 · https://www.infobae.com/economia/2026/11/27/la-demanda-de-dolares-no-afloja-los-argentinos-compraron-mas-de-usd-3000-millones-en-octubre/",
+   "fecha_produccion": "2026-12-06"
+  },
+  {
+   "n": "80",
+   "slug": "reel80_a_quien_le_deben",
+   "video": "reels/reel80_a_quien_le_deben.mp4",
+   "portada": "reels/reel80_a_quien_le_deben_portada.jpg",
+   "texto": "La mitad de los hogares con chicos en la Argentina tiene deudas. Pero cambió a quién le deben.\n\nLo midió UNICEF, en 1.865 hogares. A la familia y a los amigos se les pide menos: bajó de 26 % a 17 %. La tarjeta de crédito se duplicó: de 16 % a 32 %. Las billeteras virtuales pasaron de 7 % a 18 %. Y 4 de cada 10 hogares endeudados pidieron para comprar comida.\nLa deuda ya no queda en familia. Ahora tiene tasa.\n\n¿Y vos, a quién le pedís primero: a un conocido o a una aplicación?\n\nFuente: Encuesta Rápida de UNICEF Argentina, décima edición (vía Infobae, 20 de noviembre de 2026).\n\n#Deudas #Familias #Credito #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión.",
+   "fuente": "UNICEF Argentina, Encuesta Rápida (10.ª edición, 1.865 hogares, septiembre de 2026), vía Infobae, 20 de noviembre de 2026 · https://www.infobae.com/politica/2026/11/20/unicef-argentina-advirtio-que-el-41-de-los-hogares-con-chicos-no-logra-cubrir-sus-gastos-corrientes/",
+   "fecha_produccion": "2026-12-06"
+  },
+  {
+   "n": "81",
+   "slug": "reel81_cajeros_sin_gente",
+   "video": "reels/reel81_cajeros_sin_gente.mp4",
+   "portada": "reels/reel81_cajeros_sin_gente_portada.jpg",
+   "texto": "En la Argentina, los cajeros automáticos se están quedando sin gente.\n\nNo es una sensación: lo dice el Banco Central. Las extracciones de efectivo cayeron 25 % en un año. En octubre hubo 121 millones de pagos con QR: 56 % más que un año atrás. Son casi 4 millones de pagos por día, apuntando el celular a un cuadradito.\nEl billete no desaparece. Pero cada vez más plata viaja sin que nadie la toque.\n\n¿Y vos, cuándo fue la última vez que pagaste en efectivo?\n\nFuente: Banco Central, Informe Mensual de Pagos Minoristas de octubre de 2026.\n\n#PagosDigitales #QR #Efectivo #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión.",
+   "fuente": "BCRA, Informe Mensual de Pagos Minoristas de octubre de 2026 · https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/informes/informe-mensual-pagos-minoristas-2026-10.pdf",
+   "fecha_produccion": "2026-12-06"
+  },
+  {
+   "n": "82",
+   "slug": "reel82_pymes_garante",
+   "video": "reels/reel82_pymes_garante.mp4",
+   "portada": "reels/reel82_pymes_garante_portada.jpg",
+   "texto": "Hace un año, una pyme argentina pagaba casi 50 % de tasa. Hoy, 27 %.\n\nEl dato es de octubre y sale del mercado de capitales: la tasa promedio en pesos fue 27,3 % anual, contra 49,5 % un año antes. En un mes hubo más de 33.000 operaciones. Casi todo es a corto plazo: 7 de cada 10, hasta 90 días. Y la clave: 8 de cada 10 pesos tuvieron un garante, una sociedad de garantía recíproca. Alguien que dice: si no paga, respondo yo.\nLa tasa bajó. Pero la puerta la abre lo de siempre: que alguien confíe en vos.\n\n¿Y vos, saldrías de garante de alguien?\n\nFuente: Índice de Financiamiento PyME de Veta Capital, con datos del Mercado Argentino de Valores, octubre de 2026 (vía Infobae, 24 de noviembre de 2026).\n\n#Pymes #Credito #Garantia #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión.",
+   "fuente": "Índice de Financiamiento PyME (Veta Capital, datos del MAV, octubre de 2026), vía Infobae, 24 de noviembre de 2026 · https://www.infobae.com/economia/2026/11/24/que-tasa-pagan-las-pymes-para-financiarse-en-el-mercado-de-capitales/",
+   "fecha_produccion": "2026-12-06"
+  },
+  {
+   "n": "83",
+   "slug": "reel83_pagos_por_segundo",
+   "video": "reels/reel83_pagos_por_segundo.mp4",
+   "portada": "reels/reel83_pagos_por_segundo_portada.jpg",
+   "texto": "En la India se hacen 9.500 pagos por segundo. Sin tarjeta y sin efectivo.\n\nEs un sistema que se llama UPI: plata que va de un celular a otro, al instante. En noviembre fueron casi 25.000 millones de pagos. Un récord: 824 millones por día. Son 21 % más que hace un año.\nNo lo hizo una sola empresa. Funciona porque cualquier cuenta le puede pagar a cualquier otra.\n\n¿Y vos, te imaginás un país entero pagando así?\n\nFuente: datos de NPCI de noviembre de 2026 (vía Business Today, 1 de diciembre de 2026).\n\n#PagosDigitales #India #Fintech #EducacionFinanciera #Colaboratium\n\nContenido informativo. No constituye recomendación de inversión.",
+   "fuente": "NPCI, datos de UPI de noviembre de 2026, vía Business Today, 1 de diciembre de 2026 · https://www.businesstoday.in/latest/trends/photo/upi-in-november-about-9500-payments-every-second-and-a-record-824-million-a-day-570538-2026-12-01",
+   "fecha_produccion": "2026-12-06"
+  }
+ ]
 }
