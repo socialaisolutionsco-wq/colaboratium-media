@@ -23,6 +23,7 @@ Todo lo necesario para producir una tanda de reels 3D con la identidad de Colabo
 5. `node motor/render.mjs <n> --prueba`, mirar `hoja.jpg` y corregir encuadres o brillos.
 6. `node motor/render.mjs <n> --w 1080` y `./armar.sh <n>`.
 7. Revisar cada video terminado (hoja de cuadros, duración 30–40 s, audio presente) antes de darlo por bueno.
+8. Calendario: los 3 mejores de la tanda van a `../reels/plan.json` (10:00, 15:00 y 20:00 del primer día libre, de pasado mañana en adelante); los otros 7, a `../reels/pendientes.json`. Los reels 74–93 (formato viejo) no se programan.
 
 ## Reglas de contenido
 

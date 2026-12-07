@@ -1,5 +1,5 @@
 {
- "nota": "Calendario de reels de @colaboratium. Desde el 5 de diciembre de 2026: tres por día a las 10:00, 15:00 y 20:00 (hora de Argentina). Cada reel se carga en n8n el mismo día, antes de su hora (máximo 24 h antes). Los reels producidos y todavía sin fecha están en reels/pendientes.json.",
+ "nota": "Calendario de reels de @colaboratium: hasta tres por día a las 10:00, 15:00 y 20:00 (hora de Argentina). Desde el 9 de diciembre de 2026 la tarea nocturna de producción agrega acá los 3 mejores reels de cada tanda (formato nuevo: sin rastreador de pasos, solo voz); el resto queda en reels/pendientes.json. Cada reel se carga en n8n el mismo día, antes de su hora (máximo 24 h antes).",
  "reels": [
   {
    "n": 11,
