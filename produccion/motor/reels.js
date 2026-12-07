@@ -287,5 +287,14 @@ export const REELS = {
   {seg: 3, set: 'mesa', o: {objetos: [{t: 'canasta', p: [-1.2, 0, 0]}, {t: 'botella', p: [2, 0, -.6], s: 1.0}, {t: 'monedas', p: [3.4, 0, 1.6], n: 3}]}, cam: {de: [-4, 9, 12], a: [0, 7.4, 10], mira: [0, 1.2, 0], fov: 40}, grande: {t: '−4,1 %', s: 'Alimentos y bebidas', c: '#ff8a5a', d: 3.6}},
   {seg: 4, set: 'mesa', o: {objetos: [{t: 'tarjeta', p: [-1.8, 0, .8], ry: .3, s: 1.4}, {t: 'contrato', p: [2, 0, -.4], ry: -.2, titulo: 'PROMOCIÓN', sello: 'SIN INTERÉS'}, {t: 'billetes', p: [-3.6, 0, -1.6], n: 4}]}},
   {seg: 5, set: 'plaza', o: {cols: 10, filas: 10, sep: 2.5, jit: .3, resalta: (i) => (i * 37) % 100 < 54, rl: 22}, cam: {de: [-14, 30, 30], a: [0, 36, 22], mira: [0, 0, 1], fov: 44}, grande: {t: '53,8 %', s: 'No es momento de invertir', d: 1.0, y: 600}},
-  {seg: 6, set: 'barrio', o: {luz: .12, seed: 48}, cam: {de: [-34, 13, 146], a: [-16, 9, 124], mira: [0, 4, 87], fov: 46}, titulo: ['¿Le comprás al comercio', 'de tu barrio?'], ty: 600}]}
+  {seg: 6, set: 'barrio', o: {luz: .12, seed: 48}, cam: {de: [-34, 13, 146], a: [-16, 9, 124], mira: [0, 4, 87], fov: 46}, titulo: ['¿Le comprás al comercio', 'de tu barrio?'], ty: 600}]},
+ // Muestra de los colosos (no es un reel): node motor/render.mjs 0 --prueba
+ 0: {tomas: [
+  {seg: 0, set: 'coloso', o: {obj: 'moneda'}},
+  {seg: 1, set: 'coloso', o: {obj: 'llave', amb: 'noche'}},
+  {seg: 2, set: 'coloso', o: {obj: 'candado', amb: 'ocaso', abierto: true}},
+  {seg: 3, set: 'coloso', o: {obj: 'alcancia', amb: 'oro'}},
+  {seg: 4, set: 'coloso', o: {obj: 'billete', amb: 'noche', particulas: 'billetes'}},
+  {seg: 5, set: 'coloso', o: {obj: 'telefono', amb: 'noche', particulas: 'polvo', draw: scrApp}},
+  {seg: 6, set: 'coloso', o: {obj: 'puerta', amb: 'oro'}}]}
 };

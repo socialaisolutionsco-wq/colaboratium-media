@@ -2,6 +2,24 @@
 
 Bitácora diaria: qué se midió, qué se concluyó y qué se cambia en la tanda siguiente. Lo más nuevo va arriba. Antes de producir, leer las tres últimas entradas.
 
+## 2026-12-07 (mediodía) · indicación de diseño del dueño de la cuenta
+
+**Qué dijo:** los reels que más resultado tienen son los de mundos muy 3D que arrancan en un mundo abierto y grande, mostrando una escena. No tiene que ser una ciudad literal: es "el detalle en grande", el objeto de la historia mostrado en gigante dentro del mundo. También pidió cambiar el diseño de las partículas.
+
+**Coincide con los datos:** el reel 50 (Templarios), con el mundo más detallado, retuvo 23 s; los reels 64–73 que abrían con mesa, gráfico o pantalla se cayeron antes de los 10 s.
+
+**Cambios en el motor (ya subidos)**
+
+- Mundo nuevo `coloso`: moneda, billete, llave, candado, teléfono, alcancía o puerta del tamaño de un edificio, en una llanura abierta con horizonte, sol o luna detrás, gente diminuta, pista de luces y haces desde el piso. Tres ambientes: `oro`, `noche`, `ocaso`.
+- Partículas nuevas `particulas()`: brasas doradas que suben y titilan en tres tamaños, polvo, nieve, billetes que caen girando y discos suaves cerca de la cámara para dar profundidad. Reemplazan al polvo quieto de antes en los mundos nuevos.
+
+**Regla desde la tanda de hoy**
+
+- Toma 0 siempre en mundo abierto con el detalle de la historia en gigante y cámara que avanza. Al menos 4 de las 7 tomas en mundos abiertos; como mucho 2 de mesa o gráfico.
+- Partículas con movimiento visible en todas las tomas.
+
+**Hipótesis y qué se comprueba:** si la apertura en mundo abierto retiene, los segundos vistos de la tanda del 9 de diciembre tienen que superar la mediana de 10 s de los reels 64–73. Se compara reel por reel el 10 y el 11.
+
 ## 2026-12-07 · primera lectura de métricas
 
 **Datos** (archivo `metricas/2026-12-07.json`, 60 publicaciones):

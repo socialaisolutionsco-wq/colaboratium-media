@@ -5,6 +5,7 @@ Todo lo necesario para producir una tanda de reels 3D con la identidad de Colabo
 ## Qué es cada cosa
 
 - `motor/mundo.js`: los mundos 3D (ciudad, calle, mesa, bóveda, montaña de dólares, dormitorio, gráfico, barrio, plaza, servidores, yacimiento, ronda, teléfono, playa). Objetos de la mesa: pizzas, teléfono, monedas, billetes, calendario, contrato, lupa, tarjeta, casa, canasta, pan dulce, botella, regalo y auto.
+- Mundo `coloso` (en `motor/mundo.js`): el detalle de la historia en gigante dentro de un mundo abierto. Un objeto del tamaño de un edificio (`obj`: `moneda`, `billete`, `llave`, `candado` con `abierto`, `telefono` con `draw`, `alcancia`, `puerta`) en una llanura con horizonte, sol o luna detrás, gente diminuta, luces desde el piso y partículas. Ambientes `amb`: `oro`, `noche`, `ocaso`. Partículas `particulas`: `brasas`, `polvo`, `nieve`, `billetes` o `false`. La función `particulas(sc, {tipo, n, caja, color, size})` sirve para cualquier otro mundo (también `bokeh`). Muestra de todos: `node motor/render.mjs 0 --prueba` (el reel 0 no es un reel, es la muestra). Si la historia pide otro objeto gigante (una tarjeta, un reloj, un contrato, una balanza, un colchón), agregarlo ahí con la misma receta.
 - `motor/reels.js`: el guion visual de cada reel (una toma por segmento de locución, claves, títulos, números grandes). En las pantallas del teléfono en manos (414x896), lo importante va por encima de y≈620: abajo lo tapan los pulgares y el rastreador de claves. Para el teléfono sobre la mesa, envolver la pantalla con `esc(...)`.
 - `motor/motor.js` + `motor/index.html`: cámara, subtítulos palabra por palabra, etiquetas, rastreador de claves y cierre con el logo.
 - `motor/render.mjs`: render por tomas (`node motor/render.mjs <n> --w 1080`); `--prueba` saca un cuadro por toma en `salida/reel<n>/hoja.jpg`.
@@ -29,6 +30,7 @@ Todo lo necesario para producir una tanda de reels 3D con la identidad de Colabo
 ## Reglas de contenido
 
 - Gancho fuerte en los primeros 3 segundos: una persona o una escena concreta. Primera toma con plano general grande y movimiento.
+- Diseño (pedido del dueño de la cuenta, 7 dic): lo que mejor rinde son los mundos muy 3D que arrancan en una escena abierta y grande. No hace falta que sea una ciudad literal: es el detalle de la historia mostrado en gigante dentro del mundo (la moneda, la llave, el candado, el billete del tamaño de un edificio, con gente diminuta al pie). La primera toma de cada reel va en un mundo abierto con el detalle en gigante y cámara que avanza; en total, al menos 4 de las 7 tomas son mundos abiertos (`coloso`, `ciudad`, `montana`, `calle`, `barrio`, `yacimiento`, `playa`, `ronda`) y como mucho 2 son de `mesa` o `grafico`. Todas las tomas llevan partículas con movimiento visible.
 - La historia avanza por partes y se completa al final, pero sin decir "Primero, Segundo, Tercero" y sin rastreador de pasos en pantalla.
 - Audio: solo la voz. No generar música ni efectos por código. Si hay pistas en `musica/`, `mezcla.py` usa una muy por debajo de la voz.
 - Cierre con pregunta y "Seguinos".
