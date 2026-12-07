@@ -35,7 +35,7 @@ window.setup = async (n) => {
   GRUPOS = []; let g = []; const W = AL.words.filter(w => w.seg < 7); W.forEach((w, i) => { g.push(w); const len = g.map(x => x.w).join(' ').length, end = /[.,:;?!]$/.test(w.w), nx = W[i + 1]; if (end || g.length >= 4 || len > 20 || !nx || nx.seg !== w.seg) { GRUPOS.push(g); g = []; } });
   GRUPOS.forEach((g, i) => { g.t0 = g[0].t0 - .06; g.t1 = GRUPOS[i + 1] ? Math.min(GRUPOS[i + 1][0].t0 - .06, g[g.length - 1].t1 + .9) : g[g.length - 1].t1 + .5; });
   // rastreador de claves
-  $('#trk .chips').innerHTML = R.claves.map((c, i) => `<div class="chip" id="chip${i}"><div class="q">?</div><div class="in">${svg(c.ic)}<span>${c.t}</span></div></div>` + (i < 2 ? '<div class="mas">+</div>' : '')).join('');
+  $('#trk .chips').innerHTML = (R.claves || []).map((c, i) => `<div class="chip" id="chip${i}"><div class="q">?</div><div class="in">${svg(c.ic)}<span>${c.t}</span></div></div>` + (i < 2 ? '<div class="mas">+</div>' : '')).join('');
   $('#suma').textContent = R.suma || ''; $('#brand img').src = $('#fin img').src = 'img/' + 'emblema.png'; $('#fin img').src = 'img/logo.png';
   await Promise.all([...document.images].map(im => im.decode ? im.decode().catch(() => 0) : 0));
   return {dur: DUR, fin: FIN, tomas: TOMAS.map(t => ({i: t.i, t0: t.t0, t1: t.t1, set: t.set})), portada: R.portada ?? Math.min(TOMAS[0].t1 - .12, (TOMAS[0].td2 ?? .8) + .75)};
@@ -57,14 +57,14 @@ function overlay(t, tm) {
   // número grande
   const big = $('#big'); if (tm.grande) { const key = tm.grande.t + tm.grande.s; big.style.display = 'block'; if (lastBig !== key) { $('#b1').textContent = tm.grande.t; $('#b2').textContent = tm.grande.s || ''; fit($('#b1'), 960); lastBig = key; } const d0 = tm.grande.d ?? .5; big.style.display = 'block'; big.style.top = (tm.grande.y ?? 880) + 'px'; big.style.opacity = clamp((u - d0) / .2); big.style.transform = `scale(${lerp(1.25, 1, eo((u - d0) / .4))})`; $('#b1').style.color = tm.grande.c || ''; } else big.style.display = 'none';
   // claves
-  const trk = $('#trk'); if (seg >= 2) { trk.style.display = 'block'; const s2 = AL.segs[2].t0 - .14; trk.style.opacity = clamp((t - s2) / .3); let nrev = 0; R.claves.forEach((c, i) => { const ts = AL.segs[2 + i].t0 + (c.d ?? .9), on = t >= ts, el = $('#chip' + i); el.classList.toggle('on', on); el.classList.toggle('act', on && seg === 2 + i); el.style.transform = on ? `scale(${lerp(1.14, 1, eo((t - ts) / .3))})` : ''; if (on) nrev++; }); $('#trkt').textContent = (R.rotulo || 'LAS CLAVES') + ' · ' + nrev + '/3'; const sm = $('#suma'), ts = AL.segs[5].t0 + (R.sumad ?? .5); sm.style.opacity = R.suma ? clamp((t - ts) / .25) : 0; sm.style.transform = `scaleX(${lerp(.6, 1, eo((t - ts) / .35))})`; } else trk.style.display = 'none';
+  const trk = $('#trk'); if (R.claves && seg >= 2) { trk.style.display = 'block'; const s2 = AL.segs[2].t0 - .14; trk.style.opacity = clamp((t - s2) / .3); let nrev = 0; R.claves.forEach((c, i) => { const ts = AL.segs[2 + i].t0 + (c.d ?? .9), on = t >= ts, el = $('#chip' + i); el.classList.toggle('on', on); el.classList.toggle('act', on && seg === 2 + i); el.style.transform = on ? `scale(${lerp(1.14, 1, eo((t - ts) / .3))})` : ''; if (on) nrev++; }); $('#trkt').textContent = (R.rotulo || 'LAS CLAVES') + ' · ' + nrev + '/3'; const sm = $('#suma'), ts = AL.segs[5].t0 + (R.sumad ?? .5); sm.style.opacity = R.suma ? clamp((t - ts) / .25) : 0; sm.style.transform = `scaleX(${lerp(.6, 1, eo((t - ts) / .35))})`; } else trk.style.display = 'none';
   $('#dip').style.opacity = tm.i === 0 ? clamp(1 - t / .35) : clamp(.55 - u / .2 * .55);
 }
 window.renderFrame = (t) => {
   const tm = TOMAS.find(x => t >= x.t0 && t < x.t1) || TOMAS[TOMAS.length - 1];
   if (t < FIN + .3) { const u = t - tm.t0, d = tm.t1 - tm.t0, p = clamp(u / d), c = Object.assign({}, tm.w.cam, tm.cam || {}), e = lerp(eo(p), p, .45);
     const de = c.de, a = c.a || c.de, m = c.mira, ma = c.miraA || c.mira, sh = c.sh ?? .012;
-    cam.setViewOffset(RW, RH, 0, Math.round((tm.oy ?? (tm.seg >= 2 ? .085 : .02)) * RH), RW, RH);
+    cam.setViewOffset(RW, RH, 0, Math.round((tm.oy ?? (R.claves && tm.seg >= 2 ? .085 : .02)) * RH), RW, RH);
     cam.position.set(lerp(de[0], a[0], e), lerp(de[1], a[1], e), lerp(de[2], a[2], e)); cam.fov = lerp(c.fov, c.fovA ?? c.fov, e); cam.updateProjectionMatrix();
     cam.lookAt(lerp(m[0], ma[0], e) + Math.sin(t * 1.3) * sh * 8, lerp(m[1], ma[1], e) + Math.sin(t * 1.7 + 1) * sh * 6, lerp(m[2], ma[2], e));
     tm.w.upd(u + (tm.toff ?? 0), p, t); rp.scene = tm.w.scene; bloom.strength = tm.bloom ?? .55; comp.render(); ren.getContext().finish(); }

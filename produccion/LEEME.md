@@ -8,23 +8,28 @@ Todo lo necesario para producir una tanda de reels 3D con la identidad de Colabo
 - `motor/reels.js`: el guion visual de cada reel (una toma por segmento de locución, claves, títulos, números grandes). En las pantallas del teléfono en manos (414x896), lo importante va por encima de y≈620: abajo lo tapan los pulgares y el rastreador de claves. Para el teléfono sobre la mesa, envolver la pantalla con `esc(...)`.
 - `motor/motor.js` + `motor/index.html`: cámara, subtítulos palabra por palabra, etiquetas, rastreador de claves y cierre con el logo.
 - `motor/render.mjs`: render por tomas (`node motor/render.mjs <n> --w 1080`); `--prueba` saca un cuadro por toma en `salida/reel<n>/hoja.jpg`.
-- `guiones.json`: locución de cada reel en 8 segmentos (0 gancho, 1 contexto, 2–4 "Primero/Segundo/Tercero", 5 remate, 6 pregunta, 7 "Seguinos.").
+- `guiones.json`: locución de cada reel en 8 segmentos (0 gancho, 1 a 5 relato, 6 pregunta, 7 "Seguinos.").
 - `extraer_v2.py`: saca el audio y los tiempos exactos por palabra de las filas de n8n guardadas en disco → `audio/reel<n>.mp3` y `alineacion.json`. Busca los resultados en `/tmp/claude-tool-results/` y en `~/.claude/projects/<proyecto>/<sesión>/tool-results/`.
-- `mezcla.py` + `armar.sh`: mezcla voz + cama musical + efectos y deja `../reels/<slug>.mp4` y `<slug>_portada.jpg`.
+- `mezcla.py` + `armar.sh`: normaliza la voz (y suma una pista de `musica/` si hay) y deja `../reels/<slug>.mp4` y `<slug>_portada.jpg`.
+- `analizar.py`, `metricas/` y `aprendizajes.md`: lectura diaria de las métricas de Instagram y bitácora de mejoras.
 
 ## Pasos de una tanda
 
+0. Análisis: ejecutar el flujo de n8n "IG Colaboratium · Métricas", guardar el resultado y correr `python3 analizar.py <archivo>`. Leer `aprendizajes.md`, comparar con los cambios del día anterior y escribir una entrada nueva arriba: datos, qué se ve, qué se cambia hoy y qué se va a comprobar mañana.
 1. `npm install` en esta carpeta (instala three).
-2. Elegir noticias financieras de las últimas semanas (Argentina y mundo) que no repitan temas de `../reels/plan.json` ni de `../reels/pendientes.json`. Verificar cada cifra en al menos una fuente y anotar la fuente.
-3. Escribir cada guion en `guiones.json` (75–95 palabras, números en letras, 8 segmentos) y su toma visual en `motor/reels.js`.
-4. Voz: ejecutar el flujo de n8n "ElevenLabs · Voz" (acción `voz`) con la voz Lionel pidiendo marcas de tiempo, guardar con nombre `reel<n>_v2`, leer la fila de la tabla "ElevenLabs - Audios" y correr `python3 extraer_v2.py`. Pedir las voces de a tres como máximo: con más pedidos al mismo tiempo, algunos fallan al instante y hay que repetirlos.
+2. Elegir los temas según `aprendizajes.md`, sin repetir los de `../reels/plan.json` ni `../reels/pendientes.json`. Verificar cada cifra en al menos una fuente y anotar la fuente.
+3. Escribir cada guion en `guiones.json` (75–95 palabras, números en letras, 8 segmentos: 0 gancho, 1 a 5 relato, 6 pregunta, 7 "Seguinos.") y su guion visual en `motor/reels.js`, sin `claves`, `rotulo` ni `suma`.
+4. Voz: flujo de n8n "ElevenLabs · Voz" con la voz Lionel y marcas de tiempo, nombre `reel<n>_v2`; leer la fila de "ElevenLabs - Audios" y correr `python3 extraer_v2.py`.
 5. `node motor/render.mjs <n> --prueba`, mirar `hoja.jpg` y corregir encuadres o brillos.
 6. `node motor/render.mjs <n> --w 1080` y `./armar.sh <n>`.
 7. Revisar cada video terminado (hoja de cuadros, duración 30–40 s, audio presente) antes de darlo por bueno.
 
 ## Reglas de contenido
 
-- Gancho fuerte en los primeros 3 segundos y primera toma con plano general grande.
-- Historia por partes que se completa al final; cierre con pregunta y "Seguinos".
+- Gancho fuerte en los primeros 3 segundos: una persona o una escena concreta. Primera toma con plano general grande y movimiento.
+- La historia avanza por partes y se completa al final, pero sin decir "Primero, Segundo, Tercero" y sin rastreador de pasos en pantalla.
+- Audio: solo la voz. No generar música ni efectos por código. Si hay pistas en `musica/`, `mezcla.py` usa una muy por debajo de la voz.
+- Cierre con pregunta y "Seguinos".
 - Contenido informativo: sin promesas de rendimiento ni recomendaciones de inversión. Texto de publicación con fuente y la leyenda "Contenido informativo. No constituye recomendación de inversión."
 - Nunca mostrar datos reales de la plataforma; si aparece la web, es colaboratium.com.ar con datos inventados.
+- Mejora continua: cada día se cambia al menos una cosa concreta del guion, del diseño o del motor, con una hipótesis escrita en `aprendizajes.md`; lo que no mejora las métricas se revierte.

@@ -1,0 +1,1 @@
+Pistas de música de fondo elegidas para los reels (opcional). Si la carpeta está vacía, los reels salen solo con la voz.
