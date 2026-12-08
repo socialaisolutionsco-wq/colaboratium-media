@@ -2,6 +2,12 @@
 
 Bitácora diaria: qué se midió, qué se concluyó y qué se cambia en la tanda siguiente. Lo más nuevo va arriba. Antes de producir, leer las tres últimas entradas.
 
+## 2026-12-08 (tarde) · revisión de los 3 reels del 9 de diciembre
+
+- 103 (seis números) y 98 (garaje de Bernal): revisados cuadro por cuadro, sin cambios.
+- 94 (tabla y dos barriles): la historia es de 1906 y cuatro tomas mostraban una ciudad de hoy (torres con ventanas encendidas y autos con faros), justo cuando la voz dice que un terremoto y un incendio habían destruido la ciudad y que la plata salió en un carro de basura. Se rehicieron esas cuatro tomas con el mundo nuevo `ruinas` (casas bajas de ladrillo, fuego, humo, carro con caballo, banco cerrado al fondo). La voz, los subtítulos y la portada son los mismos.
+- Regla nueva: nada moderno en historias antiguas (ver `LEEME.md`, "Época"). En la revisión del paso 11 se mira toma por toma si la imagen corresponde a la época y a lo que dice la voz en ese momento.
+
 ## 2026-12-08 · análisis reel por reel (5, 6 y 7 de diciembre) y tanda 94–103
 
 **Lectura** (archivo `metricas/2026-12-08.json`, tomada el 7 de diciembre a las 23:45, hora de Argentina). Mediana de los últimos 20 reels: 270 vistas, 11,2 s vistos, 30 % de retención. Mejores históricos: 12 (8.727 vistas), 13 (6.267), 50 (5.957 con 23 s vistos), 14 (4.020).

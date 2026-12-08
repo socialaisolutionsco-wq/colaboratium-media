@@ -461,4 +461,35 @@ export function coloso(o = {}) {
   return {scene: sc, upd: t => upds.forEach(f => f(t)), cam: (() => { const De = Math.max(170, ancho * 2.45), Ds = De * 1.38; return {de: [-.27 * Ds, 10, .963 * Ds], a: [-.196 * De, 16, .98 * De], mira: [0, alto * .46, 0], miraA: [0, alto * .5, 0], fov: 44}; })()};
 }
 
-export const SETS = {ciudad, calle, mesa, boveda, montana, dormitorio, grafico, barrio, plaza, servidores, yacimiento, ronda, telefono, playa, coloso};
+// ───────────── RUINAS (ciudad de época después de un terremoto y un incendio) ─────────────
+// Para historias antiguas: casas bajas de ladrillo, sin autos ni torres, techos rotos, focos de incendio y humo.
+// o: {seed, banco: 'CERRADO' (banco de columnas al fondo de la calle), carro: true (carro con caballo que avanza por la calle), gente}
+export function ruinas(o = {}) {
+  const sc = base({sky: ['#070403', '#2a0f08', '#c2521e'], fd: o.fd ?? .0052, hi: .75, hs: 0xa87860, hg: 0x1a0d08, sc: 0xff9a5a, si: 1.5, sp: [-90, 50, -120], sh: 90, moon: [-60, 70, -700], moonc: 0xff8a40, moons: 380}), r = rng(o.seed ?? 31), upds = [];
+  sc.add(mesh(new THREE.PlaneGeometry(1200, 1200), M(0x221a16, {roughness: .95}), [0, 0, 0], {r: [-Math.PI / 2, 0, 0]}));
+  sc.add(mesh(new THREE.PlaneGeometry(13, 420), M(0x34281f, {roughness: .9}), [0, .03, -60], {r: [-Math.PI / 2, 0, 0], cs: false}));
+  const mat = ventanas(o.seed ?? 31, .1, 1); mat.color.set(0xc49072); mat.emissive.set(0xff6a22); mat.emissiveIntensity = 1.15; const casas = [], rotos = [], muro = M(0x4a3329, {roughness: .95}), casc = M(0x33261f, {roughness: 1});
+  for (let k = -4; k <= 3; k++) { const cx = 22 + k * 44; for (let z = 105; z > -230;) { const d = 10 + r() * 8; for (const s of [-1, 1]) { const w = 12 + r() * 2, x = cx + s * 7, zc = z - d / 2; if (o.banco && zc < -52 && Math.abs(x) < 46) continue;
+      const caida = r() < .22, h = caida ? 1.5 + r() * 3 : 8 + r() * 15; if (caida) { for (let i = 0; i < 5; i++) { const g = box(3 + r() * 6, 1 + r() * 2.5, 3 + r() * 6); g.rotateY(r() * 3); g.rotateZ((r() - .5) * .5); g.translate(x + (r() - .5) * w, .8 + r() * 1.5, zc + (r() - .5) * d); rotos.push(g); } continue; }
+      casas.push(edificio(w, h, d - 1, x, 0, zc, r)); const n = 2 + Math.floor(r() * 3); for (let i = 0; i < n; i++) { const sw = w / n, g = box(sw * .9, 1 + r() * 5, (d - 1) * (.4 + r() * .6)); g.translate(x - w / 2 + sw * (i + .5), h + 1, zc + (r() - .5) * 2); rotos.push(g); }
+      if (r() < .5) { const g = box(2 + r() * 4, 1 + r() * 1.6, 2 + r() * 3); g.rotateY(r() * 3); g.translate(x - s * (w / 2 + 1 + r() * 2), .7, zc + (r() - .5) * d); rotos.push(g); } } z -= d + (r() < .15 ? 6 : .6); } }
+  const mc = new THREE.Mesh(mergeGeometries(casas), mat); mc.castShadow = mc.receiveShadow = true; sc.add(mc); const mr = new THREE.Mesh(mergeGeometries(rotos), muro); mr.castShadow = mr.receiveShadow = true; sc.add(mr);
+  if (o.banco) { const b = banco(o.banco); b.position.set(0, 0, -84); b.scale.setScalar(.8); sc.add(b); }
+  // focos de incendio y columnas de humo
+  const fuegos = []; for (let i = 0; i < 9; i++) { const x = (i % 2 ? 1 : -1) * (16 + r() * 60), z = 60 - i * 26 - r() * 10, y = 6 + r() * 10, sp = new THREE.Sprite(new THREE.SpriteMaterial({map: glow(), color: 0xff6a20, transparent: true, opacity: .85, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, fog: false})); sp.position.set(x, y, z); sc.add(sp); fuegos.push({sp, s: 16 + r() * 16, ph: r() * 6});
+    if (i < 3) { const l = new THREE.PointLight(0xff7a30, 520, 90, 1.5); l.position.set(x * .7, y + 4, z); sc.add(l); fuegos[i].l = l; }
+    for (let j = 0; j < 5; j++) { const hm = new THREE.Sprite(new THREE.SpriteMaterial({map: glow(), color: 0x120c0a, transparent: true, opacity: .5, depthWrite: false})); sc.add(hm); fuegos[i]['h' + j] = hm; } }
+  upds.push(t => fuegos.forEach((f, i) => { const k = .8 + .2 * Math.sin(t * 7 + f.ph) + .12 * Math.sin(t * 13 + f.ph * 2); f.sp.scale.setScalar(f.s * k); if (f.l) f.l.intensity = 520 * k; for (let j = 0; j < 5; j++) { const q = ((t * .09 + j / 5 + i * .13) % 1), hm = f['h' + j]; hm.position.set(f.sp.position.x + q * 26, f.sp.position.y + 6 + q * 70, f.sp.position.z - q * 10); hm.scale.setScalar(14 + q * 46); hm.material.opacity = .55 * Math.min(1, q * 5) * (1 - q); } }));
+  const L = []; for (let i = 0; i < (o.gente ?? 26); i++) { const z = 80 - r() * 150, v = (r() < .5 ? -1 : 1) * (.5 + r() * .5); L.push({x: o.carro ? (r() < .5 ? -1 : 1) * (3.4 + r() * 2) : (r() - .5) * 10, z, r: v < 0 ? Math.PI : 0, vz: v}); } const P = gente(L, {seed: 3}); sc.add(P.g); upds.push(P.upd);
+  let cam = {de: [-46, 78, 168], a: [-26, 58, 124], mira: [0, 4, -30], fov: 44};
+  if (o.carro) { const c = new THREE.Group(), md = M(0x9a6c44, {roughness: .85}), osc = M(0x4a3222, {roughness: .9}); c.add(mesh(box(2.3, .7, 3.8), md, [0, 1.5, 0])); for (const s of [-1, 1]) { c.add(mesh(box(.12, .9, 3.8), md, [s * 1.15, 2.1, 0])); const w = new THREE.Mesh(new THREE.TorusGeometry(.95, .12, 8, 24), osc); w.rotation.y = Math.PI / 2; w.position.set(s * 1.35, .98, .3); w.castShadow = true; c.add(w); c.userData['w' + s] = w; for (let i = 0; i < 4; i++) { const ry = new THREE.Mesh(box(.06, 1.8, .06), osc); ry.rotation.x = i * Math.PI / 4; w.add(ry); ry.rotation.set(0, 0, 0); ry.rotation.z = i * Math.PI / 4; } c.add(mesh(box(.1, .1, 3), md, [s * .7, 1.5, -3.3])); }
+      const q = rng(5); for (let i = 0; i < 16; i++) c.add(mesh(sph(.3 + q() * .28, 8, 6), M([0x6a6250, 0x7a6e58, 0x57524a, 0x8a7860][i % 4], {roughness: 1}), [(q() - .5) * 1.7, 2.0 + q() * .7, (q() - .5) * 3.1], {s: [1, .75, 1]}));
+      c.add(puntos([.5, 2.3, 1.5, -.3, 2.25, 1.75, .1, 2.45, 1.2, .75, 2.2, .4, -.6, 2.3, .2], ORO, .5, 1));
+      const cb = new THREE.Group(), pelo = M(0x7a5236, {roughness: .8}); cb.add(mesh(box(.85, 1.05, 2.3), pelo, [0, 1.75, 0])); for (const [x, z] of [[-.3, -.9], [.3, -.9], [-.3, .9], [.3, .9]]) cb.add(mesh(cyl(.13, .1, 1.3, 8), pelo, [x, .65, z])); cb.add(mesh(box(.5, 1.2, .6), pelo, [0, 2.6, -1.25], {r: [.5, 0, 0]})); cb.add(mesh(box(.42, .5, 1.0), pelo, [0, 3.1, -1.85], {r: [.25, 0, 0]})); cb.add(mesh(cyl(.07, .03, 1, 6), osc, [0, 1.9, 1.3], {r: [-.5, 0, 0]})); cb.position.z = -4.1; c.add(cb);
+      const cond = gente([{x: 0, z: -1.45, r: Math.PI, c: 0x2c2f3a}], {seed: 2}); cond.g.position.y = 1.75; c.add(cond.g);
+      c.traverse(m => { if (m.isMesh) m.castShadow = true; }); sc.add(c); const z0 = o.cz ?? 46, lc = new THREE.PointLight(0xffc08a, 160, 34, 1.4); lc.position.set(7, 6, z0 + 3); sc.add(lc); upds.push(t => { c.position.set(.6, Math.abs(Math.sin(t * 9)) * .03, z0 - t * 1.5); for (const s of [-1, 1]) c.userData['w' + s].rotation.x = -t * 1.6; cb.position.y = Math.abs(Math.sin(t * 6)) * .06; });
+      cam = {de: [10.5, 5.6, z0 + 11.5], a: [8.6, 4.5, z0 + 6], mira: [0, 2.3, z0 - 2], miraA: [0, 2.3, z0 - 6.5], fov: 40}; }
+  return {scene: sc, upd: t => upds.forEach(f => f(t)), cam};
+}
+
+export const SETS = {ciudad, calle, mesa, boveda, montana, dormitorio, grafico, barrio, plaza, servidores, yacimiento, ronda, telefono, playa, coloso, ruinas};
