@@ -45,6 +45,23 @@ const scrUPI = (c, w, h, t) => { bg(c, w, h, '#0c1a18', '#050a0a'); T(c, '700 26
   T(c, '700 28px "DM Sans"', ok ? '#44e08a' : '#fff', ok ? 'PAGO HECHO' : 'Enviando…', w / 2, 640); };
 const ORO = 0xd9b25a, ROJO = 0xe0523a, NARANJA = 0xf2a03a;
 
+// ── tanda 94–103: pantallas del teléfono gigante y cámaras del coloso
+const scrCodigo = (c, w, h, t) => { bg(c, w, h, '#120c22', '#06040c'); T(c, '700 26px "DM Sans"', '#b8a0e0', 'LLAMADA DE «SOPORTE TÉCNICO»', w / 2, 96); T(c, '700 40px "DM Sans"', '#fff', 'Tu código es', w / 2, 200); const cod = '482917', n = Math.min(6, Math.floor(t * 2.2));
+  for (let i = 0; i < 6; i++) { const x = 30 + i * 60; rr(c, x, 250, 52, 78, 12); c.fillStyle = i < n ? '#e8c36d' : '#1e1634'; c.fill(); if (i < n) T(c, '400 60px Anton', '#1b1407', cod[i], x + 26, 310); }
+  const p = .5 + .5 * Math.sin(t * 6); c.strokeStyle = `rgba(224,82,58,${.45 + .55 * p})`; c.lineWidth = 7; rr(c, 30, 420, w - 60, 170, 22); c.stroke(); T(c, '400 76px Anton', '#ff7a5c', 'NO LO DIGAS', w / 2, 500); T(c, '600 26px "DM Sans"', '#e8dcf8', 'Nadie te lo va a pedir por teléfono', w / 2, 552);
+  c.fillStyle = '#e0523a'; c.beginPath(); c.arc(w / 2, 720, 56, 0, 7); c.fill(); c.save(); c.translate(w / 2, 720); c.rotate(2.36); c.fillStyle = '#fff'; rr(c, -30, -9, 60, 18, 9); c.fill(); c.restore(); T(c, '600 24px "DM Sans"', '#b8a0e0', 'Cortá la llamada', w / 2, 820); };
+const scrPideTransfer = (c, w, h, t) => { bg(c, w, h, '#120c22', '#06040c'); T(c, '700 26px "DM Sans"', '#b8a0e0', 'MENSAJES', w / 2, 80); const L = [['Hola, soy yo. Cambié el número', 0], ['¿Me transferís? Es urgente', 0], ['Mañana te lo devuelvo', 0], ['¿Sos vos de verdad?', 1]]; L.forEach((m, i) => { if (t < .25 + i * .85) return; const y = 140 + i * 150, x = m[1] ? 90 : 30; rr(c, x, y, w - 120, 104, 24); c.fillStyle = m[1] ? '#e8c36d' : '#241a40'; c.fill(); T(c, '600 23px "DM Sans"', m[1] ? '#1b1407' : '#f0e8ff', m[0], x + 20, y + 62, 'left'); }); };
+const scrDosPasos = (c, w, h, t) => { bg(c, w, h, '#120c22', '#06040c'); T(c, '700 26px "DM Sans"', '#b8a0e0', 'AJUSTES · CUENTA', w / 2, 96); T(c, '700 38px "DM Sans"', '#fff', 'Verificación', w / 2, 210); T(c, '700 38px "DM Sans"', '#fff', 'en dos pasos', w / 2, 260); const on = t > 1.4; rr(c, w / 2 - 80, 330, 160, 84, 42); c.fillStyle = on ? '#44e08a' : '#3a3054'; c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(on ? w / 2 + 38 : w / 2 - 38, 372, 32, 0, 7); c.fill(); T(c, '400 84px Anton', on ? '#44e08a' : '#8a7aa8', on ? 'ACTIVADA' : 'APAGADA', w / 2, 560); c.strokeStyle = '#e8c36d'; c.lineWidth = 10; rr(c, w / 2 - 70, 660, 140, 110, 16); c.stroke(); c.beginPath(); c.arc(w / 2, 660, 44, Math.PI, 0); c.stroke(); };
+// [distancia base de cámara, alto] de cada objeto gigante (salen de coloso() en mundo.js)
+const OBJD = {barriles: [274, 64], tarjeta: [240, 70], cupon: [172, 86, .4, 1.16], zapallo: [191, 62], anillo: [170, 84, .42, 1.12], libreta: [211, 64], colchon: [260, 70], moneda: [176, 66], billete: [250, 56], telefono: [170, 70, .45, 1.02], candado: [170, 66], llave: [170, 70], alcancia: [206, 62], puerta: [170, 80, .44, 1.1]};
+// (los objetos altos llevan además [factor de altura de la mira, factor de distancia] para que entren enteros y dejen lugar al título)
+const K0 = (ob, k = 1.5) => { const [D, h, m = .5, e = 1] = OBJD[ob]; return {de: [-.3 * D * k * e, 7, .954 * D * k * e], a: [-.19 * D * e, 15, .95 * D * e], mira: [0, h * m, 0], miraA: [0, h * (m + .03), 0], fov: 44}; };   // apertura: travelling largo hacia el objeto
+const KG = (ob, s = 1) => { const [D, h, m = .5, e = 1] = OBJD[ob]; return {de: [s * D * .22 * e, 2.3, D * 1.06 * e], a: [s * D * .13 * e, 3.4, D * .86 * e], mira: [0, h * (m + .1), 0], fov: 54}; };   // desde la gente, contrapicado
+const KO = (ob, s = 1) => { const [D, h, m = .5, e = 1] = OBJD[ob]; return {de: [s * D * .66 * e, 20, D * .8 * e], a: [s * D * .44 * e, 27, D * .98 * e], mira: [0, h * m, 0], fov: 44}; };   // de costado, alejándose
+const KC = (ob, s = 1) => { const [D, h, m = .5, e = 1] = OBJD[ob]; return {de: [s * D * .38 * e, 5, D * 1.14 * e], a: [s * D * .17 * e, 10, D * 1.03 * e], mira: [0, h * m, 0], fov: 42}; };   // de frente (el objeto está girado hacia este lado): se lee mejor
+const KA = (ob) => { const [D, h, m = .5, e = 1] = OBJD[ob]; return {de: [-D * .3 * e, D * .55, D * 1.15 * e], a: [-D * .1 * e, D * .7, D * .98 * e], mira: [0, h * .3, 20], fov: 44}; };   // desde arriba
+const TY = 1330;   // el título de la toma 0 y el de la pregunta van debajo del objeto gigante, sin taparlo
+
 export const REELS = {
  64: {rotulo: 'QUÉ HACE LA IA', suma: '= La plata se mueve sola. La confianza, no', claves: [{ic: 'ojo', t: 'Recomiendan'}, {ic: 'lupa', t: 'Comparan precios'}, {ic: 'huella', t: 'Pagan si aprobás', d: 1.2}], tomas: [
   {seg: 0, set: 'ciudad', o: {hora: 'noche', seed: 11}, titulo: ['Una IA pidió 9 pizzas', 'y las pagó sola'], td2: 2.7},
@@ -288,6 +305,119 @@ export const REELS = {
   {seg: 4, set: 'mesa', o: {objetos: [{t: 'tarjeta', p: [-1.8, 0, .8], ry: .3, s: 1.4}, {t: 'contrato', p: [2, 0, -.4], ry: -.2, titulo: 'PROMOCIÓN', sello: 'SIN INTERÉS'}, {t: 'billetes', p: [-3.6, 0, -1.6], n: 4}]}},
   {seg: 5, set: 'plaza', o: {cols: 10, filas: 10, sep: 2.5, jit: .3, resalta: (i) => (i * 37) % 100 < 54, rl: 22}, cam: {de: [-14, 30, 30], a: [0, 36, 22], mira: [0, 0, 1], fov: 44}, grande: {t: '53,8 %', s: 'No es momento de invertir', d: 1.0, y: 600}},
   {seg: 6, set: 'barrio', o: {luz: .12, seed: 48}, cam: {de: [-34, 13, 146], a: [-16, 9, 124], mira: [0, 4, 87], fov: 46}, titulo: ['¿Le comprás al comercio', 'de tu barrio?'], ty: 600}]},
+ // ── Tanda del 8 de diciembre (94–103): toma 0 con el detalle en gigante, tomas de menos de 5,5 s, partículas en todas, sin rastreador ──
+ 94: {part: {tipo: 'ceniza'}, tomas: [
+  {seg: 0, f: [0, .56], set: 'coloso', o: {obj: 'barriles', amb: 'incendio', particulas: 'ceniza'}, cam: K0('barriles', 1.28), titulo: ['Una tabla y dos barriles', 'Así abrió su banco'], td: .15, td2: .6, ty: TY},
+  {seg: 0, f: [.56, 1], set: 'coloso', o: {obj: 'barriles', amb: 'incendio', particulas: 'ceniza'}, cam: KG('barriles')},
+  {seg: 1, f: [0, .5], set: 'ciudad', o: {hora: 'atardecer', seed: 31}, part: {tipo: 'brasas', color: 0xff8a3a}, tag: 'San Francisco · 1906'},
+  {seg: 1, f: [.5, 1], set: 'calle', o: {seed: 31, gente: 20}, tag: 'San Francisco · 1906'},
+  {seg: 2, f: [0, .52], set: 'calle', o: {seed: 32, gente: 30}, cam: {de: [-2, 9, 30], a: [1, 5, 4], mira: [0, 6, -100], fov: 50}},
+  {seg: 2, f: [.52, 1], set: 'mesa', o: {objetos: [{t: 'monedas', p: [-.6, 0, 0], n: 9}, {t: 'billetes', p: [2.8, 0, .6], n: 8}]}, cam: {de: [-5, 8, 13], a: [-1, 5.6, 10.6], mira: [.2, .6, 0], fov: 40}},
+  {seg: 3, f: [0, .46], set: 'calle', o: {banco: 'CERRADO', bl: .12, autos: false, seed: 33, gente: 12}, cam: {de: [1.5, 6, -26], a: [0, 9.5, -58], mira: [0, 10, -120], fov: 48}, bloom: .3},
+  {seg: 3, f: [.46, 1], set: 'coloso', o: {obj: 'barriles', amb: 'incendio', particulas: 'ceniza'}, cam: KC('barriles')},
+  {seg: 4, set: 'ronda', o: {tipo: 'personas', n: 14, R: 9, dur: 1.8, fd: .008}, part: {tipo: 'brasas'}},
+  {seg: 5, set: 'ciudad', o: {hora: 'noche', hero: {tipo: 'torre'}, seed: 34}, part: {tipo: 'brasas'}, cam: {de: [-90, 30, 200], a: [-40, 70, 150], mira: [0, 96, -18], fov: 44}},
+  {seg: 6, set: 'coloso', o: {obj: 'barriles', amb: 'incendio', particulas: 'ceniza'}, cam: KO('barriles'), titulo: ['¿Le prestarías a alguien', 'solo por su palabra?'], ty: TY}]},
+ 95: {part: {tipo: 'polvo', color: 0xcfe0ff}, tomas: [
+  {seg: 0, f: [0, .58], set: 'coloso', o: {obj: 'tarjeta', amb: 'noche', particulas: 'polvo'}, cam: K0('tarjeta', 1.28), titulo: ['Pidió la cuenta', 'y no tenía la billetera'], td: .15, td2: .6, ty: TY},
+  {seg: 0, f: [.58, 1], set: 'coloso', o: {obj: 'tarjeta', amb: 'noche', particulas: 'polvo'}, cam: KG('tarjeta')},
+  {seg: 1, f: [0, .42], set: 'ciudad', o: {hora: 'noche', seed: 41}, tag: 'Nueva York · 1949'},
+  {seg: 1, f: [.42, 1], set: 'calle', o: {seed: 41, gente: 60}, tag: 'Nueva York · 1949'},
+  {seg: 2, set: 'mesa', o: {objetos: [{t: 'contrato', p: [0, 0, 0], titulo: 'LA CUENTA', sello: 'DESPUÉS'}, {t: 'monedas', p: [3.2, 0, 1.2], n: 3}]}, cam: {de: [-4, 10, 11], a: [0, 8, 8.6], mira: [.2, 0, .6], fov: 40}},
+  {seg: 3, set: 'coloso', o: {obj: 'tarjeta', amb: 'noche', particulas: 'polvo'}, cam: KC('tarjeta'), grande: {t: '1950', s: 'La primera era de cartón', d: 1.6, y: 1300}},
+  {seg: 4, set: 'ronda', o: {tipo: 'personas', n: 12, R: 9, dur: 2, fd: .008}},
+  {seg: 5, set: 'plaza', o: {cols: 30, filas: 18, cada: 0}, cam: {de: [-30, 34, 60], a: [-6, 22, 42], mira: [0, 0, 0], fov: 44}, grande: {t: '42.000', s: 'Socios en 1951', d: .9, y: 620}},
+  {seg: 6, set: 'coloso', o: {obj: 'tarjeta', amb: 'noche', particulas: 'polvo'}, cam: KO('tarjeta'), titulo: ['¿Cuántas veces pagás', 'con plata que no tenés?'], ty: TY}]},
+ 96: {part: {tipo: 'papeles'}, tomas: [
+  {seg: 0, f: [0, .56], set: 'coloso', o: {obj: 'cupon', amb: 'verde', particulas: 'papeles'}, cam: K0('cupon', 1.28), titulo: ['Tu plata y la mitad más', 'en 45 días'], td: .15, td2: .6, ty: 1400},
+  {seg: 0, f: [.56, 1], set: 'coloso', o: {obj: 'cupon', amb: 'verde', particulas: 'papeles'}, cam: KG('cupon')},
+  {seg: 1, f: [0, .45], set: 'ciudad', o: {hora: 'noche', seed: 51}, part: {tipo: 'polvo', color: 0xbff0c0}, tag: 'Boston · 1920'},
+  {seg: 1, f: [.45, 1], set: 'plaza', o: {cols: 34, filas: 20, cada: 0}, part: {tipo: 'polvo', color: 0xbff0c0}, cam: {de: [-34, 36, 64], a: [-8, 22, 44], mira: [0, 0, 0], fov: 44}, grande: {t: '40.000', s: 'Personas le creyeron, aprox.', d: .7, y: 620}},
+  {seg: 2, f: [0, .5], set: 'coloso', o: {obj: 'cupon', amb: 'verde', particulas: 'papeles'}, cam: KC('cupon')},
+  {seg: 2, f: [.5, 1], set: 'mesa', o: {objetos: [{t: 'contrato', p: [0, 0, 0], titulo: 'CUPONES DEL CORREO', chica: true}, {t: 'lupa', p: [.5, 0, 1.3]}]}, part: {tipo: 'polvo'}, cam: {de: [-4, 10, 11], a: [0, 8, 8.6], mira: [.2, 0, .6], fov: 40}},
+  {seg: 3, set: 'montana', o: {}, part: {tipo: 'billetes'}, grande: {t: 'US$ 15 M', s: 'En ocho meses, aprox.', d: .9, y: 640}},
+  {seg: 4, set: 'ronda', o: {tipo: 'personas', n: 16, R: 9, dur: 2.4, fd: .008}, part: {tipo: 'polvo', color: 0xbff0c0}},
+  {seg: 5, set: 'boveda', o: {vacia: true}, part: {tipo: 'polvo', color: 0xbfd0ff}, grande: {t: 'US$ 61', s: 'En cupones: todo lo que había', d: 2.5}},
+  {seg: 6, set: 'coloso', o: {obj: 'cupon', amb: 'verde', particulas: 'papeles'}, cam: KO('cupon'), titulo: ['¿Desconfiás cuando', 'te prometen demasiado?'], ty: 1400}]},
+ 97: {part: {tipo: 'nieve'}, tomas: [
+  {seg: 0, f: [0, .6], set: 'coloso', o: {obj: 'billete', estilo: 'antiguo', amb: 'azul', particulas: 'nieve', fd: .0011}, cam: K0('billete', 1.28), titulo: ['Inventó el billete', 'y lo condenaron a muerte'], td: .15, td2: .6, ty: TY},
+  {seg: 0, f: [.6, 1], set: 'coloso', o: {obj: 'billete', estilo: 'antiguo', amb: 'azul', particulas: 'nieve', fd: .0011}, cam: KG('billete')},
+  {seg: 1, f: [0, .42], set: 'barrio', o: {luz: .3, haz: false, seed: 61}, cam: {de: [-60, 40, 190], a: [-24, 22, 140], mira: [0, 6, 60], fov: 44}, tag: 'Estocolmo · 1661'},
+  {seg: 1, f: [.42, 1], set: 'coloso', o: {obj: 'moneda', texto: 'COBRE · COBRE · COBRE · COBRE · ', tinte: 0xe89a66, simbolo: ' ', amb: 'azul', particulas: 'nieve', fd: .0012}, cam: KG('moneda'), tag: 'Estocolmo · 1661'},
+  {seg: 2, set: 'coloso', o: {obj: 'billete', estilo: 'antiguo', amb: 'azul', particulas: 'nieve', fd: .0011}, cam: KC('billete')},
+  {seg: 3, f: [0, .5], set: 'coloso', o: {obj: 'billete', estilo: 'antiguo', amb: 'azul', particulas: 'papeles', fd: .0011}, cam: KA('billete')},
+  {seg: 3, f: [.5, 1], set: 'grafico', o: {serie: [78, 80, 76, 79, 72, 66, 58, 47, 38, 26, 18, 12], color: NARANJA, dur: 2.2, p0: .35}, cam: {de: [-10, 44, 110], a: [22, 30, 84], mira: [10, 26, 0], fov: 44}},
+  {seg: 4, set: 'calle', o: {banco: 'CERRADO', bl: .12, autos: false, seed: 62, gente: 10}, cam: {de: [1.5, 6, -26], a: [0, 9.5, -58], mira: [0, 10, -120], fov: 48}, bloom: .3},
+  {seg: 5, f: [0, .42], set: 'coloso', o: {obj: 'candado', amb: 'azul', particulas: 'nieve'}, cam: KG('candado')},
+  {seg: 5, f: [.42, 1], set: 'ciudad', o: {hora: 'noche', hero: {tipo: 'banco', texto: 'BANCO CENTRAL'}, seed: 63}, tag: 'Suecia · 1668'},
+  {seg: 6, set: 'coloso', o: {obj: 'billete', estilo: 'antiguo', amb: 'azul', particulas: 'nieve', fd: .0011}, cam: KO('billete'), titulo: ['¿Por qué confiás', 'en un papel?'], ty: TY}]},
+ 98: {part: {tipo: 'hojas'}, tomas: [
+  {seg: 0, f: [0, .58], set: 'coloso', o: {obj: 'zapallo', amb: 'ocaso', particulas: 'hojas'}, cam: K0('zapallo', 1.28), titulo: ['20 vecinos, un garaje', 'y ni un solo peso'], td: .15, td2: .6, ty: TY},
+  {seg: 0, f: [.58, 1], set: 'coloso', o: {obj: 'zapallo', amb: 'ocaso', particulas: 'hojas'}, cam: KG('zapallo')},
+  {seg: 1, f: [0, .5], set: 'barrio', o: {luz: .3, seed: 71}, tag: 'Bernal · 1.º de mayo de 1995'},
+  {seg: 1, f: [.5, 1], set: 'ronda', o: {tipo: 'personas', n: 20, R: 10, dur: 2, fd: .008}, part: {tipo: 'brasas'}, tag: 'Bernal · 1.º de mayo de 1995'},
+  {seg: 2, set: 'coloso', o: {obj: 'cupon', texto: 'VALE DE TRUEQUE', sub: 'CLUB DEL TRUEQUE', valor: '1', pie: 'VALE POR UN CRÉDITO', tinta: '#7a3a1c', amb: 'ocaso', particulas: 'hojas'}, cam: K0('cupon', 1.25)},
+  {seg: 3, set: 'coloso', o: {obj: 'zapallo', amb: 'ocaso', particulas: 'hojas'}, cam: KC('zapallo'), tag: '«Todo empezó con un zapallo»'},
+  {seg: 4, f: [0, .5], set: 'plaza', o: {cols: 44, filas: 26, cada: 0, fd: .006}, part: {tipo: 'brasas'}, cam: {de: [-44, 40, 80], a: [-10, 24, 52], mira: [0, 0, 0], fov: 44}, grande: {t: '2,5 millones', s: 'De personas · año 2002, estimado', d: 1.2, y: 620}},
+  {seg: 4, f: [.5, 1], set: 'ciudad', o: {hora: 'atardecer', seed: 72}, part: {tipo: 'hojas'}, grande: {t: '2,5 millones', s: 'De personas · año 2002, estimado', d: 0, y: 620}},
+  {seg: 5, f: [0, .5], set: 'mesa', o: {objetos: [{t: 'contrato', p: [0, 0, 0], titulo: 'VALE · 1 CRÉDITO', sello: 'FALSO'}, {t: 'lupa', p: [-.7, 0, 2]}]}, part: {tipo: 'polvo'}, cam: {de: [-4, 10, 11], a: [0, 8, 8.6], mira: [.2, 0, .6], fov: 40}},
+  {seg: 5, f: [.5, 1], set: 'coloso', o: {obj: 'cupon', texto: 'VALE DE TRUEQUE', sub: 'CLUB DEL TRUEQUE', valor: '1', pie: 'VALE POR UN CRÉDITO', tinta: '#7a3a1c', amb: 'ocaso', particulas: 'papeles'}, cam: KA('cupon')},
+  {seg: 6, set: 'coloso', o: {obj: 'zapallo', amb: 'ocaso', particulas: 'hojas'}, cam: KO('zapallo'), titulo: ['¿Qué cambiarías si mañana', 'no hubiera plata?'], ty: TY}]},
+ 99: {part: {tipo: 'brasas'}, tomas: [
+  {seg: 0, f: [0, .58], set: 'coloso', o: {obj: 'anillo', amb: 'oro'}, cam: K0('anillo', 1.28), titulo: ['Prestaba plata', 'sin cobrar interés'], td: .15, td2: .6, ty: 1400},
+  {seg: 0, f: [.58, 1], set: 'coloso', o: {obj: 'anillo', amb: 'oro'}, cam: KG('anillo'), bloom: .2},
+  {seg: 1, f: [0, .42], set: 'ciudad', o: {hora: 'atardecer', seed: 81}, tag: 'México · 1775'},
+  {seg: 1, f: [.42, 1], set: 'coloso', o: {obj: 'moneda', texto: 'PESOS DE ORO · AÑO 1775 · ', amb: 'oro'}, cam: K0('moneda', 1.2), tag: 'México · 1775', grande: {t: '300.000', s: 'Pesos de oro', d: 1.1, y: 1330}},
+  {seg: 2, f: [0, .5], set: 'coloso', o: {obj: 'anillo', amb: 'oro'}, cam: KC('anillo'), bloom: .2},
+  {seg: 2, f: [.5, 1], set: 'coloso', o: {obj: 'alcancia', amb: 'oro'}, cam: K0('alcancia', 1.2)},
+  {seg: 3, set: 'mesa', o: {objetos: [{t: 'pelota', p: [-1.8, 0, 1.4]}, {t: 'libros', p: [.5, 0, -.4], n: 5}, {t: 'monedas', p: [2.9, 0, 1.7], n: 3}]}, cam: {de: [-6, 9, 15], a: [0, 6.6, 12.6], mira: [0, 1, 0], fov: 40}},
+  {seg: 4, set: 'calle', o: {banco: 'MONTE DE PIEDAD', autos: false, bl: .16, seed: 82, gente: 40}, cam: {de: [1.5, 6, -24], a: [0, 9.5, -56], mira: [0, 10, -120], fov: 48}, bloom: .3, grande: {t: '1782', s: 'Empieza el interés fijo', d: 1.2, y: 1260}},
+  {seg: 5, set: 'ciudad', o: {hora: 'noche', seed: 83}, grande: {t: '+300', s: 'Sucursales hoy', d: 1.6, y: 620}},
+  {seg: 6, set: 'coloso', o: {obj: 'anillo', amb: 'oro'}, cam: KO('anillo'), titulo: ['¿Qué dejarías en prenda', 'si necesitaras plata hoy?'], ty: 1400}]},
+ 100: {part: {tipo: 'estampillas'}, tomas: [
+  {seg: 0, f: [0, .56], set: 'coloso', o: {obj: 'libreta', amb: 'alba', particulas: 'estampillas'}, cam: K0('libreta', 1.28), titulo: ['Estampillas en el aula', 'y no eran para cartas'], td: .15, td2: .6, ty: TY},
+  {seg: 0, f: [.56, 1], set: 'coloso', o: {obj: 'libreta', amb: 'alba', particulas: 'estampillas'}, cam: KG('libreta')},
+  {seg: 1, f: [0, .45], set: 'barrio', o: {luz: .35, seed: 91}, part: {tipo: 'polvo', color: 0xffd0a8}},
+  {seg: 1, f: [.45, 1], set: 'coloso', o: {obj: 'libreta', amb: 'alba', particulas: 'estampillas'}, cam: KC('libreta', .35)},
+  {seg: 2, f: [0, .5], set: 'calle', o: {banco: 'CORREO', autos: false, bl: .16, seed: 92, gente: 40}, part: {tipo: 'polvo', color: 0xffd0a8}, cam: {de: [1.5, 6, -24], a: [0, 9.5, -56], mira: [0, 10, -120], fov: 48}, bloom: .3},
+  {seg: 2, f: [.5, 1], set: 'coloso', o: {obj: 'cupon', texto: 'ESTAMPILLA DE AHORRO', sub: 'AHORRO ESCOLAR', valor: '$', pie: 'SE PEGA EN LA LIBRETA', tinta: '#8a2a1c', amb: 'alba', particulas: 'estampillas'}, cam: K0('cupon', 1.25)},
+  {seg: 3, set: 'coloso', o: {obj: 'alcancia', amb: 'alba', particulas: 'estampillas'}, cam: K0('alcancia', 1.25), grande: {t: '1915', s: 'Nace la Caja de Ahorro', d: 2.4, y: 1330}},
+  {seg: 4, set: 'mesa', o: {objetos: [{t: 'monedas', p: [0, 0, 0], n: 10}]}, part: {tipo: 'polvo'}, cam: {de: [-6, 9.5, 16], a: [-1.5, 7, 12.5], mira: [0, .8, 0], fov: 40}},
+  {seg: 5, set: 'grafico', o: {serie: [2, 2, 3, 3, 4, 6, 9, 14, 22, 36, 60, 100], color: NARANJA, dur: 2.6, p0: .3}, part: {tipo: 'brasas', color: 0xf2a03a}, grande: {t: '13 ceros', s: 'Perdió la moneda argentina', c: '#ff8a5a', d: 2.3}},
+  {seg: 6, set: 'coloso', o: {obj: 'libreta', amb: 'alba', particulas: 'estampillas'}, cam: KO('libreta'), titulo: ['¿Llegaste a tener', 'una libreta de ahorro?'], ty: TY}]},
+ 101: {part: {tipo: 'lluvia'}, tomas: [
+  {seg: 0, f: [0, .56], set: 'coloso', o: {obj: 'moneda', simbolo: '£', texto: 'PRÉSTAMOS SIN INTERÉS · DUBLÍN · ', amb: 'niebla', particulas: 'lluvia'}, cam: K0('moneda', 1.28), titulo: ['El autor de Gulliver', 'prestaba sin interés'], td: .15, td2: .6, ty: TY},
+  {seg: 0, f: [.56, 1], set: 'coloso', o: {obj: 'moneda', simbolo: '£', texto: 'PRÉSTAMOS SIN INTERÉS · DUBLÍN · ', amb: 'niebla', particulas: 'lluvia'}, cam: KG('moneda')},
+  {seg: 1, set: 'calle', o: {seed: 101, gente: 50}, tag: 'Dublín · principios del 1700', grande: {t: '£ 500', s: 'El fondo de Jonathan Swift', d: 1.4, y: 1240}},
+  {seg: 2, set: 'barrio', o: {luz: .3, haz: false, seed: 102}, cam: {de: [-50, 26, 150], a: [-20, 14, 118], mira: [0, 4, 87], fov: 44}, grande: {t: '£ 5 a £ 10', s: 'Cada préstamo', d: 1, y: 620}},
+  {seg: 3, set: 'ronda', o: {tipo: 'personas', n: 2, R: 4.5, dur: .8, fd: .008}, part: {tipo: 'brasas'}, cam: {de: [-9, 8, 25], a: [4, 6.5, 20], mira: [0, 1.6, 0], fov: 46}},
+  {seg: 4, set: 'mesa', o: {objetos: [{t: 'calendario', p: [-1.2, 0, -.6], mes: 'CADA SEMANA', dia: '7'}, {t: 'monedas', p: [2, 0, 1.4], n: 5}]}, part: {tipo: 'polvo'}},
+  {seg: 5, f: [0, .4], set: 'coloso', o: {obj: 'moneda', simbolo: '£', texto: 'PRÉSTAMOS SIN INTERÉS · DUBLÍN · ', amb: 'niebla', particulas: 'lluvia'}, cam: KC('moneda')},
+  {seg: 5, f: [.4, 1], set: 'ronda', o: {n: 14, dur: 1.6}, part: {tipo: 'brasas'}, grande: {t: '300', s: 'Fondos de préstamo en Irlanda · 1843', d: 1.3, y: 620}},
+  {seg: 6, set: 'coloso', o: {obj: 'moneda', simbolo: '£', texto: 'PRÉSTAMOS SIN INTERÉS · DUBLÍN · ', amb: 'niebla', particulas: 'lluvia'}, cam: KO('moneda'), titulo: ['¿Quién pondría', 'la firma por vos?'], ty: TY}]},
+ 102: {part: {tipo: 'billetes'}, tomas: [
+  {seg: 0, f: [0, .42], set: 'coloso', o: {obj: 'colchon', amb: 'noche', particulas: 'billetes'}, cam: K0('colchon', 1.28), titulo: ['Un colchón del tamaño', 'de un edificio'], td: .15, td2: .6, ty: TY},
+  {seg: 0, f: [.42, .72], set: 'coloso', o: {obj: 'colchon', amb: 'noche', particulas: 'billetes'}, cam: KG('colchon')},
+  {seg: 0, f: [.72, 1], set: 'coloso', o: {obj: 'colchon', amb: 'noche', particulas: 'billetes'}, cam: KC('colchon')},
+  {seg: 1, set: 'montana', o: {}, grande: {t: 'US$ 221.000 M', s: 'Fuera de los bancos · estimación, 2.º trim. 2026', d: 1.4, y: 620}},
+  {seg: 2, f: [0, .3], set: 'dormitorio', o: {}, part: {tipo: 'polvo'}, bloom: .28},
+  {seg: 2, f: [.3, .62], set: 'boveda', o: {}, part: {tipo: 'polvo'}},
+  {seg: 2, f: [.62, 1], set: 'ciudad', o: {hora: 'atardecer', seed: 111}},
+  {seg: 3, set: 'grafico', o: {barras: [{v: 47.5, t: '47', s: 'RESERVAS BCRA'}, {v: 221, t: '221', s: 'EL COLCHÓN', hi: true}], bw: 14, bg: 16}, part: {tipo: 'brasas'}, cam: {mira: [0, 40, 0]}, tag: 'Miles de millones de US$ · junio 2026'},
+  {seg: 4, set: 'calle', o: {banco: 'BANCO', autos: false, bl: .16, seed: 112, gente: 40}, cam: {de: [1.5, 6, -24], a: [0, 9.5, -56], mira: [0, 10, -120], fov: 48}, bloom: .3, grande: {t: '5,6 veces', s: 'Los depósitos en dólares del sistema', d: 1, y: 1260}},
+  {seg: 5, f: [0, .5], set: 'coloso', o: {obj: 'colchon', amb: 'noche', particulas: 'billetes'}, cam: KO('colchon', -1)},
+  {seg: 5, f: [.5, 1], set: 'coloso', o: {obj: 'llave', amb: 'noche'}, cam: KG('llave')},
+  {seg: 6, set: 'coloso', o: {obj: 'colchon', amb: 'noche', particulas: 'billetes'}, cam: KO('colchon'), titulo: ['¿En quién confiarías', 'para sacar la tuya?'], ty: TY}]},
+ 103: {part: {tipo: 'luciernagas', color: 0xc8a0ff}, tomas: [
+  {seg: 0, f: [0, .6], set: 'coloso', o: {obj: 'telefono', amb: 'violeta', particulas: 'luciernagas', draw: scrCodigo, luz: 0xd0a8ff}, cam: K0('telefono', 1.28), titulo: ['Te piden un código', 'de seis números'], td: .15, td2: .6, ty: 1400},
+  {seg: 0, f: [.6, 1], set: 'coloso', o: {obj: 'telefono', amb: 'violeta', particulas: 'luciernagas', draw: scrCodigo, luz: 0xd0a8ff}, cam: KC('telefono'), toff: 2.6},
+  {seg: 1, set: 'coloso', o: {obj: 'candado', amb: 'violeta', abierto: true, particulas: 'luciernagas'}, cam: K0('candado', 1.2)},
+  {seg: 2, f: [0, .55], set: 'telefono', o: {draw: scrPideTransfer, manga: 0x4a3a6b}},
+  {seg: 2, f: [.55, 1], set: 'barrio', o: {luz: .2, seed: 121}},
+  {seg: 3, set: 'ciudad', o: {hora: 'noche', seed: 122}, grande: {t: '5.509', s: 'Ataques en un año · ciudad de Buenos Aires', d: 1.5, y: 620}},
+  {seg: 4, set: 'plaza', o: {cols: 20, filas: 12, sep: 2.4, jit: .3, resalta: (i) => (i * 37) % 100 < 84, rl: 30}, cam: {de: [-24, 30, 44], a: [-4, 22, 32], mira: [0, 0, 1], fov: 44}, grande: {t: '4.637', s: 'Se hicieron pasar por la víctima', d: 1.2, y: 620}},
+  {seg: 5, set: 'ronda', o: {tipo: 'personas', n: 10, R: 8, dur: 1.8, fd: .008}},
+  {seg: 6, set: 'coloso', o: {obj: 'telefono', amb: 'violeta', particulas: 'luciernagas', draw: scrDosPasos, luz: 0xd0a8ff}, cam: K0('telefono', 1.15), titulo: ['¿Ya activaste la verificación', 'en dos pasos?'], ty: 1400}]},
  // Muestra de los colosos (no es un reel): node motor/render.mjs 0 --prueba
  0: {tomas: [
   {seg: 0, set: 'coloso', o: {obj: 'moneda'}},
@@ -296,5 +426,22 @@ export const REELS = {
   {seg: 3, set: 'coloso', o: {obj: 'alcancia', amb: 'oro'}},
   {seg: 4, set: 'coloso', o: {obj: 'billete', amb: 'noche', particulas: 'billetes'}},
   {seg: 5, set: 'coloso', o: {obj: 'telefono', amb: 'noche', particulas: 'polvo', draw: scrApp}},
-  {seg: 6, set: 'coloso', o: {obj: 'puerta', amb: 'oro'}}]}
+  {seg: 6, set: 'coloso', o: {obj: 'puerta', amb: 'oro'}}]},
+ // Muestra de los objetos, ambientes y partículas agregados el 8 dic (no son reels): node motor/render.mjs 1 --prueba y 2 --prueba
+ 1: {tomas: [
+  {seg: 0, set: 'coloso', o: {obj: 'barriles', amb: 'incendio', particulas: 'ceniza'}},
+  {seg: 1, set: 'coloso', o: {obj: 'tarjeta', amb: 'noche', particulas: 'polvo'}},
+  {seg: 2, set: 'coloso', o: {obj: 'cupon', amb: 'verde', particulas: 'papeles'}},
+  {seg: 3, set: 'coloso', o: {obj: 'zapallo', amb: 'ocaso', particulas: 'hojas'}},
+  {seg: 4, set: 'coloso', o: {obj: 'anillo', amb: 'oro'}},
+  {seg: 5, set: 'coloso', o: {obj: 'libreta', amb: 'alba', particulas: 'estampillas'}},
+  {seg: 6, set: 'coloso', o: {obj: 'colchon', amb: 'noche', particulas: 'billetes'}}]},
+ 2: {part: {tipo: 'brasas'}, tomas: [
+  {seg: 0, set: 'coloso', o: {obj: 'moneda', simbolo: '£', amb: 'niebla', particulas: 'lluvia'}},
+  {seg: 1, set: 'coloso', o: {obj: 'billete', estilo: 'antiguo', amb: 'azul', particulas: 'nieve', fd: .0011}},
+  {seg: 2, set: 'coloso', o: {obj: 'telefono', amb: 'violeta', particulas: 'luciernagas'}},
+  {seg: 3, set: 'calle', o: {seed: 5}, part: {tipo: 'ceniza'}},
+  {seg: 4, set: 'ciudad', o: {hora: 'atardecer', seed: 3}},
+  {seg: 5, set: 'barrio', o: {}, part: {tipo: 'nieve'}},
+  {seg: 6, set: 'mesa', o: {objetos: [{t: 'monedas', p: [0, 0, 0], n: 6}]}}]}
 };

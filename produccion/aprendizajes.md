@@ -2,6 +2,71 @@
 
 Bitácora diaria: qué se midió, qué se concluyó y qué se cambia en la tanda siguiente. Lo más nuevo va arriba. Antes de producir, leer las tres últimas entradas.
 
+## 2026-12-08 · análisis reel por reel (5, 6 y 7 de diciembre) y tanda 94–103
+
+**Lectura** (archivo `metricas/2026-12-08.json`, tomada el 7 de diciembre a las 23:45, hora de Argentina). Mediana de los últimos 20 reels: 270 vistas, 11,2 s vistos, 30 % de retención. Mejores históricos: 12 (8.727 vistas), 13 (6.267), 50 (5.957 con 23 s vistos), 14 (4.020).
+
+| Reel | Publicado | Vistas | Alcance | Seg. vistos | Ret. | L / C / S / G | Veredicto |
+|---|---|---|---|---|---|---|---|
+| 73 doce bancos | 5 dic 10:00 | 149 | 124 | 17,7 | 47 % | 1 / 0 / 1 / 1 | **Funcionó:** primera toma en mundo abierto (yacimiento) y un remate que cierra el sentido; la mejor retención de los nueve. **Falló:** tema corporativo (préstamo sindicado de YPF) y gancho que empieza con "Esta semana" y una cifra: no salió de los seguidores. **Distinto:** abrir con las personas ("doce bancos juntaron lo que ninguno quiso prestar solo"). |
+| 72 riesgo país | 5 dic 15:00 | 163 | 137 | 8,4 | 24 % | 0 / 0 / 0 / 1 | **Falló todo lo de arriba:** tema de mercados, gancho abstracto ("un número se movió 61 puntos"), tres segundos casi quietos sobre una torre con pantalla y un segmento de 6 s con gráfico. **Distinto:** no hacerlo, o contarlo desde lo que paga de más una persona por pedir prestado. |
+| 64 IA y pizzas | 5 dic 20:00 | 202 | 175 | 10,9 | 34 % | 2 / 0 / 0 / 0 | **Funcionó:** gancho con escena concreta (una IA pidió nueve pizzas): el mejor alcance de los de este grupo. **Falló:** la primera toma era una ciudad genérica (ni pizza ni máquina), el desarrollo era una lista de tres pasos y hubo una toma de 8,4 s con el teléfono en manos. **Distinto:** la pizza en gigante en la toma 0 y cortar la toma larga. |
+| 66 aguinaldo | 6 dic 10:00 | 1.342 | 1.200 | 10,6 | 31 % | 28 / 0 / 2 / 2 | **Funcionó:** tema de bolsillo con fecha y "uno de cada cuatro argentinos": único que salió de los seguidores. **Falló:** la retención es la normal (31 %): adentro es una lista de porcentajes. **Lección:** el tema da el alcance; la retención hay que ganarla con relato. |
+| 65 bitcoin | 6 dic 15:00 | 160 | 140 | 5,0 | 14 % | 0 / 0 / 0 / 0 | **El peor:** cifra suelta de entrada ("se esfumaron 350.000 millones"), tema de mercados, torre con pantalla. Se pierde a la gente en 5 s. **Distinto:** descartar este tipo de tema. |
+| 67 colchón | 6 dic 20:00 | 179 | 154 | 14,2 | 41 % | 1 / 0 / 0 / 1 | **Funcionó:** lo visual (montaña de dólares en mundo abierto) retuvo 41 %. **Falló:** el gancho arranca con la cifra y no con una escena; no salió de los seguidores. **Se rehace hoy** como reel 102, con otra primera frase y otra primera toma. |
+| 70 antifraude (parcial, 14 h) | 7 dic 10:00 | 133 | 120 | 8,8 | 26 % | 1 / 0 / 0 / 0 | Ayer, con 3 h, tenía 87 vistas y 4,5 s. **Falló:** gancho institucional ("tu banco está obligado a vigilar") y primera toma con un banco genérico. Se vuelve a mirar mañana. |
+| 68 bancos prestan menos (parcial, 9 h) | 7 dic 15:00 | 181 | 173 | 11,0 | 37 % | 1 / 0 / 0 / 0 | Paradoja clara en la primera frase, pero sujeto institucional ("los bancos argentinos"). Se vuelve a mirar mañana. |
+| 71 hipotecas (parcial, 4 h) | 7 dic 20:00 | 135 | 121 | 8,6 | 28 % | 1 / 0 / 0 / 0 | Gancho con cifra y "En diez meses"; barrio de casas en la toma 0 (mundo abierto) pero sin un objeto que cuente la historia. Se vuelve a mirar mañana. |
+
+**Qué se ve en conjunto**
+
+1. Los nueve son del formato viejo (rastreador, "Primero, Segundo, Tercero", música). Los cambios anotados ayer todavía no salieron al aire: no hay lectura de ellos y no se revierte nada. El 8 de diciembre sale el 69, también del formato viejo. La primera comprobación real es sobre los reels del 9 de diciembre.
+2. Las vistas no crecen después del primer día (73, 64, 66, 65 y 67 quedaron iguales entre ayer y hoy). Cada reel se juega todo en sus primeras horas, y el alcance es casi igual a las vistas: salvo el 66, solo los vio la audiencia propia (120 a 200 personas).
+3. Cero comentarios en los nueve y tres compartidos en total: las preguntas finales eran retóricas, no se podían contestar.
+4. Los mundos abiertos retienen más (73: 47 %; 67: 41 %) que la torre con pantalla (65: 14 %; 72: 24 %). Coincide con la indicación del dueño de la cuenta.
+5. En los nueve, los cuadros de 0,4 s, 1,6 s y 3,2 s son casi iguales, con un título que repite lo que dice la voz y tapa la escena, y el video arranca con un fundido desde negro.
+6. Horario: mediana de vistas 149 a las 10:00, 163 a las 15:00 y 179 a las 20:00, pero con temas distintos en cada franja. No alcanza para decidir: se mantienen los tres horarios.
+
+**Cambios en la tanda de hoy (94–103)**
+
+| Falla detectada | Cambio | Hipótesis | Qué se comprueba |
+|---|---|---|---|
+| Gancho con fecha o cifra suelta | La primera frase arranca con una persona o una escena y su verbo; sin "Esta semana" ni número de entrada | Más gente pasa los 3 s | Segundos vistos por encima de 11,2 (mediana de los últimos 20) |
+| Guion de informe (tres datos) | Relato con vuelta: qué quería, qué pasó, cómo terminó; el dato que completa el sentido va al final | Sube la retención | Retención por encima de 30 % |
+| Cero comentarios | La pregunta final se contesta con la experiencia propia ("¿llegaste a tener una libreta de ahorro?") | Aparecen comentarios | Al menos un comentario por reel |
+| 8 de 9 temas de mercados o instituciones | 8 de 10 son historias con persona y lugar; 2 son de bolsillo contadas como escena | Vuelven a salir de la audiencia propia | Vistas por encima de 270 y al menos un reel por encima de 1.000 |
+| Toma 0 genérica, quieta y con fundido | Toma 0 con el objeto de la historia en gigante, cámara que avanza rápido en el primer segundo, sin fundido desde negro | El primer cuadro ya cuenta la historia | Segundos vistos de los reels del 9 contra los 10 s de los reels 64–73 |
+| Título que repite la voz y tapa la escena | Título corto de dos líneas, debajo del objeto, desde los 0,15 s | Se entiende sin sonido y no tapa | Mirar la portada y el primer segundo de cada reel publicado |
+| Tomas de 6 a 8 s | Ninguna toma dura más de 5,5 s: los segmentos largos se parten en dos tomas (9 a 12 tomas por reel) | Menos caída en la mitad | Retención |
+| Todos los reels se veían iguales | Cada reel tiene su objeto, su ambiente y sus partículas (ceniza, nieve, hojas, lluvia, estampillas, papeles, billetes, luciérnagas, brasas, polvo) | Se distinguen en la grilla | Mirar la grilla del perfil el 10 |
+
+**Motor (subido hoy)**
+
+- Objetos gigantes nuevos en `coloso`: `barriles` (tabla sobre dos barriles), `tarjeta` (de cartón o moderna), `cupon` (estampilla o vale), `zapallo`, `anillo`, `libreta` y `colchon`. La moneda acepta `simbolo` y `tinte`; el billete, `estilo: 'antiguo'`.
+- Ambientes nuevos: `incendio`, `alba`, `azul`, `verde`, `violeta` y `niebla`.
+- Partículas nuevas: `ceniza`, `luciernagas`, `lluvia`, `hojas`, `papeles` y `estampillas`. Ahora todas las tomas de todos los mundos llevan una capa de partículas (`part` en el reel o en la toma).
+- Arreglos: el signo de la moneda gigante salía girado 90° (se ve en la muestra del 7); la niebla lavaba los objetos anchos; dos pantallas distintas del teléfono gigante compartían mundo; brillo quemado de los autos frente al banco (`autos: false`); duración mínima de 30,4 s.
+
+**Reel rehecho:** el 67 (colchón) vuelve como 102 con "Imaginate un colchón del tamaño de un edificio" y un colchón gigante en la toma 0. El dato se actualizó: 221.000 millones de dólares al segundo trimestre de 2026 (el 67 decía 268.000 millones, que incluía los depósitos en bancos del país).
+
+**Fuentes de la tanda (leídas el 7 y 8 de diciembre)**
+
+- 94 tabla y dos barriles: Wikipedia en inglés «Amadeo Giannini» y Britannica «A. P. Giannini». Bank of Italy fundado en San Francisco en 1904; terremoto de 1906; plata sacada en un carro de basura; tabla sobre dos barriles en la calle; préstamos con un apretón de manos; "every loan was repaid" (según contó él); luego Bank of America.
+- 95 cena sin billetera: Diners Club «History» e History.com. Nueva York, 1949 (History.com lo da como "allegedly"); tarjeta de cartón en 1950; 42.000 socios en 1951.
+- 96 cupón de Ponzi: Smithsonian Magazine, National Postal Museum e History.com. Boston, 1920; 50 % en 45 días; unas 40.000 personas; unos 15 millones de dólares en ocho meses; 61 dólares en cupones.
+- 97 billete y condena: Wikipedia en inglés «Johan Palmstruch» y «Stockholms Banco». Billetes en 1661; monedas de cobre que viajaban en carro; condena en 1668 con la pena conmutada por prisión; el banco pasó al Parlamento y hoy es el Riksbank, el banco central más antiguo.
+- 98 garaje de Bernal: Tiempo Argentino (15 dic 2021), Página/12 y cronología de 1995 en eumed.net. 1.º de mayo de 1995, garaje, unas veinte personas; vale "crédito"; texto «Todo empezó con un zapallo a media noche: la historia oficial»; 2,5 millones de personas estimadas a mediados de 2002; créditos falsos.
+- 99 préstamo sin interés: Expansión (23 ago 2026), México Desconocido y Wikipedia en inglés. Fundado en 1775 por Pedro Romero de Terreros con 300.000 pesos de oro; sin interés, con limosna voluntaria; interés fijo desde 1782; "catres, pelotas, libros y hasta calzones"; más de 300 sucursales.
+- 100 libreta de la escuela: El Litoral, 17 abr 2023. Caja creada en 1915; la maestra con la plancha de estampillas; la libreta se llevaba al correo; la moneda "perdió 13 ceros".
+- 101 préstamo de Gulliver: Wikipedia en inglés «Irish loan funds», P2P Foundation y Marginal Revolution. Fondo de 500 libras a principios del 1700; préstamos de 5 a 10 libras sin interés, en cuotas semanales, con dos vecinos como garantes; 300 fondos en 1843.
+- 102 colchón: Infobae, 29 sep y 10 oct 2026, con la Balanza de Pagos del INDEC. 221.066 millones de dólares al 2.º trimestre de 2026; 4,6 a 4,7 veces las reservas (47.482 millones); 5,6 veces los depósitos en dólares.
+- 103 seis números: iProfesional, 2 dic 2026, con datos de la Fiscalía porteña y la UFECI. 5.509 ataques a cuentas de WhatsApp en la ciudad de Buenos Aires en un año; en 4.637 se hicieron pasar por la víctima.
+- Descartados por no poder verificarlos hoy: el peso de las planchas de cobre suecas, el restaurante de la cena de McNamara como dato firme y la encuesta del 63 % que pidió prestado (es de julio).
+
+**A comprobar mañana:** los parciales 70, 68 y 71 con más de 24 h, y el 69 como última referencia del formato viejo. **El 10 de diciembre:** los tres reels del 9 (103, 98 y 94) contra la tabla de arriba. Un cambio que no mejore en dos lecturas seguidas (10 y 11 de diciembre) se revierte.
+
+**Problemas del proceso:** la voz falló en 4 de 10 pedidos por mandarlos todos juntos (el flujo acepta hasta 4 a la vez); se repitieron de a uno y salieron bien. Desde ahora, de a dos.
+
 ## 2026-12-07 (mediodía) · indicación de diseño del dueño de la cuenta
 
 **Qué dijo:** los reels que más resultado tienen son los de mundos muy 3D que arrancan en un mundo abierto y grande, mostrando una escena. No tiene que ser una ciudad literal: es "el detalle en grande", el objeto de la historia mostrado en gigante dentro del mundo. También pidió cambiar el diseño de las partículas.

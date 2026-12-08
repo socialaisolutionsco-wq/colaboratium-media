@@ -4,7 +4,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-import {SETS} from './mundo.js';
+import {SETS, particulas} from './mundo.js';
 import {REELS} from './reels.js';
 
 const Q = new URLSearchParams(location.search), RW = +(Q.get('w') || 720), RH = Math.round(RW * 16 / 9);
@@ -27,10 +27,16 @@ const STOP = new Set('porque cuando desde hasta todos todas todavía tienen tien
 
 let R, AL, TOMAS, FIN, DUR, GRUPOS, cache = {};
 window.setup = async (n) => {
-  await Promise.all(['400 20px Anton', '400 20px "Anonymous Pro"', '700 20px "Anonymous Pro"', '500 20px "DM Sans"', '600 20px "DM Sans"', '700 20px "DM Sans"'].map(f => document.fonts.load(f, 'Añ 123'))); await document.fonts.ready; R = REELS[n]; AL = (await (await fetch('../alineacion.json')).json())[n];
-  const S = AL.segs.map((s, i) => i === 0 ? 0 : s.t0 - .14); FIN = AL.segs[7].t0 - .22; DUR = AL.dur + 1.5; const SE = (k) => k === 6 ? FIN : S[k + 1];
+  await Promise.all(['400 20px Anton', '400 20px "Anonymous Pro"', '700 20px "Anonymous Pro"', '500 20px "DM Sans"', '600 20px "DM Sans"', '700 20px "DM Sans"'].map(f => document.fonts.load(f, 'Añ 123'))); await document.fonts.ready; R = REELS[n]; { const todas = await (await fetch('../alineacion.json')).json(); AL = todas[n] || todas[R.al ?? '0']; }
+  const S = AL.segs.map((s, i) => i === 0 ? 0 : s.t0 - .14); FIN = AL.segs[7].t0 - .22; DUR = Math.max(AL.dur + 1.5, 30.4); const SE = (k) => k === 6 ? FIN : S[k + 1];
   TOMAS = R.tomas.map((t, i) => { const a = S[t.seg], b = SE(t.seg), f = t.f || [0, 1]; return Object.assign({}, t, {t0: a + (b - a) * f[0], t1: a + (b - a) * f[1], i}); });
-  for (const t of TOMAS) { const key = t.set + JSON.stringify(t.o || {}, (k, v) => typeof v === 'function' ? v.toString().slice(0, 80) : v); t.w = cache[key] || (cache[key] = SETS[t.set](t.o || {})); }
+  // Partículas con movimiento en todas las tomas: el coloso trae las suyas; a los demás mundos se les agrega una capa
+  // (t.part o R.part: {tipo, n, color, size}; por defecto polvo) en una caja entre la cámara y lo que mira, más discos suaves cerca de la cámara.
+  for (const t of TOMAS) { const P = t.set === 'coloso' || t.part === false ? null : (t.part || R.part || {tipo: 'polvo'}), fn = (k, v) => typeof v === 'function' ? v.toString() : v, key = t.set + JSON.stringify(t.o || {}, fn) + (P ? JSON.stringify([P, t.cam || 0]) : '');
+    if (!cache[key]) { const w = SETS[t.set](t.o || {}); if (P) { const c = Object.assign({}, w.cam, t.cam || {}), a = c.a || c.de, m = c.miraA || c.mira, d = Math.max(6, Math.hypot(a[0] - m[0], a[1] - m[1], a[2] - m[2])), K = d / 180, pts = [c.de, a, c.mira, m], mn = k => Math.min(...pts.map(p => p[k])), mx = k => Math.max(...pts.map(p => p[k]));
+        const inst = ['billetes', 'hojas', 'papeles', 'estampillas', 'lluvia'].includes(P.tipo), f1 = particulas(w.scene, Object.assign({n: P.tipo === 'lluvia' ? 700 : inst ? 220 : 1100, caja: [mn(0) - d * .45, Math.max(.2, mn(1) - d * .25), mn(2) - d * .3, mx(0) + d * .45, mx(1) + d * .4, mx(2) + d * .1], esc: K, seed: 5}, P, {size: (P.size ?? ({brasas: 2.3, polvo: 1.6, nieve: 1.6, ceniza: 1.8, luciernagas: 3.2, lluvia: 1.5}[P.tipo] ?? 1.7)) * K}));
+        const q = [0, 1, 2].map(k => a[k] + (m[k] - a[k]) * .3), f2 = particulas(w.scene, {tipo: 'bokeh', n: 24, caja: [q[0] - d * .25, Math.max(.1, q[1] - d * .12), q[2] - d * .25, q[0] + d * .25, q[1] + d * .16, q[2] + d * .25], color: P.bokeh ?? P.color ?? 0xffd48a, size: d * .04, esc: K, seed: 9}), u0 = w.upd; w.upd = (u, p, tt) => { u0(u, p, tt); f1(u); f2(u); }; }
+      cache[key] = w; } t.w = cache[key]; }
   // subtítulos: grupos cortos de palabras
   GRUPOS = []; let g = []; const W = AL.words.filter(w => w.seg < 7); W.forEach((w, i) => { g.push(w); const len = g.map(x => x.w).join(' ').length, end = /[.,:;?!]$/.test(w.w), nx = W[i + 1]; if (end || g.length >= 4 || len > 20 || !nx || nx.seg !== w.seg) { GRUPOS.push(g); g = []; } });
   GRUPOS.forEach((g, i) => { g.t0 = g[0].t0 - .06; g.t1 = GRUPOS[i + 1] ? Math.min(GRUPOS[i + 1][0].t0 - .06, g[g.length - 1].t1 + .9) : g[g.length - 1].t1 + .5; });
@@ -58,11 +64,11 @@ function overlay(t, tm) {
   const big = $('#big'); if (tm.grande) { const key = tm.grande.t + tm.grande.s; big.style.display = 'block'; if (lastBig !== key) { $('#b1').textContent = tm.grande.t; $('#b2').textContent = tm.grande.s || ''; fit($('#b1'), 960); lastBig = key; } const d0 = tm.grande.d ?? .5; big.style.display = 'block'; big.style.top = (tm.grande.y ?? 880) + 'px'; big.style.opacity = clamp((u - d0) / .2); big.style.transform = `scale(${lerp(1.25, 1, eo((u - d0) / .4))})`; $('#b1').style.color = tm.grande.c || ''; } else big.style.display = 'none';
   // claves
   const trk = $('#trk'); if (R.claves && seg >= 2) { trk.style.display = 'block'; const s2 = AL.segs[2].t0 - .14; trk.style.opacity = clamp((t - s2) / .3); let nrev = 0; R.claves.forEach((c, i) => { const ts = AL.segs[2 + i].t0 + (c.d ?? .9), on = t >= ts, el = $('#chip' + i); el.classList.toggle('on', on); el.classList.toggle('act', on && seg === 2 + i); el.style.transform = on ? `scale(${lerp(1.14, 1, eo((t - ts) / .3))})` : ''; if (on) nrev++; }); $('#trkt').textContent = (R.rotulo || 'LAS CLAVES') + ' · ' + nrev + '/3'; const sm = $('#suma'), ts = AL.segs[5].t0 + (R.sumad ?? .5); sm.style.opacity = R.suma ? clamp((t - ts) / .25) : 0; sm.style.transform = `scaleX(${lerp(.6, 1, eo((t - ts) / .35))})`; } else trk.style.display = 'none';
-  $('#dip').style.opacity = tm.i === 0 ? clamp(1 - t / .35) : clamp(.55 - u / .2 * .55);
+  $('#dip').style.opacity = tm.i === 0 ? 0 : clamp(.45 - u / .16 * .45);
 }
 window.renderFrame = (t) => {
   const tm = TOMAS.find(x => t >= x.t0 && t < x.t1) || TOMAS[TOMAS.length - 1];
-  if (t < FIN + .3) { const u = t - tm.t0, d = tm.t1 - tm.t0, p = clamp(u / d), c = Object.assign({}, tm.w.cam, tm.cam || {}), e = lerp(eo(p), p, .45);
+  if (t < FIN + .3) { const u = t - tm.t0, d = tm.t1 - tm.t0, p = clamp(u / d), c = Object.assign({}, tm.w.cam, tm.cam || {}), e = tm.i === 0 ? lerp(1 - Math.pow(1 - p, 3.4), p, .3) : lerp(eo(p), p, .45);
     const de = c.de, a = c.a || c.de, m = c.mira, ma = c.miraA || c.mira, sh = c.sh ?? .012;
     cam.setViewOffset(RW, RH, 0, Math.round((tm.oy ?? (R.claves && tm.seg >= 2 ? .085 : .02)) * RH), RW, RH);
     cam.position.set(lerp(de[0], a[0], e), lerp(de[1], a[1], e), lerp(de[2], a[2], e)); cam.fov = lerp(c.fov, c.fovA ?? c.fov, e); cam.updateProjectionMatrix();
