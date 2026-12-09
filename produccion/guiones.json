@@ -49,7 +49,18 @@
    "Y la de Jujuy abrió en dos mil cuatro: ciento noventa y un años después.",
    "¿Y vos, cuánto llevás esperando que te devuelvan algo?",
    "Seguinos."
-  ]
+  ],
+  "voz": [
+   "[intrigued] A Belgrano le dieron un premio por ganar dos batallas. Él pidió... que lo gastaran en ESCUELAS.",
+   "Era mil ochocientos trece. El premio: cuarenta mil pesos fuertes.",
+   "Pidió cuatro: en Tarija, Jujuy, Tucumán y Santiago del Estero.",
+   "[serious] Pero pasaron los gobiernos... y esa plata NUNCA llegó.",
+   "La de Tarija abrió en mil novecientos setenta y cuatro. La de Tucumán, en el noventa y ocho.",
+   "Y la de Jujuy abrió en dos mil cuatro: ciento noventa y un años... DESPUÉS.",
+   "[curious] ¿Y vos, cuánto llevás esperando que te devuelvan algo?",
+   "Seguinos."
+  ],
+  "musica": "historia"
  },
  "108": {
   "slug": "reel108_dickens_y_la_deuda_del_padre",
@@ -75,7 +86,18 @@
    "Cuando entendió el engaño, tuvo tanta vergüenza que no lo denunció. Y Lustig intentó venderla otra vez.",
    "¿Y vos, alguna vez callaste una estafa por vergüenza?",
    "Seguinos."
-  ]
+  ],
+  "voz": [
+   "[intrigued] Un hombre vendió la Torre Eiffel. Como CHATARRA. Y el comprador... le pagó.",
+   "París, mil novecientos veinticinco. Victor Lustig se presentó como alto funcionario del Ministerio de Correos.",
+   "Citó a unos chatarreros en un hotel caro y les dijo que el gobierno iba a desarmar la torre.",
+   "Siete mil trescientas toneladas de hierro... al mejor postor.",
+   "Uno de ellos, André Poisson, le creyó. Y pagó.",
+   "[amused] Cuando entendió el engaño, tuvo TANTA vergüenza que no lo denunció. Y Lustig... intentó venderla otra vez.",
+   "[curious] ¿Y vos, alguna vez callaste una estafa por vergüenza?",
+   "Seguinos."
+  ],
+  "musica": "intriga"
  },
  "110": {
   "slug": "reel110_de_donde_sale_el_aguinaldo",
@@ -88,7 +110,18 @@
    "Desde el sesenta y ocho se paga en dos mitades.",
    "¿Y vos, el tuyo lo guardás o ya tiene destino?",
    "Seguinos."
-  ]
+  ],
+  "voz": [
+   "[intrigued] En diciembre, tu jefe podía darte una plata extra... O NADA. Así era el aguinaldo antes de ser un derecho.",
+   "En mil novecientos diez, el intendente porteño ordenó pagar uno: el Aguinaldo del Centenario.",
+   "En el veinticuatro, Jujuy lo hizo LEY para sus empleados públicos.",
+   "Y el veinte de diciembre del cuarenta y cinco... un decreto lo volvió OBLIGATORIO en todo el país.",
+   "Decía cuánto: la doceava parte de lo ganado en el año.",
+   "Desde el sesenta y ocho se paga en dos mitades.",
+   "[curious] ¿Y vos, el tuyo lo guardás... o ya tiene destino?",
+   "Seguinos."
+  ],
+  "musica": "barrio"
  },
  "111": {
   "slug": "reel111_newton_y_la_burbuja",
@@ -128,5 +161,77 @@
    "¿Y vos, sabés cuánto terminás pagando por lo que pedís?",
    "Seguinos."
   ]
+ },
+ "103": {
+  "slug": "reel103_seis_numeros",
+  "seg": [
+   "Te llaman de soporte técnico y te piden un código de seis números. No lo digas.",
+   "Con ese código te roban el WhatsApp.",
+   "Después le escriben a tu familia, haciéndose pasar por vos, y le piden plata urgente.",
+   "En la ciudad de Buenos Aires hubo más de cinco mil quinientos ataques así en un año.",
+   "En más de cuatro mil seiscientos, se hicieron pasar por la víctima para pedir transferencias.",
+   "No roban una clave. Roban la confianza que tu gente tiene en vos.",
+   "¿Y vos, ya activaste la verificación en dos pasos?",
+   "Seguinos."
+  ],
+  "voz": [
+   "[intrigued] Te llaman de soporte técnico... y te piden un código de SEIS números. [firm] NO lo digas.",
+   "Con ese código... te roban el WhatsApp.",
+   "Después le escriben a tu familia, haciéndose pasar por vos, y le piden plata. URGENTE.",
+   "En la ciudad de Buenos Aires hubo MÁS de cinco mil quinientos ataques así... en un año.",
+   "En más de cuatro mil seiscientos, se hicieron pasar por la víctima para pedir transferencias.",
+   "[reflective] No roban una clave. Roban la CONFIANZA... que tu gente tiene en vos.",
+   "[curious] ¿Y vos, ya activaste la verificación en dos pasos?",
+   "Seguinos."
+  ],
+  "musica": "intriga"
+ },
+ "98": {
+  "slug": "reel98_garaje_de_bernal",
+  "seg": [
+   "Veinte vecinos se juntaron en un garaje de Bernal a cambiar cosas. Sin un peso.",
+   "Fue el primero de mayo de mil novecientos noventa y cinco. Nacía el club del trueque.",
+   "Para intercambiar usaban un vale propio: el crédito.",
+   "Su historia oficial se titula: todo empezó con un zapallo.",
+   "En la crisis de dos mil dos llegaron a participar dos millones y medio de personas.",
+   "Después aparecieron créditos falsos, y se perdió la confianza. Sin ella, el vale era solo papel.",
+   "¿Y vos, qué cambiarías si mañana no hubiera plata?",
+   "Seguinos."
+  ],
+  "voz": [
+   "[intrigued] Veinte vecinos se juntaron en un garaje de Bernal a cambiar cosas. Sin UN peso.",
+   "Fue el primero de mayo de mil novecientos noventa y cinco. Nacía... el club del trueque.",
+   "Para intercambiar usaban un vale propio: el crédito.",
+   "[amused] Su historia oficial se titula: todo empezó... con un zapallo.",
+   "En la crisis de dos mil dos llegaron a participar DOS MILLONES Y MEDIO de personas.",
+   "[reflective] Después aparecieron créditos falsos... y se perdió la confianza. Sin ella, el vale era solo papel.",
+   "[curious] ¿Y vos, qué cambiarías si mañana no hubiera plata?",
+   "Seguinos."
+  ],
+  "musica": "historia"
+ },
+ "94": {
+  "slug": "reel94_tabla_y_dos_barriles",
+  "seg": [
+   "Un banquero puso una tabla sobre dos barriles, en plena calle. Y empezó a prestar plata.",
+   "San Francisco, mil novecientos seis. Un terremoto y un incendio habían destruido la ciudad.",
+   "Amadeo Giannini había sacado la plata de su banco en un carro de basura, escondida bajo los desperdicios.",
+   "Mientras otros bancos seguían cerrados, él prestaba para reconstruir. Bastaba un apretón de manos.",
+   "Años después contó que le devolvieron cada préstamo.",
+   "Aquel banco para inmigrantes terminó siendo el Bank of America.",
+   "¿Y vos, le prestarías a alguien solo por su palabra?",
+   "Seguinos."
+  ],
+  "voz": [
+   "[intrigued] Un banquero puso una tabla sobre dos barriles, en plena calle... Y empezó a prestar plata.",
+   "San Francisco, mil novecientos seis. Un terremoto y un incendio habían DESTRUIDO la ciudad.",
+   "Amadeo Giannini había sacado la plata de su banco en un carro de basura... escondida bajo los desperdicios.",
+   "Mientras otros bancos seguían cerrados, él prestaba para reconstruir. Bastaba... un apretón de manos.",
+   "[warm] Años después contó que le devolvieron CADA préstamo.",
+   "Aquel banco para inmigrantes terminó siendo... el Bank of America.",
+   "[curious] ¿Y vos, le prestarías a alguien solo por su palabra?",
+   "Seguinos."
+  ],
+  "musica": "epica"
  }
 }

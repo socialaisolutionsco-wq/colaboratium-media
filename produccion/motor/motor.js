@@ -4,6 +4,8 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {ACABADO} from './fx.js';
 import {SETS, particulas} from './mundo.js';
 import {REELS} from './reels.js';
 
@@ -13,6 +15,7 @@ const ren = new THREE.WebGLRenderer({canvas: cv, antialias: true, preserveDrawin
 ren.setSize(RW, RH, false); ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFSoftShadowMap; ren.toneMapping = THREE.ACESFilmicToneMapping; ren.toneMappingExposure = 1.08;
 const cam = new THREE.PerspectiveCamera(45, RW / RH, .1, 2000), comp = new EffectComposer(ren); comp.setSize(RW, RH);
 const rp = new RenderPass(new THREE.Scene(), cam), bloom = new UnrealBloomPass(new THREE.Vector2(RW, RH), .55, .7, .8); comp.addPass(rp); comp.addPass(bloom); comp.addPass(new OutputPass());
+const acab = new ShaderPass(ACABADO), FX = acab.uniforms, VS = new THREE.Vector3(); FX.uAsp.value = RH / RW; comp.addPass(acab);
 
 const ICON = {
   ojo: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', carrito: '<path d="M3 4h2l2.5 11h10L20 7H6.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>', tarjeta: '<rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/>', huella: '<path d="M12 4a6 6 0 0 0-6 6v3M12 4a6 6 0 0 1 6 6v5M9 20c1-2 1-5 1-9a2 2 0 0 1 4 0c0 5-.5 7-1.5 9M6 17c.3-1 .4-2 .4-3M17.5 18c.3-1 .5-2 .5-3"/>',
@@ -44,7 +47,12 @@ window.setup = async (n) => {
   $('#trk .chips').innerHTML = (R.claves || []).map((c, i) => `<div class="chip" id="chip${i}"><div class="q">?</div><div class="in">${svg(c.ic)}<span>${c.t}</span></div></div>` + (i < 2 ? '<div class="mas">+</div>' : '')).join('');
   $('#suma').textContent = R.suma || ''; $('#brand img').src = $('#fin img').src = 'img/' + 'emblema.png'; $('#fin img').src = 'img/logo.png';
   await Promise.all([...document.images].map(im => im.decode ? im.decode().catch(() => 0) : 0));
-  return {dur: DUR, fin: FIN, tomas: TOMAS.map(t => ({i: t.i, t0: t.t0, t1: t.t1, set: t.set})), portada: R.portada ?? Math.min(TOMAS[0].t1 - .12, (TOMAS[0].td2 ?? .8) + .75)};
+  // eventos para la mezcla de sonido: aire en cada corte, golpe con los títulos, campana con los números, lo que pida la toma (sfx) y el cierre
+  const ev = [], r3 = (x) => +Math.max(0, x).toFixed(3); let pk = '';
+  TOMAS.forEach(t => { const kt = t.titulo ? t.titulo.join('|') : '', kg = t.grande ? t.grande.t + (t.grande.s || '') : ''; if (t.i > 0 && t.corte !== false) ev.push({t: r3(t.t0 - .17), k: t.i % 2 ? 'whoosh_suave' : 'whoosh_rapido'});
+    if (kt && kt !== pk.split('#')[0]) ev.push({t: r3(t.t0 + (t.td ?? .25)), k: t.i === 0 ? 'impacto' : 'golpe_suave'}); if (kg && kg !== pk.split('#')[1]) ev.push({t: r3(t.t0 + (t.grande.d ?? .5)), k: 'campana'});
+    if (t.sfx) ev.push({t: r3(t.t0 + (t.sfxd ?? .3)), k: t.sfx}); pk = kt + '#' + kg; }); ev.push({t: r3(FIN - .12), k: 'cierre'});
+  return {dur: DUR, fin: FIN, ev, musica: R.musica || null, tomas: TOMAS.map(t => ({i: t.i, t0: t.t0, t1: t.t1, set: t.set})), portada: R.portada ?? Math.min(TOMAS[0].t1 - .12, (TOMAS[0].td2 ?? .8) + .75)};
 };
 const fit = (el, max) => { el.style.fontSize = ''; let s = parseFloat(getComputedStyle(el).fontSize); while (el.scrollWidth > max && s > 40) { s -= 3; el.style.fontSize = s + 'px'; } };
 let lastTit = null, lastBig = null, lastTag = null, lastGi = -1;
@@ -72,7 +80,13 @@ window.renderFrame = (t) => {
     const de = c.de, a = c.a || c.de, m = c.mira, ma = c.miraA || c.mira, sh = c.sh ?? .012;
     cam.setViewOffset(RW, RH, 0, Math.round((tm.oy ?? (R.claves && tm.seg >= 2 ? .085 : .02)) * RH), RW, RH);
     cam.position.set(lerp(de[0], a[0], e), lerp(de[1], a[1], e), lerp(de[2], a[2], e)); cam.fov = lerp(c.fov, c.fovA ?? c.fov, e); cam.updateProjectionMatrix();
-    cam.lookAt(lerp(m[0], ma[0], e) + Math.sin(t * 1.3) * sh * 8, lerp(m[1], ma[1], e) + Math.sin(t * 1.7 + 1) * sh * 6, lerp(m[2], ma[2], e));
+    // golpe de cámara cuando entra un título o un número grande
+    const dq = tm.titulo ? (tm.td ?? .25) : tm.grande ? (tm.grande.d ?? .5) : null, kq = dq != null && u > dq ? Math.exp(-(u - dq) * 8) * Math.hypot(de[0] - m[0], de[1] - m[1], de[2] - m[2]) * .0045 : 0;
+    cam.lookAt(lerp(m[0], ma[0], e) + Math.sin(t * 1.3) * sh * 8 + Math.sin(u * 61) * kq, lerp(m[1], ma[1], e) + Math.sin(t * 1.7 + 1) * sh * 6 + Math.cos(u * 53) * kq, lerp(m[2], ma[2], e));
+    // acabado: golpe de zoom en los cortes, rayos de luz y destello hacia el sol o la luna del mundo
+    { const pun = tm.i === 0 ? 0 : clamp(1 - u / .26), pre = clamp((u - (d - .12)) / .12), sol = tm.sol ?? tm.w.sol ?? tm.w.scene.userData.sol; FX.uPunch.value = tm.corte === false ? 0 : pun * pun; FX.uPre.value = tm.corte === false ? 0 : pre * pre; FX.uT.value = t;
+      if (sol) { VS.set(sol[0], sol[1], sol[2]).project(cam); const on = VS.z < 1 && Math.abs(VS.x) < 1.6 && Math.abs(VS.y) < 1.6; FX.uSol.value.set(VS.x * .5 + .5, VS.y * .5 + .5); FX.uTinte.value.set(tm.w.tinte ?? tm.w.scene.userData.tinte ?? 0xffd9a0);
+        FX.uRayos.value = on ? (tm.rayos ?? tm.w.rayos ?? .34) : 0; FX.uFlare.value = on && Math.abs(VS.x) < 1 && Math.abs(VS.y) < 1 ? (tm.flare ?? tm.w.flare ?? .7) : 0; } else { FX.uRayos.value = 0; FX.uFlare.value = 0; } }
     tm.w.upd(u + (tm.toff ?? 0), p, t); rp.scene = tm.w.scene; bloom.strength = tm.bloom ?? .55; comp.render(); ren.getContext().finish(); }
   overlay(t, tm);
 };

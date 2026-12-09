@@ -27,6 +27,6 @@ for (const p of partes) { const file = path.join(out, `t${String(p.i).padStart(2
   for (let f = p.f0; f < p.f1; f++) { const b = await shot((f + .5) / FPS); if (!ff.stdin.write(b)) await new Promise(r => ff.stdin.once('drain', r)); }
   ff.stdin.end(); const code = await new Promise(r => ff.on('close', r)); if (code !== 0) { console.log('ffmpeg falló en toma', p.i); process.exit(1); } fs.renameSync(tmp, file); console.log(`reel ${n} toma ${p.i} cuadros ${p.f1 - p.f0} · ${((Date.now() - t00) / 1000).toFixed(0)} s`); }
 fs.writeFileSync(path.join(out, 'lista.txt'), partes.map(p => `file 't${String(p.i).padStart(2, '0')}.mp4'`).join('\n'));
-fs.writeFileSync(path.join(out, 'info.json'), JSON.stringify({dur: info.dur, fin: info.fin, cuadros: NF, tomas: info.tomas, portada: info.portada, errores: errs}));
+fs.writeFileSync(path.join(out, 'info.json'), JSON.stringify({dur: info.dur, fin: info.fin, ev: info.ev, musica: info.musica, cuadros: NF, tomas: info.tomas, portada: info.portada, errores: errs}));
 await pg.addStyleTag({content: '#cap{visibility:hidden}'}); await shot(info.portada, path.join(out, 'portada.jpg'));
 await br.close(); srv.close(); console.log('reel', n, 'listo', NF, 'cuadros', ((Date.now() - t00) / 1000).toFixed(0), 's');

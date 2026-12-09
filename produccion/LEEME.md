@@ -17,7 +17,7 @@ Todo lo necesario para producir una tanda de reels 3D con la identidad de Colabo
 - `motor/render.mjs`: render por tomas (`node motor/render.mjs <n> --w 1080`); `--prueba` saca un cuadro por toma en `salida/reel<n>/hoja.jpg`.
 - `guiones.json`: locución de cada reel en 8 segmentos (0 gancho, 1 a 5 relato, 6 pregunta, 7 "Seguinos.").
 - `extraer_v2.py`: saca el audio y los tiempos exactos por palabra de las filas de n8n guardadas en disco → `audio/reel<n>.mp3` y `alineacion.json`. Busca los resultados en `/tmp/claude-tool-results/` y en `~/.claude/projects/<proyecto>/<sesión>/tool-results/`.
-- `mezcla.py` + `armar.sh`: normaliza la voz (y suma una pista de `musica/` si hay) y deja `../reels/<slug>.mp4` y `<slug>_portada.jpg`.
+- `mezcla.py` + `armar.sh`: mezclan voz + música (`musica/`) + efectos (`sfx/`) y dejan `../reels/<slug>.mp4` y `<slug>_portada.jpg`. `fuentes.py`, `extraer_v2.py`, `bajar_sonidos.py` y `verificar_voz.py`: traer y verificar el audio.
 - `analizar.py`, `metricas/` y `aprendizajes.md`: lectura diaria de las métricas de Instagram y bitácora de mejoras.
 
 ## Pasos de una tanda
@@ -25,11 +25,11 @@ Todo lo necesario para producir una tanda de reels 3D con la identidad de Colabo
 0. Análisis: ejecutar el flujo de n8n "IG Colaboratium · Métricas", guardar el resultado y correr `python3 analizar.py <archivo>`. Leer `aprendizajes.md`, comparar con los cambios del día anterior y escribir una entrada nueva arriba: datos, qué se ve, qué se cambia hoy y qué se va a comprobar mañana.
 1. `npm install` en esta carpeta (instala three).
 2. Elegir los temas según `aprendizajes.md`, sin repetir los de `../reels/plan.json` ni `../reels/pendientes.json`. Verificar cada cifra en al menos una fuente y anotar la fuente.
-3. Escribir cada guion en `guiones.json` (75–95 palabras, números en letras, 8 segmentos: 0 gancho, 1 a 5 relato, 6 pregunta, 7 "Seguinos.") y su guion visual en `motor/reels.js`, sin `claves`, `rotulo` ni `suma`.
-4. Voz: flujo de n8n "ElevenLabs · Voz" con la voz Lionel y marcas de tiempo, nombre `reel<n>_v2`; leer la fila de "ElevenLabs - Audios" y correr `python3 extraer_v2.py`. Mandar los pedidos de a dos: con más de cuatro a la vez, el flujo falla.
+3. Escribir cada guion en `guiones.json`: `seg` (8 segmentos, 65–85 palabras en total, números en letras: 0 gancho, 1 a 5 relato, 6 pregunta «¿Y vos…?», 7 «Seguinos.»), `voz` (los mismos 8 segmentos marcados para la voz, ver «Voz») y `musica` (una de `musica/`).
+4. Voz: flujo de n8n "ElevenLabs · Voz" con la voz Lionel, modelo `eleven_v4`, marcas de tiempo, sin `voice_settings`, nombre `reel<n>_v4`, texto = los 8 `voz` unidos con doble salto de línea. Leer el audio de la ejecución (nodo "Pasar a texto"), correr `python3 extraer_v2.py` y después `python3 verificar_voz.py <n>` (ver «Voz»).
 5. `node motor/render.mjs <n> --prueba`, mirar `hoja.jpg` y corregir encuadres o brillos.
 6. `node motor/render.mjs <n> --w 1080` y `./armar.sh <n>`. Para toda la tanda: `./render_tanda.sh 94 95 …` (deja el registro en `salida/tanda.log`). La máquina tiene dos núcleos: dos renders a la vez tardan casi la mitad (unos 6 minutos por reel).
-7. Revisar cada video terminado (hoja de cuadros, duración 30–40 s, audio presente) antes de darlo por bueno: `./revisar.sh <n>` deja `salida/reel<n>/revision.jpg` con 24 cuadros (el primero es el cuadro inicial). Las tomas con problemas se rehacen solas con `node motor/render.mjs <n> --w 1080 --toma i,j` y después `./armar.sh <n>`.
+7. Revisar cada video terminado con ojo crítico antes de darlo por bueno: hoja de cuadros toma por toma, duración 30–42 s, que la voz se entienda sobre la música (`verificar_voz.py` sobre el audio final), nada moderno en historias antiguas, ningún plano vacío, quemado o con el objeto cortado. Lo que no convence se corrige y se vuelve a renderizar esa toma; no se publica «más o menos».
 8. Calendario: los 3 mejores de la tanda van a `../reels/plan.json` (10:00, 15:00 y 20:00 del primer día libre, de pasado mañana en adelante); los otros 7, a `../reels/pendientes.json`. Los reels 74–93 (formato viejo) no se programan.
 9. Aviso: al terminar la tanda, un solo mensaje por el flujo de n8n "WhatsApp · Enviar a Sebas" con cómo les fue a los reels publicados, qué se cambió y por qué, qué 3 reels salen y qué día, y cualquier problema. Lo mismo cada vez que se cambie algo del formato o del proceso fuera de la tanda.
 
@@ -41,8 +41,37 @@ Todo lo necesario para producir una tanda de reels 3D con la identidad de Colabo
 - Desde el 9 dic: el gancho se apoya en alguien o algo que todos conocen (un prócer, un inventor, un monumento, el aguinaldo) y trae la vuelta de plata en la misma frase; las historias con protagonista desconocido no salieron de los seguidores. El objeto gigante de la toma 0 es el propio de esa historia, no una moneda genérica. Guiones de hasta 90 palabras si llevan años dichos en letras: la voz puede salir lenta y el reel no puede pasar de 40 s.
 - Época: en una historia antigua no puede aparecer nada moderno (torres con ventanas encendidas, autos, teléfonos). Los mundos `ciudad` y `calle` son de hoy: para historias anteriores a 1950 se usa `pueblo` (o `ruinas` si hay un incendio), `coloso`, `barrio`, `plaza`, `ronda` o `mesa`. La torre moderna solo va cuando el guion habla del presente.
 - La historia avanza por partes y se completa al final, pero sin decir "Primero, Segundo, Tercero" y sin rastreador de pasos en pantalla.
-- Audio: solo la voz. No generar música ni efectos por código. Si hay pistas en `musica/`, `mezcla.py` usa una muy por debajo de la voz.
+- Audio: voz + música instrumental + efectos, todo generado con ElevenLabs (ver «Sonido»). Nunca música ni efectos sintetizados por código: sonaban raros y el dueño de la cuenta los rechazó.
 - Cierre con pregunta y "Seguinos".
 - Contenido informativo: sin promesas de rendimiento ni recomendaciones de inversión. Texto de publicación con fuente y la leyenda "Contenido informativo. No constituye recomendación de inversión."
 - Nunca mostrar datos reales de la plataforma; si aparece la web, es colaboratium.com.ar con datos inventados.
 - Mejora continua: cada día se cambia al menos una cosa concreta del guion, del diseño o del motor, con una hipótesis escrita en `aprendizajes.md`; lo que no mejora las métricas se revierte.
+
+
+## Voz (desde el 9 dic)
+
+El dueño de la cuenta escuchó tres pruebas y eligió: modelo nuevo con énfasis y pausas en las frases clave. Todos los reels van así.
+
+- Modelo `eleven_v4`, voz Lionel (`MjtZn5tagxL1RO6w9ER5/with-timestamps`), sin `voice_settings` (con `speed` 1.1 sonaba apurada y robótica).
+- Campo `voz` del guion: las mismas palabras que `seg`, en el mismo orden (el extractor lo exige), con tres recursos:
+  - MAYÚSCULAS en la palabra que hay que destacar (una o dos por reel, no más): «un código de SEIS números», «esa plata NUNCA llegó».
+  - Puntos suspensivos pegados a la palabra anterior para la pausa antes de la revelación: «todo empezó... con un zapallo». Se puede cambiar una coma por puntos suspensivos o partir una frase con un punto («plata. URGENTE.»).
+  - Etiquetas en inglés entre corchetes al empezar una frase clave: `[intrigued]` en el gancho, `[firm]`, `[serious]`, `[reflective]`, `[warm]`, `[amused]`, `[curious]` en la pregunta. Como mucho tres o cuatro por reel. No se leen en voz alta y `extraer_v2.py` las saca de los subtítulos.
+- Verificación obligatoria: `python3 verificar_voz.py <n>` transcribe la voz y la compara con el guion, y mide la entonación. Si dice REVISAR (menos de 93 % de coincidencia o tono por debajo de ±3 semitonos), se regenera esa voz una vez.
+- Cómo se trae el audio: ejecutar el flujo de voz y leer la ejecución con `get_workflow_execution` (`includeData: true`, `nodeNames: ["Pasar a texto"]`). El resultado es grande y queda guardado en un archivo: no leerlo, lo levanta `extraer_v2.py`. Sirve aunque la ejecución figure con error por la tabla llena. Nunca pedir `includeData` de otros nodos ni de ejecuciones chicas: el resultado entra entero en el contexto.
+
+## Sonido: música y efectos (desde el 9 dic)
+
+- `musica/`: cinco pistas instrumentales de 46 s hechas con ElevenLabs Music (`music_v2_5`): `intriga` (estafas, engaños, misterio), `epica` (hazañas, historias que inspiran), `historia` (relatos antiguos, nostalgia), `moderna` (tecnología, apps, noticias) y `barrio` (plata de todos los días). Cada guion elige una en `musica`; no repetir la misma en los tres reels de un día.
+- `sfx/`: efectos reales hechos con ElevenLabs (`eleven_text_to_sound_v3`): `whoosh_suave`, `whoosh_rapido`, `impacto`, `subida`, `brillo`, `campana`, `notificacion`, `pop`, `papel`. Faltan `monedas`, `caja`, `cierre` y `golpe_suave` (la tabla de n8n estaba llena); mientras falten, `mezcla.py` usa reemplazos.
+- El motor arma solo los tiempos (`ev` en `info.json`): aire en cada corte de toma, golpe cuando entra el título, campana cuando entra un número grande y cierre con el logo. Una toma puede pedir un efecto propio con `sfx: 'notificacion'` (y `sfxd` para el segundo en que suena).
+- `mezcla.py`: voz a −15 LUFS, música que baja sola mientras habla la voz y sube en las pausas, efectos por debajo de la voz, limitador al final.
+- Para generar una pista o un efecto nuevo: flujo de n8n "ElevenLabs · Sonidos" (id `9SlrHRgcZLRG4QfV`, sin publicar, modo manual, nodo "Pedido de sonido", body `{tipo: 'musica', nombre: 'mus_<x>', payload: {prompt, music_length_ms: 46000, model_id: 'music_v2_5', force_instrumental: true}}` o `{tipo: 'efecto', nombre: 'sfx_<x>', payload: {text, duration_seconds, prompt_influence: 0.6, model_id: 'eleven_text_to_sound_v3'}}`), y después `python3 bajar_sonidos.py`. Los efectos son archivos chicos: pedir varios juntos y leerlos de la tabla en una sola consulta para que el resultado quede en archivo.
+
+## Imagen: acabado, partículas y mundos (desde el 9 dic)
+
+- `motor/fx.js`: último paso del render. Rayos de luz y destello de lente hacia el sol o la luna del mundo, aberración cromática, gradación de color, viñeta, grano de película, y en cada corte un golpe de zoom con desenfoque radial. Por toma se ajusta con `rayos`, `flare`, `corte: false`. Cuando entra un título o un número grande la cámara da un golpe corto.
+- Partículas (`matPuntos` en `mundo.js`): cada una con su tamaño y brillo, núcleo caliente y halo; las que pasan cerca de la cámara se ven como discos fuera de foco. Tipo nuevo `aura` (polvo dorado que sube girando alrededor del objeto).
+- `coloso`: el objeto gigante está en una plaza de piedra con anillos dorados, sobre una isla en un lago espejo que lo refleja desde cualquier cámara; lo cruzan cinco senderos con luces, faroles y gente caminando; detrás hay árboles y una ciudad iluminada; arriba nubes y pájaros; banderas en la plaza. Opciones: `fondo: 'ciudad' | 'pueblo' | 'nada'` (en historias antiguas va `pueblo`), `espejo: false`, `arboles: false`, `banderas: false`, `pajaros: false`, `aura: false`.
+- `ronda` y `plaza`: ya no son un piso en la oscuridad. Tienen ciudad alrededor, faroles, árboles, nubes y luna, y `ronda` tiene piso espejado. Mismo `fondo` que el coloso; `mundo: false` los deja como antes.
+- Costo: una toma de coloso tarda cerca de 1,4 s por cuadro a 1080; un reel entero, entre 17 y 20 minutos.

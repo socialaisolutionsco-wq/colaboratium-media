@@ -2,6 +2,26 @@
 
 Bitácora diaria: qué se midió, qué se concluyó y qué se cambia en la tanda siguiente. Lo más nuevo va arriba. Antes de producir, leer las tres últimas entradas.
 
+## 2026-12-09 (madrugada) · pedidos del dueño de la cuenta: voz, música, partículas, efectos y mundos
+
+**Qué dijo:** la voz suena robotizada y tiene que ser más humana, con entonación en las frases clave; quiere música y efectos de sonido; las partículas y los efectos de video tienen que mejorar muchísimo; el mundo es precario, le faltan detalles y contenido. Y como regla general: ser autoexigente con el resultado, revisar antes de subir y ser autocrítico.
+
+**Voz.** Se probaron cinco variantes con el mismo texto y se midieron (transcripción local y variación de tono). La voz vieja (multilingual v2, speed 1.1): ±2,3 semitonos y 4,2 palabras por segundo, o sea plana y apurada. `eleven_v4` con énfasis: ±3,6 a 4,2 semitonos y 3 a 3,4 palabras por segundo. `eleven_v3` hizo pausas de más y se comió una palabra; bajar la estabilidad de v2 casi no cambió nada. El dueño escuchó tres muestras y eligió la de `eleven_v4` con énfasis para todos los videos.
+
+**Sonido.** Música instrumental y efectos generados con ElevenLabs (no por código). Cinco pistas y nueve efectos en `musica/` y `sfx/`. La música baja sola cuando habla la voz.
+
+**Imagen.** Acabado de imagen en todas las tomas (rayos de luz, destello, gradación, grano, golpe de zoom en los cortes), partículas con tamaño y brillo propios y desenfoque cerca de la cámara, y el coloso dentro de un mundo con lago espejo, senderos, faroles, gente, árboles, ciudad, nubes y pájaros. `ronda` y `plaza` también tienen ciudad y luces alrededor.
+
+**Autocrítica de esta madrugada (lo que se probó y se descartó):**
+- Pasto hecho con conos: en primer plano se veían como púas negras. Fuera.
+- Un espejo de agua angosto solo hacia la cámara de apertura: las cámaras bajas quedaban mirando un piso vacío. Se cambió por un lago alrededor de toda la plaza.
+- Luz derramada sobre el suelo: dejaba una losa clara sin detalle. Fuera.
+- Ciudad moderna detrás de una ronda de 1906 o de 1995 en Bernal: se agregó `fondo: 'pueblo'` y se usó en las historias antiguas.
+
+**Problema encontrado:** la tabla de n8n "ElevenLabs - Audios" llegó al límite de 200 MB y no acepta audios nuevos. Las voces se leen ahora de la ejecución del flujo (nodo "Pasar a texto"), que no depende de la tabla. Queda pendiente que el dueño autorice borrar los audios viejos.
+
+**Qué se comprueba:** segundos vistos y vistas de los reels del 9 y del 10 de diciembre (los primeros con voz nueva, música y mundo nuevo) contra la mediana de 10 s y 170 vistas de los reels 64–73. Además, si llegan comentarios sobre la voz o la música.
+
 ## 2026-12-09 · análisis reel por reel (6, 7 y 8 de diciembre) y tanda 104–113
 
 **Lectura** (archivo `metricas/2026-12-09.json`, tomada el 8 de diciembre a las 23:45, hora de Argentina). Mediana de los últimos 20 reels: 207 vistas, 11,0 s vistos, 27 % de retención. Mejores históricos: 12 (8.727 vistas), 13 (6.267), 50 (5.957 con 23 s vistos), 14 (4.020). El 8 de diciembre salió un solo reel (el 69); los tres del 9 (103, 98 y 94) todavía no estaban publicados.
