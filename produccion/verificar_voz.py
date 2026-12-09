@@ -1,4 +1,4 @@
-# Verifica una voz sin oírla. Uso: python3 verificar_voz.py <n> [<n> ...]
+# Verifica una voz sin oírla. Uso: python3 verificar_voz.py [--final] <n> [<n> ...]   (--final: sobre el reel ya mezclado)
 # 1) Transcribe audio/reelN.mp3 con Whisper (local) y lo compara con el guion: detecta palabras salteadas, mal dichas o etiquetas leídas en voz alta.
 # 2) Mide la entonación: variación de tono (en semitonos), pausas y velocidad. Referencia: la voz vieja (multilingual v2, speed 1.1) daba
 #    1,9–2,3 st de desvío y 4,2 palabras/s; con eleven_v4 y énfasis da 3,5–4,2 st y 2,7–3,3 palabras/s. Menos de 3 st suena plano: regenerar.
@@ -20,9 +20,10 @@ def trans(x,sr):
             w=x[j-int(5*sr):j]; k=int(.15*sr); e=np.convolve(w**2,np.ones(k)/k,'same'); j=j-int(5*sr)+int(np.argmin(e))
         s=rec.create_stream(); s.accept_waveform(sr,x[i:j]); rec.decode_stream(s); out.append(s.result.text.strip()); i=j
     return ' '.join(out)
-G=json.load(open('guiones.json')); mal=0
-for n in sys.argv[1:]:
-    w='/tmp/_voz.wav'; subprocess.run(['ffmpeg','-v','error','-y','-i',f'audio/reel{n}.mp3','-ac','1','-ar','16000',w],check=True)
+G=json.load(open('guiones.json')); mal=0; final='--final' in sys.argv
+for n in [x for x in sys.argv[1:] if x!='--final']:
+    # con --final se analiza el audio del reel terminado (voz + música + efectos): tiene que seguir entendiéndose todo
+    w='/tmp/_voz.wav'; subprocess.run(['ffmpeg','-v','error','-y','-i',f"../reels/{G[n]['slug']}.mp4" if final else f'audio/reel{n}.mp3','-vn','-ac','1','-ar','16000',w],check=True)
     x,sr=sf.read(w,dtype='float32'); snd=parselmouth.Sound(w); f0=snd.to_pitch(time_step=.01,pitch_floor=70,pitch_ceiling=400).selected_array['frequency']; v=f0[f0>0]
     st=12*np.log2(v/np.median(v)); it=snd.to_intensity(time_step=.01).values[0]; hab=it>(np.percentile(it,95)-25); pa=[]; c=0
     for h in hab:
@@ -35,7 +36,7 @@ for n in sys.argv[1:]:
     esnum=lambda p: p.isdigit() or p in NUM or p in ('mil','cien','ciento','millones','millon','medio','veinte','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa','novecientos','ochocientos','quinientos','seiscientos','trescientas','trescientos','doscientos','veinticuatro','veinticinco','primero','y')
     a2=[p for p in a if not esnum(p)]; b2=[p for p in b if not esnum(p)]; sm=difflib.SequenceMatcher(None,a2,b2); ok=sum(m.size for m in sm.get_matching_blocks())/max(1,len(a2))
     dif=[(' '.join(a2[i1:i2]),' '.join(b2[j1:j2])) for tag,i1,i2,j1,j2 in sm.get_opcodes() if tag!='equal']
-    sd=float(np.std(st)); ps=len(a)/max(.1,len(x)/sr-sum(pa)); estado='BIEN' if ok>=.93 and sd>=3 else 'REVISAR'; mal+=estado!='BIEN'
+    sd=float(np.std(st)); ps=len(a)/max(.1,len(x)/sr-sum(pa)); estado='BIEN' if ok>=.93 and (final or sd>=3) else 'REVISAR'; mal+=estado!='BIEN'
     print(f"reel {n}: {estado} · coincide {ok*100:.0f} % · tono ±{sd:.1f} st (rango {np.percentile(st,95)-np.percentile(st,5):.1f}) · {ps:.1f} palabras/s · {len(pa)} pausas · {len(x)/sr:.1f} s")
     for g1,g2 in dif[:8]: print(f"     guion «{g1}» → se oye «{g2}»")
 sys.exit(1 if mal else 0)
