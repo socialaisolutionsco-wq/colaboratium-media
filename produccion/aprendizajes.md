@@ -2,6 +2,70 @@
 
 Bitácora diaria: qué se midió, qué se concluyó y qué se cambia en la tanda siguiente. Lo más nuevo va arriba. Antes de producir, leer las tres últimas entradas.
 
+## 2026-12-09 · análisis reel por reel (6, 7 y 8 de diciembre) y tanda 104–113
+
+**Lectura** (archivo `metricas/2026-12-09.json`, tomada el 8 de diciembre a las 23:45, hora de Argentina). Mediana de los últimos 20 reels: 207 vistas, 11,0 s vistos, 27 % de retención. Mejores históricos: 12 (8.727 vistas), 13 (6.267), 50 (5.957 con 23 s vistos), 14 (4.020). El 8 de diciembre salió un solo reel (el 69); los tres del 9 (103, 98 y 94) todavía no estaban publicados.
+
+| Reel | Publicado | Vistas | Alcance | Seg. vistos | Ret. | L / C / S / G | Veredicto |
+|---|---|---|---|---|---|---|---|
+| 69 la mora bajó (parcial, 14 h) | 8 dic 10:00 | 132 | 117 | 8,9 | 26 % | 3 / 0 / 0 / 0 | **Falló:** tema de informe bancario ("la mora de las familias"), sin persona; la primera toma es una calle con un cartel chico al fondo y el título repite la voz; después, tres tomas seguidas de mesa. **Funcionó:** nada medible; el remate ("refinanciar no es pagar") llega cuando ya se fueron. **Distinto:** contarlo desde alguien que refinancia una cuota, con la cuota en gigante. Se vuelve a mirar mañana. |
+| 70 antifraude | 7 dic 10:00 | 135 | 122 | 8,7 | 26 % | 1 / 0 / 0 / 0 | Con más de 24 h quedó igual que ayer (133). **Falló:** gancho institucional ("tu banco está obligado") con fecha de entrada y banco genérico en la toma 0. **Distinto:** el reel 103 (seis números) cuenta el mismo miedo desde la víctima; se compara el 10. |
+| 68 bancos prestan menos | 7 dic 15:00 | 181 | 174 | 11,0 | 37 % | 1 / 0 / 0 / 0 | Igual que ayer (181). **Funcionó:** la paradoja en la primera frase retuvo 37 %, lo mejor del día. **Falló:** sujeto institucional y una toma de gráfico a los 7 s; no salió de los seguidores. **Distinto:** la misma paradoja con un sujeto conocido por todos. |
+| 71 hipotecas | 7 dic 20:00 | 170 | 158 | 9,1 | 30 % | 3 / 0 / 0 / 0 | Subió de 135 a 170 al completar el día. **Falló:** cifra y "En diez meses" de entrada; el barrio de la toma 0 no tiene un objeto que cuente la historia. **Distinto:** la llave o la casa en gigante y una persona en la primera frase. |
+| 66 aguinaldo | 6 dic 10:00 | 1.343 | 1.200 | 10,6 | 31 % | 28 / 0 / 2 / 2 | Sin cambios. **Funcionó:** tema de bolsillo con fecha y con una palabra que todos conocen (aguinaldo). **Falló:** adentro es una lista de porcentajes. Hoy se hace otro reel de aguinaldo (110), contado como historia. |
+| 65 bitcoin | 6 dic 15:00 | 164 | 141 | 5,0 | 14 % | 0 / 0 / 0 / 0 | Sin cambios: el peor. Cifra suelta, mercados, torre con pantalla. Tipo de tema descartado. |
+| 67 colchón | 6 dic 20:00 | 180 | 154 | 14,3 | 41 % | 1 / 0 / 0 / 1 | Sin cambios. Lo visual retuvo; el gancho con cifra no salió de los seguidores. Ya se rehízo como 102 (pendiente). |
+
+**Qué se ve en conjunto**
+
+1. Todavía no hay lectura del formato nuevo: los siete son del formato viejo. Los cambios anotados el 7 y el 8 recién salen al aire el 9 (103, 98 y 94). No se revierte nada. Primera lectura real: mañana (parcial) y el 11.
+2. Los parciales de ayer se confirmaron: después del primer día no crecen (70: 133 → 135; 68: 181 → 181; 71: 135 → 170 al completar sus primeras 24 h).
+3. Hallazgo nuevo, repasando las 60 publicaciones: "historia con persona y lugar" no alcanza. Las historias que pasaron las 1.000 vistas arrancan con algo que la gente ya conoce y le pegan la vuelta de plata en la misma frase: la clave del cajero (20: 1.189), la Estatua de la Libertad (19: 1.202), el inventor del ajedrez (31: 1.488), el Imperio Romano (54: 1.281), el Parlamento inglés (55: 1.161), los Templarios (50: 5.957). Las historias con protagonista desconocido quedaron en el piso aunque eran historias: "dos hermanos empezaron a anotar en fichas" (18: 143), "el primer billete no nació en Europa" (17: 218), "los primeros préstamos fueron en granos" (43: 301).
+4. Los que más retienen plantean en la primera frase algo que solo se entiende al final: 48 "imaginate que mañana cierran todos los bancos" (27,7 s; 53 %), 31 ajedrez (24,4 s; 52 %), 50 Templarios (23 s; 44 %).
+5. Cero comentarios en los siete, otra vez.
+6. Revisando la tanda de ayer: los reels 95, 96, 97, 99, 100 y 101 (pendientes) todavía muestran la ciudad de hoy en historias antiguas. Antes de programar cualquiera de ellos hay que rehacer esas tomas con el mundo `pueblo`.
+
+**Cambios en la tanda de hoy (104–113)**
+
+| Falla detectada | Cambio | Hipótesis | Qué se comprueba |
+|---|---|---|---|
+| Historias con protagonista desconocido no salen de los seguidores | El gancho se apoya en alguien o algo que todos conocen (Gutenberg, Mozart, Colón, Belgrano, Dickens, la Torre Eiffel, el aguinaldo, Newton, Rembrandt, el primer préstamo argentino) y la vuelta de plata va en la misma frase | El reel sale de la audiencia propia | Vistas de los reels del 10 (110, 107 y 109) contra los del 9 (Giannini y el garaje de Bernal, menos conocidos): más de 270 y al menos uno arriba de 1.000 |
+| Ciudad de hoy en historias antiguas | Mundo nuevo `pueblo`: ciudad de época entera, con techos a dos aguas, chimeneas y faroles, en cualquier ambiente; con edificio de columnas al fondo (tribunal, ministerio, hotel, cárcel) o carro | La imagen no contradice a la voz y no se cae la retención en el segundo segmento | Retención de los reels del 10 contra el 30 % de la mediana |
+| Los objetos gigantes se repetían (moneda, billete, candado) | Ocho objetos nuevos, uno por historia: libro, sobre lacrado, sobre de sueldo, carabela, campana, pote de betún, torre de hierro, manzana y cuadro. Ambiente nuevo `celeste`; partículas nuevas `notas` y papelitos con paleta propia | La portada cuenta la historia sin leer el título y los reels se distinguen en la grilla | Mirar la grilla del perfil el 11 |
+| Tema con fecha rinde (66) | El 110 (de dónde sale el aguinaldo) va primero en el calendario, antes del 18 de diciembre | Repite el alcance del 66 | Vistas del 110 contra las 1.343 del 66 |
+| Cero comentarios | Se mantiene la pregunta que se contesta con la experiencia propia ("¿callaste una estafa por vergüenza?") | Aparecen comentarios | Al menos un comentario por reel |
+| Tomas largas | Se mantiene: ninguna toma pasa de 5,5 s (10 a 12 tomas por reel) | Menos caída en la mitad | Retención |
+
+**Reel rehecho:** ninguno. Los siete fallaron por el tema, no por el gancho; el único con tema bueno y gancho flojo (67) ya se rehízo ayer como 102.
+
+**Motor (subido hoy)**
+
+- Objetos gigantes nuevos en `coloso`: `libro`, `sobre` (lacrado, o `estilo: 'sueldo'` con billetes que asoman), `carabela` (sobre un espejo de agua), `campana` (con cartel), `frasco` (pote con etiqueta), `torre`, `manzana` y `marco` (cuadro con cartel de remate).
+- Ambiente `celeste`. Partículas `notas` (notas musicales que suben) y `pal` para cambiar la paleta de los papeles (celeste y blanco en el reel de Belgrano).
+- Mundo `pueblo` (es `ruinas` con `intacta: true`): la ciudad de época sin incendio. Cámaras `PS` (calle) y `PB` (edificio del fondo) en `reels.js`.
+- Muestras: `node motor/render.mjs 3 --prueba` y `4 --prueba`.
+- Corregido en la prueba: el ambiente celeste lavaba el objeto (cielo y sol más oscuros); el cuadro salía gris con luz azul (dorado propio); brillo quemado de la moneda vista desde arriba en el 113 (se cambió la cámara); el gráfico de doce barras del 110 no se entendía (se reemplazó por la alcancía con "1/12").
+
+**Fuentes de la tanda (leídas el 8 y 9 de diciembre)**
+
+- 104 Gutenberg: Britannica «Johann Fust» y Wikipedia en inglés «Johann Fust». 800 florines en 1450 y otros 800 hacia 1452; juicio en 1455 por 2.026; el tribunal falló a favor de Fust, que se quedó con el taller y abrió su imprenta con Peter Schöffer.
+- 105 Mozart: Wikipedia en inglés «Michael von Puchberg» y WOSU Classical 101 (21 feb 2014). Comerciante de telas de Viena; 21 cartas pidiendo préstamos desde junio de 1788; préstamos de 30 a 300 florines, unos 1.400 en total; la viuda, Constanze, terminó de pagar años después de 1791.
+- 106 Colón: El Español (7 ene 2025) y Wikipedia en inglés «Luis de Santángel». Costo de unos dos millones de maravedís; Santángel (escribano de ración) y Francisco Pinelo entregaron 1,15 millones; sin interés; la Corona avalaba; los reyes devolvieron la plata; lo de las joyas viene de Hernando Colón y los historiadores lo consideran una leyenda.
+- 107 Belgrano: Infobae/EFE, 6 jul 2004, «Después de 191 años, abren una escuela donada por Belgrano»; La Gaceta (13 oct 2018). 40.000 pesos fuertes en 1813; cuatro escuelas en Tarija, Jujuy, Tucumán y Santiago del Estero; Tarija 1974; Tucumán 1998; Jujuy, 5 de julio de 2004. Canal 26 (16 jun 2026) da 1904–1906 sin fuente: no se usó.
+- 108 Dickens: Wikipedia en inglés «John Dickens» y The Victorian Web «Debtors' prisons». Preso en Marshalsea el 20 de febrero de 1824 por deberle 40 libras y 10 chelines a un panadero; Charles, de doce años, a la fábrica de betún; libre a los tres meses por una herencia de su madre.
+- 109 Torre Eiffel: Wikipedia en inglés «Victor Lustig» y sitio oficial de la Torre Eiffel, «Who sold the Eiffel Tower?». 1925; se presentó como subdirector del Ministerio de Correos y Telégrafos; chatarreros en un hotel caro; André Poisson pagó y no denunció por vergüenza; segundo intento; 7.300 toneladas de hierro.
+- 110 aguinaldo: texto oficial del Decreto-Ley 33.302/1945 (argentina.gob.ar), Infobae (5 dic 2024) y Canal 26 (3 dic 2025). Decreto del 20 de diciembre de 1945, doceava parte de lo ganado en el año; Aguinaldo del Centenario en 1910; ley de Jujuy para empleados públicos en 1924; dos pagos desde 1968 (ley 17.620).
+- 111 Newton: Smithsonian Magazine y Universidad de Oxford, «Newton and the South Sea Bubble». 1720; ganó 7.000 libras, volvió a entrar más caro y perdió 20.000 según la versión más repetida; Oxford dice que la evidencia no es concluyente (por eso el guion lo aclara).
+- 112 Rembrandt: Universidad de Leiden (nov 2021), Britannica e History Hit. Casa comprada en 1639 por 13.000 florines y nunca terminada de pagar; préstamos de apuro en 1653; cesión de bienes en 1656; remate de la colección y venta de la casa; casa alquilada más chica; hoy es museo.
+- 113 primer préstamo: La Nación, «Cómo empezó la deuda externa», y Los Andes (29 oct 2022). 1824, casa Baring, un millón de libras; quedaron 560.000, en su mayor parte en letras de cambio; puerto, tres pueblos y agua corriente que no se hicieron; cancelado en 1904 después de pagar ocho veces lo recibido. Página/12 da otra fecha de cancelación (1947): se usó la de La Nación.
+- Descartados por no poder verificarlos hoy: el sueldo de Dickens en la fábrica y que pegaba etiquetas, el nombre del hotel de Lustig y lo que pagó Poisson, el cierre patronal de enero de 1946, la frase atribuida a Newton sobre "la locura de la gente", los préstamos de amigos a Rembrandt y el vencimiento del aguinaldo el 18 de diciembre (no se dice en el reel).
+
+**Calendario:** 10 de diciembre: 110 (aguinaldo) a las 10:00, 107 (Belgrano) a las 15:00 y 109 (Torre Eiffel) a las 20:00. El 110 va primero porque depende de la fecha; los otros dos son los ganchos más conocidos para el público argentino y en general. Los otros siete (104, 105, 106, 108, 111, 112 y 113) quedaron en `reels/pendientes.json`, revisados cuadro por cuadro.
+
+**A comprobar mañana:** el 69 con más de 24 h y los tres del 9 (103, 98 y 94) como parciales: es la primera lectura del formato nuevo. **El 11 de diciembre:** los tres del 10 (110, 107 y 109) contra la tabla de arriba. Un cambio que no mejore en dos lecturas seguidas se revierte.
+
+**Problemas del proceso:** la herramienta para pedir el repositorio no estaba en la sesión; el repositorio ya estaba clonado y con permiso de escritura, así que se siguió. La voz salió bien en los diez pedidos, de a dos. La voz del 105 y la del 109 salieron lentas (38,5 s): esos dos reels duran 39,9 s, al límite; con guiones de más de 90 palabras conviene no pasar de dos años dichos en letras.
+
 ## 2026-12-08 (tarde) · revisión de los 3 reels del 9 de diciembre
 
 - 103 (seis números) y 98 (garaje de Bernal): revisados cuadro por cuadro, sin cambios.
