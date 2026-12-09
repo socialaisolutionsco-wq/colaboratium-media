@@ -18,7 +18,9 @@ Bitácora diaria: qué se midió, qué se concluyó y qué se cambia en la tanda
 - Luz derramada sobre el suelo: dejaba una losa clara sin detalle. Fuera.
 - Ciudad moderna detrás de una ronda de 1906 o de 1995 en Bernal: se agregó `fondo: 'pueblo'` y se usó en las historias antiguas.
 
-**Problema encontrado:** la tabla de n8n "ElevenLabs - Audios" llegó al límite de 200 MB y no acepta audios nuevos. Las voces se leen ahora de la ejecución del flujo (nodo "Pasar a texto"), que no depende de la tabla. Queda pendiente que el dueño autorice borrar los audios viejos.
+**Problema encontrado:** la tabla de n8n "ElevenLabs - Audios" llegó al límite de 200 MB y no acepta audios nuevos. Las voces se leen ahora de la ejecución del flujo (nodo "Pasar a texto"), que no depende de la tabla. Con el OK del dueño se borraron las filas viejas (id menor a 197: voces de los reels hasta el 93 y pruebas), pero n8n sigue informando la tabla llena: el espacio no se recupera hasta que se compacte la base o se suba el límite en el servidor. No bloquea la producción.
+
+**Reels rehechos con todo lo nuevo:** 103, 98 y 94 (9 de diciembre) y 110, 107 y 109 (10 de diciembre). Cada uno revisado con hoja de cuadros, volumen (−15 LUFS, pico −1,5 dB) y transcripción del audio final contra el guion (96 a 100 %). Correcciones hechas en la revisión: candado quemado en el 103 (se bajó la luz de relleno y el brillo del material) y zapallo y vale sobreexpuestos en el 98 (se volvieron a renderizar esas tomas).
 
 **Qué se comprueba:** segundos vistos y vistas de los reels del 9 y del 10 de diciembre (los primeros con voz nueva, música y mundo nuevo) contra la mediana de 10 s y 170 vistas de los reels 64–73. Además, si llegan comentarios sobre la voz o la música.
 
