@@ -1,237 +1,242 @@
 {
- "104": {
-  "slug": "reel104_gutenberg_y_su_prestamista",
+ "114": {
+  "slug": "reel114_las_tres_bolsas_de_papa_noel",
   "seg": [
-   "Gutenberg inventó la imprenta. Y se la quedó el hombre que le había prestado la plata.",
-   "Maguncia, hace casi seis siglos. Imprimir una Biblia llevaba años, y había que pagarlos.",
-   "Un comerciante, Johann Fust, le prestó ochocientos florines. Dos años después, otros ochocientos.",
-   "Con la Biblia casi lista, Fust fue a la justicia y le reclamó dos mil veintiséis.",
-   "El tribunal le dio la razón, y Fust se quedó con el taller.",
-   "El invento cambió el mundo. El inventor se quedó sin él.",
-   "¿Y vos, alguna vez pediste prestado para un proyecto tuyo?",
-   "Seguinos."
-  ]
- },
- "105": {
-  "slug": "reel105_las_cartas_de_mozart",
-  "seg": [
-   "Mozart le escribió veintiuna cartas a un amigo. No hablaban de música: le pedía plata prestada.",
-   "Viena, mil setecientos ochenta y ocho. El amigo, Michael Puchberg, era comerciante de telas.",
-   "Mozart ya era famoso, y aun así le escribía una y otra vez.",
-   "Puchberg le prestó: a veces treinta florines, a veces trescientos.",
-   "En total, unos mil cuatrocientos.",
-   "Mozart murió en mil setecientos noventa y uno sin terminar de devolverlos. Años después, su viuda pagó la deuda.",
-   "¿Y vos, le prestaste alguna vez a un amigo que tardó en devolverte?",
-   "Seguinos."
-  ]
- },
- "106": {
-  "slug": "reel106_quien_pago_el_viaje_de_colon",
-  "seg": [
-   "Te contaron que la reina Isabel empeñó sus joyas para pagar el viaje de Colón. No fue así.",
-   "Eso lo escribió el hijo de Colón, y los historiadores lo consideran una leyenda.",
-   "El viaje costó unos dos millones de maravedís.",
-   "Más de la mitad la adelantaron Luis de Santángel, que manejaba las cuentas del rey, y un socio.",
-   "Fue plata prestada: sin interés, y con la Corona como garantía.",
-   "Los reyes la devolvieron. No se pagó con joyas: se pagó con un préstamo.",
-   "¿Y vos, saliste alguna vez de garante de alguien?",
-   "Seguinos."
-  ]
- },
- "107": {
-  "slug": "reel107_la_deuda_con_belgrano",
-  "seg": [
-   "A Belgrano le dieron un premio por ganar dos batallas. Él pidió que lo gastaran en escuelas.",
-   "Era mil ochocientos trece. El premio: cuarenta mil pesos fuertes.",
-   "Pidió cuatro: en Tarija, Jujuy, Tucumán y Santiago del Estero.",
-   "Pero pasaron los gobiernos, y esa plata nunca llegó.",
-   "La de Tarija abrió en mil novecientos setenta y cuatro. La de Tucumán, en el noventa y ocho.",
-   "Y la de Jujuy abrió en dos mil cuatro: ciento noventa y un años después.",
-   "¿Y vos, cuánto llevás esperando que te devuelvan algo?",
+   "Papá Noel existió. Y su regalo más famoso fueron tres bolsas de oro.",
+   "Se llamaba Nicolás, obispo en la actual Turquía, en el siglo cuatro.",
+   "Cuenta la historia que un comerciante arruinado no podía pagar la dote de sus hijas.",
+   "Nicolás tiró de noche tres bolsas de monedas por la chimenea.",
+   "Cayeron en las medias que las chicas habían colgado a secar.",
+   "Lo hizo en secreto. Siglos después, los holandeses lo llamaron Sinterklaas.",
+   "¿Y vos, alguna vez ayudaste a alguien sin que se enterara?",
    "Seguinos."
   ],
   "voz": [
-   "[intrigued] A Belgrano le dieron un premio por ganar dos batallas. Él pidió... que lo gastaran en ESCUELAS.",
-   "Era mil ochocientos trece. El premio: cuarenta mil pesos fuertes.",
-   "Pidió cuatro: en Tarija, Jujuy, Tucumán y Santiago del Estero.",
-   "[serious] Pero pasaron los gobiernos... y esa plata NUNCA llegó.",
-   "La de Tarija abrió en mil novecientos setenta y cuatro. La de Tucumán, en el noventa y ocho.",
-   "Y la de Jujuy abrió en dos mil cuatro: ciento noventa y un años... DESPUÉS.",
-   "[curious] ¿Y vos, cuánto llevás esperando que te devuelvan algo?",
+   "[intrigued] Papá Noel EXISTIÓ. Y su regalo más famoso fueron... tres bolsas de oro.",
+   "Se llamaba Nicolás, obispo en la actual Turquía, en el siglo cuatro.",
+   "[serious] Cuenta la historia que un comerciante arruinado no podía pagar la dote de sus hijas.",
+   "Nicolás tiró de noche TRES bolsas de monedas... por la chimenea.",
+   "Cayeron en las medias que las chicas habían colgado a secar.",
+   "[warm] Lo hizo en secreto. Siglos después, los holandeses lo llamaron... Sinterklaas.",
+   "[curious] ¿Y vos, alguna vez ayudaste a alguien... sin que se enterara?",
    "Seguinos."
   ],
   "musica": "historia"
  },
- "108": {
-  "slug": "reel108_dickens_y_la_deuda_del_padre",
+ "115": {
+  "slug": "reel115_el_premio_que_einstein_prometio",
   "seg": [
-   "Charles Dickens tenía doce años cuando metieron preso a su papá. El motivo: deberle plata a un panadero.",
-   "Londres, mil ochocientos veinticuatro. Debía cuarenta libras, y la cárcel, Marshalsea, era solo para deudores.",
-   "Charles dejó la escuela y entró a trabajar en una fábrica de betún.",
-   "Su papá salió a los tres meses, y no porque lo perdonaran: heredó plata de su madre.",
-   "Dickens nunca olvidó esa cárcel.",
-   "Años después la puso en sus novelas.",
-   "¿Y vos, conocés a alguien a quien una deuda le cambió los planes?",
-   "Seguinos."
-  ]
- },
- "109": {
-  "slug": "reel109_vendio_la_torre_eiffel",
-  "seg": [
-   "Un hombre vendió la Torre Eiffel. Como chatarra. Y el comprador le pagó.",
-   "París, mil novecientos veinticinco. Victor Lustig se presentó como alto funcionario del Ministerio de Correos.",
-   "Citó a unos chatarreros en un hotel caro y les dijo que el gobierno iba a desarmar la torre.",
-   "Siete mil trescientas toneladas de hierro, al mejor postor.",
-   "Uno de ellos, André Poisson, le creyó. Y pagó.",
-   "Cuando entendió el engaño, tuvo tanta vergüenza que no lo denunció. Y Lustig intentó venderla otra vez.",
-   "¿Y vos, alguna vez callaste una estafa por vergüenza?",
+   "Einstein pagó su divorcio con la plata de un premio que todavía no había ganado.",
+   "Su esposa, Mileva, no aceptaba el divorcio.",
+   "Entonces él le ofreció un trato: toda la plata del Nobel, cuando se lo dieran.",
+   "Ella aceptó. Se divorciaron en mil novecientos diecinueve.",
+   "El Nobel llegó tres años después.",
+   "Eran más de treinta y dos mil dólares: más de diez veces el sueldo anual de un profesor. Y Einstein cumplió.",
+   "¿Y vos, alguna vez prometiste plata que todavía no tenías?",
    "Seguinos."
   ],
   "voz": [
-   "[intrigued] Un hombre vendió la Torre Eiffel. Como CHATARRA. Y el comprador... le pagó.",
-   "París, mil novecientos veinticinco. Victor Lustig se presentó como alto funcionario del Ministerio de Correos.",
-   "Citó a unos chatarreros en un hotel caro y les dijo que el gobierno iba a desarmar la torre.",
-   "Siete mil trescientas toneladas de hierro... al mejor postor.",
-   "Uno de ellos, André Poisson, le creyó. Y pagó.",
-   "[amused] Cuando entendió el engaño, tuvo TANTA vergüenza que no lo denunció. Y Lustig... intentó venderla otra vez.",
-   "[curious] ¿Y vos, alguna vez callaste una estafa por vergüenza?",
+   "[intrigued] Einstein pagó su divorcio con la plata de un premio... que TODAVÍA no había ganado.",
+   "Su esposa, Mileva, no aceptaba el divorcio.",
+   "Entonces él le ofreció un trato: TODA la plata del Nobel... cuando se lo dieran.",
+   "Ella aceptó. Se divorciaron en mil novecientos diecinueve.",
+   "El Nobel llegó... tres años después.",
+   "[firm] Eran más de treinta y dos mil dólares: más de diez veces el sueldo anual de un profesor. Y Einstein... cumplió.",
+   "[curious] ¿Y vos, alguna vez prometiste plata... que todavía no tenías?",
    "Seguinos."
   ],
   "musica": "intriga"
  },
- "110": {
-  "slug": "reel110_de_donde_sale_el_aguinaldo",
+ "116": {
+  "slug": "reel116_san_martin_y_el_medio_sueldo",
   "seg": [
-   "En diciembre, tu jefe podía darte una plata extra. O nada. Así era el aguinaldo antes de ser un derecho.",
-   "En mil novecientos diez, el intendente porteño ordenó pagar uno: el Aguinaldo del Centenario.",
-   "En el veinticuatro, Jujuy lo hizo ley para sus empleados públicos.",
-   "Y el veinte de diciembre del cuarenta y cinco, un decreto lo volvió obligatorio en todo el país.",
-   "Decía cuánto: la doceava parte de lo ganado en el año.",
-   "Desde el sesenta y ocho se paga en dos mitades.",
-   "¿Y vos, el tuyo lo guardás o ya tiene destino?",
+   "San Martín no tenía plata para cruzar los Andes. Y empezó por bajarse el sueldo a la mitad.",
+   "Era gobernador de Cuyo y tenía que armar un ejército.",
+   "Creó impuestos de guerra y pidió préstamos a los vecinos.",
+   "Organizó una lotería. Y cada carretero pagaba un peso por carreta.",
+   "Las mendocinas cosieron la ropa de la tropa.",
+   "Cuyo entregó más de tres mil caballos y siete mil mulas. Un pueblo entero financió el cruce.",
+   "¿Y vos, pondrías plata para un proyecto de todos?",
    "Seguinos."
   ],
   "voz": [
-   "[intrigued] En diciembre, tu jefe podía darte una plata extra... O NADA. Así era el aguinaldo antes de ser un derecho.",
-   "En mil novecientos diez, el intendente porteño ordenó pagar uno: el Aguinaldo del Centenario.",
-   "En el veinticuatro, Jujuy lo hizo LEY para sus empleados públicos.",
-   "Y el veinte de diciembre del cuarenta y cinco... un decreto lo volvió OBLIGATORIO en todo el país.",
-   "Decía cuánto: la doceava parte de lo ganado en el año.",
-   "Desde el sesenta y ocho se paga en dos mitades.",
-   "[curious] ¿Y vos, el tuyo lo guardás... o ya tiene destino?",
+   "[intrigued] San Martín no tenía plata para cruzar los Andes. Y empezó por bajarse el sueldo... a la MITAD.",
+   "Era gobernador de Cuyo y tenía que armar un ejército.",
+   "Creó impuestos de guerra y pidió préstamos a los vecinos.",
+   "Organizó una lotería. Y cada carretero pagaba... un peso por carreta.",
+   "Las mendocinas cosieron la ropa de la tropa.",
+   "[firm] Cuyo entregó más de tres mil caballos y siete mil mulas. Un pueblo ENTERO... financió el cruce.",
+   "[curious] ¿Y vos, pondrías plata... para un proyecto de todos?",
+   "Seguinos."
+  ],
+  "musica": "epica"
+ },
+ "117": {
+  "slug": "reel117_van_gogh_y_la_plata_de_theo",
+  "seg": [
+   "Van Gogh pintó casi mil cuadros. Y vivió de la plata que le mandaba su hermano.",
+   "Theo le pasaba una mensualidad para que pudiera pintar.",
+   "En mil ochocientos noventa, una pintora belga le compró un cuadro: El viñedo rojo.",
+   "Pagó cuatrocientos francos: lo que Theo le mandaba en dos meses.",
+   "Se suele decir que fue el único que vendió en vida.",
+   "Ese año murió, a los treinta y siete. Hoy sus cuadros valen fortunas.",
+   "¿Y vos, a quién bancaste cuando nadie más creía?",
+   "Seguinos."
+  ],
+  "voz": [
+   "[intrigued] Van Gogh pintó casi MIL cuadros. Y vivió de la plata... que le mandaba su hermano.",
+   "Theo le pasaba una mensualidad para que pudiera pintar.",
+   "En mil ochocientos noventa, una pintora belga le compró un cuadro... El viñedo rojo.",
+   "Pagó cuatrocientos francos: lo que Theo le mandaba en dos meses.",
+   "[reflective] Se suele decir que fue el ÚNICO que vendió en vida.",
+   "Ese año murió, a los treinta y siete. Hoy sus cuadros... valen fortunas.",
+   "[curious] ¿Y vos, a quién bancaste... cuando nadie más creía?",
+   "Seguinos."
+  ],
+  "musica": "historia"
+ },
+ "118": {
+  "slug": "reel118_el_colectivo_nacio_en_un_cafe",
+  "seg": [
+   "El colectivo es un invento argentino. Y nació en la mesa de un café, entre taxistas sin trabajo.",
+   "Buenos Aires, mil novecientos veintiocho. Casi nadie tomaba un taxi.",
+   "Se les ocurrió llevar a varios pasajeros a la vez.",
+   "El veinticuatro de septiembre salieron de Primera Junta: veinte centavos hasta Lacarra, diez hasta Flores.",
+   "Cinco pasajeros por auto, y se pagaba al bajar.",
+   "Aquella primera línea llegó a tener cuarenta coches.",
+   "¿Y vos, con quién compartirías un gasto para pagar menos?",
+   "Seguinos."
+  ],
+  "voz": [
+   "[intrigued] El colectivo es un invento argentino. Y nació en la mesa de un café... entre taxistas SIN trabajo.",
+   "Buenos Aires, mil novecientos veintiocho. Casi nadie tomaba un taxi.",
+   "[amused] Se les ocurrió llevar a VARIOS pasajeros a la vez.",
+   "El veinticuatro de septiembre salieron de Primera Junta: veinte centavos hasta Lacarra... diez hasta Flores.",
+   "Cinco pasajeros por auto, y se pagaba al bajar.",
+   "Aquella primera línea llegó a tener... cuarenta coches.",
+   "[curious] ¿Y vos, con quién compartirías un gasto... para pagar menos?",
    "Seguinos."
   ],
   "musica": "barrio"
  },
- "111": {
-  "slug": "reel111_newton_y_la_burbuja",
+ "119": {
+  "slug": "reel119_julio_cesar_y_los_piratas",
   "seg": [
-   "Isaac Newton explicó por qué caen las cosas. Y no vio venir la caída que le costó una fortuna.",
-   "Londres, mil setecientos veinte. Todos querían acciones de la Compañía de los Mares del Sur.",
-   "Newton compró temprano, vendió, y ganó siete mil libras.",
-   "Pero el precio siguió subiendo. Y él volvió a entrar, mucho más caro.",
-   "Ese mismo año, la burbuja se pinchó.",
-   "Según la versión más repetida, perdió veinte mil libras. Los historiadores todavía discuten cuánto fue.",
-   "¿Y vos, alguna vez te subiste a algo solo porque todos se subían?",
-   "Seguinos."
-  ]
- },
- "112": {
-  "slug": "reel112_la_casa_de_rembrandt",
-  "seg": [
-   "Rembrandt pintaba para los más ricos de Ámsterdam. Y aun así perdió su casa por no pagarla.",
-   "La compró en mil seiscientos treinta y nueve, por trece mil florines.",
-   "Pasaron los años, y la deuda seguía ahí.",
-   "En mil seiscientos cincuenta y tres pidió préstamos de apuro.",
-   "Tres años después entregó todos sus bienes. Remataron su colección, y la casa se vendió.",
-   "Se mudó a una alquilada, mucho más chica. Hoy, la que perdió es su museo.",
-   "¿Y vos, alguna vez te metiste en una cuota más grande de lo que podías?",
-   "Seguinos."
-  ]
- },
- "113": {
-  "slug": "reel113_el_primer_prestamo_argentino",
-  "seg": [
-   "Buenos Aires quería un puerto, agua corriente y tres pueblos nuevos. Para pagarlos, pidió su primer préstamo a Londres.",
-   "Fue en mil ochocientos veinticuatro, con la casa Baring. Un millón de libras.",
-   "Entre comisiones e intereses cobrados por adelantado, quedaron quinientas sesenta mil.",
-   "Y la mayor parte llegó en letras de cambio, no en oro.",
-   "El puerto no se hizo. El agua corriente, tampoco.",
-   "Se pagó ocho veces lo recibido, y recién se canceló en mil novecientos cuatro: ochenta años después.",
-   "¿Y vos, sabés cuánto terminás pagando por lo que pedís?",
-   "Seguinos."
-  ]
- },
- "103": {
-  "slug": "reel103_seis_numeros",
-  "seg": [
-   "Te llaman de soporte técnico y te piden un código de seis números. No lo digas.",
-   "Con ese código te roban el WhatsApp.",
-   "Después le escriben a tu familia, haciéndose pasar por vos, y le piden plata urgente.",
-   "En la ciudad de Buenos Aires hubo más de cinco mil quinientos ataques así en un año.",
-   "En más de cuatro mil seiscientos, se hicieron pasar por la víctima para pedir transferencias.",
-   "No roban una clave. Roban la confianza que tu gente tiene en vos.",
-   "¿Y vos, ya activaste la verificación en dos pasos?",
+   "A Julio César lo secuestraron unos piratas. Y él se rió de lo poco que pedían de rescate.",
+   "Tenía veinticinco años. Pidieron veinte talentos. César dijo que valía cincuenta.",
+   "Sus compañeros salieron a juntar la plata por las ciudades.",
+   "Estuvo preso treinta y ocho días. Y les avisaba, riéndose, que iba a volver a castigarlos.",
+   "Pagaron. Lo soltaron.",
+   "César armó una flota, los capturó, recuperó la plata. Y cumplió su palabra.",
+   "¿Y vos, cuánto vale tu palabra cuando prometés pagar?",
    "Seguinos."
   ],
   "voz": [
-   "[intrigued] Te llaman de soporte técnico... y te piden un código de SEIS números. [firm] NO lo digas.",
-   "Con ese código... te roban el WhatsApp.",
-   "Después le escriben a tu familia, haciéndose pasar por vos, y le piden plata. URGENTE.",
-   "En la ciudad de Buenos Aires hubo MÁS de cinco mil quinientos ataques así... en un año.",
-   "En más de cuatro mil seiscientos, se hicieron pasar por la víctima para pedir transferencias.",
-   "[reflective] No roban una clave. Roban la CONFIANZA... que tu gente tiene en vos.",
-   "[curious] ¿Y vos, ya activaste la verificación en dos pasos?",
+   "[intrigued] A Julio César lo secuestraron unos piratas. Y él se rió... de lo POCO que pedían de rescate.",
+   "Tenía veinticinco años. Pidieron veinte talentos. César dijo que valía... CINCUENTA.",
+   "Sus compañeros salieron a juntar la plata por las ciudades.",
+   "[amused] Estuvo preso treinta y ocho días. Y les avisaba, riéndose, que iba a volver... a castigarlos.",
+   "Pagaron. Lo soltaron.",
+   "[firm] César armó una flota, los capturó, recuperó la plata. Y cumplió... su palabra.",
+   "[curious] ¿Y vos, cuánto vale tu palabra... cuando prometés pagar?",
+   "Seguinos."
+  ],
+  "musica": "epica"
+ },
+ "120": {
+  "slug": "reel120_el_quijote_nacio_en_una_carcel",
+  "seg": [
+   "El Quijote se empezó a imaginar en una cárcel. Cervantes estaba preso por confiar en un banquero.",
+   "Cervantes cobraba impuestos atrasados en Andalucía.",
+   "Lo recaudado lo dejó en la casa de un negociante.",
+   "El negociante quebró. Y Cervantes no pudo entregar la plata del rey.",
+   "Un juez lo mandó a la Cárcel Real de Sevilla por varios meses.",
+   "Él mismo escribió que su libro se engendró en una cárcel. Se publicó en mil seiscientos cinco.",
+   "¿Y vos, a quién le confiarías plata ajena?",
+   "Seguinos."
+  ],
+  "voz": [
+   "[intrigued] El Quijote se empezó a imaginar en una CÁRCEL. Cervantes estaba preso... por confiar en un banquero.",
+   "Cervantes cobraba impuestos atrasados en Andalucía.",
+   "Lo recaudado lo dejó en la casa de un negociante.",
+   "[serious] El negociante QUEBRÓ. Y Cervantes no pudo entregar... la plata del rey.",
+   "Un juez lo mandó a la Cárcel Real de Sevilla por varios meses.",
+   "[reflective] Él mismo escribió que su libro se engendró... en una cárcel. Se publicó en mil seiscientos cinco.",
+   "[curious] ¿Y vos, a quién le confiarías... plata ajena?",
    "Seguinos."
   ],
   "musica": "intriga"
  },
- "98": {
-  "slug": "reel98_garaje_de_bernal",
+ "121": {
+  "slug": "reel121_el_barco_que_pago_la_vuelta_al_mundo",
   "seg": [
-   "Veinte vecinos se juntaron en un garaje de Bernal a cambiar cosas. Sin un peso.",
-   "Fue el primero de mayo de mil novecientos noventa y cinco. Nacía el club del trueque.",
-   "Para intercambiar usaban un vale propio: el crédito.",
-   "Su historia oficial se titula: todo empezó con un zapallo.",
-   "En la crisis de dos mil dos llegaron a participar dos millones y medio de personas.",
-   "Después aparecieron créditos falsos, y se perdió la confianza. Sin ella, el vale era solo papel.",
-   "¿Y vos, qué cambiarías si mañana no hubiera plata?",
+   "De la primera vuelta al mundo volvió un solo barco. Y su carga alcanzó para pagar toda la flota.",
+   "Salieron de Sevilla en mil quinientos diecinueve: cinco naves, unos doscientos sesenta hombres.",
+   "Iban a buscar especias.",
+   "Magallanes murió en el camino, en la batalla de Mactán.",
+   "Tres años después volvió la Victoria, al mando de Elcano, con dieciocho sobrevivientes.",
+   "Traía la bodega llena de especias: valían más que las cinco naves juntas.",
+   "¿Y vos, qué arriesgaste alguna vez sin saber si volvía?",
    "Seguinos."
   ],
   "voz": [
-   "[intrigued] Veinte vecinos se juntaron en un garaje de Bernal a cambiar cosas. Sin UN peso.",
-   "Fue el primero de mayo de mil novecientos noventa y cinco. Nacía... el club del trueque.",
-   "Para intercambiar usaban un vale propio: el crédito.",
-   "[amused] Su historia oficial se titula: todo empezó... con un zapallo.",
-   "En la crisis de dos mil dos llegaron a participar DOS MILLONES Y MEDIO de personas.",
-   "[reflective] Después aparecieron créditos falsos... y se perdió la confianza. Sin ella, el vale era solo papel.",
-   "[curious] ¿Y vos, qué cambiarías si mañana no hubiera plata?",
-   "Seguinos."
-  ],
-  "musica": "historia"
- },
- "94": {
-  "slug": "reel94_tabla_y_dos_barriles",
-  "seg": [
-   "Un banquero puso una tabla sobre dos barriles, en plena calle. Y empezó a prestar plata.",
-   "San Francisco, mil novecientos seis. Un terremoto y un incendio habían destruido la ciudad.",
-   "Amadeo Giannini había sacado la plata de su banco en un carro de basura, escondida bajo los desperdicios.",
-   "Mientras otros bancos seguían cerrados, él prestaba para reconstruir. Bastaba un apretón de manos.",
-   "Años después contó que le devolvieron cada préstamo.",
-   "Aquel banco para inmigrantes terminó siendo el Bank of America.",
-   "¿Y vos, le prestarías a alguien solo por su palabra?",
-   "Seguinos."
-  ],
-  "voz": [
-   "[intrigued] Un banquero puso una tabla sobre dos barriles, en plena calle... Y empezó a prestar plata.",
-   "San Francisco, mil novecientos seis. Un terremoto y un incendio habían DESTRUIDO la ciudad.",
-   "Amadeo Giannini había sacado la plata de su banco en un carro de basura... escondida bajo los desperdicios.",
-   "Mientras otros bancos seguían cerrados, él prestaba para reconstruir. Bastaba... un apretón de manos.",
-   "[warm] Años después contó que le devolvieron CADA préstamo.",
-   "Aquel banco para inmigrantes terminó siendo... el Bank of America.",
-   "[curious] ¿Y vos, le prestarías a alguien solo por su palabra?",
+   "[intrigued] De la primera vuelta al mundo volvió UN solo barco. Y su carga alcanzó... para pagar toda la flota.",
+   "Salieron de Sevilla en mil quinientos diecinueve: cinco naves, unos doscientos sesenta hombres.",
+   "Iban a buscar... especias.",
+   "[serious] Magallanes murió en el camino, en la batalla de Mactán.",
+   "Tres años después volvió la Victoria, al mando de Elcano... con DIECIOCHO sobrevivientes.",
+   "[firm] Traía la bodega llena de especias: valían MÁS... que las cinco naves juntas.",
+   "[curious] ¿Y vos, qué arriesgaste alguna vez... sin saber si volvía?",
    "Seguinos."
   ],
   "musica": "epica"
+ },
+ "122": {
+  "slug": "reel122_el_gordo_nacio_para_pagar_una_guerra",
+  "seg": [
+   "El Gordo de Navidad, la lotería española, nació para pagar una guerra. Sin subirle los impuestos a nadie.",
+   "Cádiz, mil ochocientos once. España peleaba contra Napoleón y necesitaba plata.",
+   "Un funcionario propuso una lotería, y las Cortes la aprobaron.",
+   "El primer sorteo de diciembre fue al año siguiente.",
+   "El billete costaba cuarenta reales. Ganó el tres mil seiscientos cuatro.",
+   "Hoy la costumbre es compartir el número con familia y amigos.",
+   "¿Y vos, con quién compartirías un premio?",
+   "Seguinos."
+  ],
+  "voz": [
+   "[intrigued] El Gordo de Navidad, la lotería española, nació para pagar una GUERRA. Sin subirle los impuestos... a nadie.",
+   "Cádiz, mil ochocientos once. España peleaba contra Napoleón y necesitaba plata.",
+   "Un funcionario propuso una lotería, y las Cortes la aprobaron.",
+   "El primer sorteo de diciembre fue al año siguiente.",
+   "El billete costaba cuarenta reales. Ganó el... tres mil seiscientos cuatro.",
+   "[warm] Hoy la costumbre es COMPARTIR el número... con familia y amigos.",
+   "[curious] ¿Y vos, con quién compartirías... un premio?",
+   "Seguinos."
+  ],
+  "musica": "barrio"
+ },
+ "123": {
+  "slug": "reel123_blancanieves_y_el_banquero",
+  "seg": [
+   "Blancanieves casi no se termina. Walt Disney se quedaba sin plata, y ya había hipotecado su casa.",
+   "La prensa la llamaba «la locura de Disney».",
+   "Iba a costar doscientos cincuenta mil dólares. Terminó costando cerca de un millón y medio.",
+   "Entonces le mostró la película, sin terminar, a un banquero.",
+   "El banquero la miró sin decir una palabra.",
+   "Al final dijo: «Esto va a ganar una montaña de plata». Y aprobó el préstamo.",
+   "¿Y vos, le prestarías a alguien por un proyecto sin terminar?",
+   "Seguinos."
+  ],
+  "voz": [
+   "[intrigued] Blancanieves casi no se termina. Walt Disney se quedaba SIN plata... y ya había hipotecado su casa.",
+   "La prensa la llamaba «la locura de Disney».",
+   "Iba a costar doscientos cincuenta mil dólares. Terminó costando... cerca de un millón y medio.",
+   "Entonces le mostró la película, sin terminar, a un banquero.",
+   "[serious] El banquero la miró... sin decir una palabra.",
+   "[amused] Al final dijo: «Esto va a ganar una MONTAÑA de plata». Y aprobó el préstamo.",
+   "[curious] ¿Y vos, le prestarías a alguien... por un proyecto sin terminar?",
+   "Seguinos."
+  ],
+  "musica": "moderna"
  }
 }

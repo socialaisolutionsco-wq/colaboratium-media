@@ -11,7 +11,14 @@ assert M,'Falta el modelo de Whisper: ver la preparación en el encabezado'
 rec=sherpa_onnx.OfflineRecognizer.from_whisper(encoder=M+'small-encoder.int8.onnx',decoder=M+'small-decoder.int8.onnx',tokens=M+'small-tokens.txt',language='es',task='transcribe',num_threads=2)
 NUM={'cero':0,'un':1,'uno':1,'una':1,'dos':2,'tres':3,'cuatro':4,'cinco':5,'seis':6,'siete':7,'ocho':8,'nueve':9,'diez':10}
 def norm(t):
-    t=unicodedata.normalize('NFD',t.lower()); t=''.join(c for c in t if unicodedata.category(c)!='Mn'); return re.findall(r'[a-z0-9ñ]+',t)
+    t=unicodedata.normalize('NFD',t.lower()); t=''.join(c for c in t if unicodedata.category(c)!='Mn'); return [fon(p) for p in re.findall(r'[a-z0-9ñ]+',t)]
+def fon(p):
+    # Whisper escribe lo que oye: se compara el sonido, no la ortografía (h muda, b/v, s/z/c, ll/y), así los nombres propios
+    # («Theo»/«Teo», «Andalucía»/«Andalusía», «Julio»/«Juyo») no dan falsos REVISAR. Una palabra salteada o cambiada sigue contando.
+    if p.isdigit(): return p
+    p=re.sub(r'c(?=[ei])','s',p).replace('z','s').replace('v','b').replace('ll','y')
+    return re.sub(r'(?<!c)h','',p)
+NUMF={fon(k) for k in NUM}
 def trans(x,sr):
     out=[]; i=0; N=len(x)
     while i<N:
@@ -33,7 +40,7 @@ for n in [x for x in sys.argv[1:] if x!='--final']:
             c=0
     t=trans(x,sr); a=norm(' '.join(G[n]['seg'])); b=norm(t)
     # los números se dicen en letras y Whisper los escribe en cifras: se comparan solo las palabras que no son números
-    esnum=lambda p: p.isdigit() or p in NUM or p in ('mil','cien','ciento','millones','millon','medio','veinte','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa','novecientos','ochocientos','quinientos','seiscientos','trescientas','trescientos','doscientos','veinticuatro','veinticinco','primero','y')
+    esnum=lambda p: p.isdigit() or p in NUMF or p in {fon(q) for q in ('mil','cien','ciento','millones','millon','medio','veinte','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa','novecientos','ochocientos','quinientos','seiscientos','trescientas','trescientos','doscientos','veinticuatro','veinticinco','primero','y')}
     a2=[p for p in a if not esnum(p)]; b2=[p for p in b if not esnum(p)]; sm=difflib.SequenceMatcher(None,a2,b2); ok=sum(m.size for m in sm.get_matching_blocks())/max(1,len(a2))
     dif=[(' '.join(a2[i1:i2]),' '.join(b2[j1:j2])) for tag,i1,i2,j1,j2 in sm.get_opcodes() if tag!='equal']
     sd=float(np.std(st)); ps=len(a)/max(.1,len(x)/sr-sum(pa)); estado='BIEN' if ok>=.93 and (final or sd>=3) else 'REVISAR'; mal+=estado!='BIEN'

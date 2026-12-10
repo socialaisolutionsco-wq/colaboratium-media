@@ -4,13 +4,15 @@
 import json,base64,glob,os,re,subprocess,sys
 os.makedirs('audio',exist_ok=True)
 G=json.load(open('guiones.json')); out=json.load(open('alineacion.json')) if os.path.exists('alineacion.json') else {}
-solo=set(sys.argv[1:])
+# Uso: python3 extraer_v2.py [n ...]   ·   n=v fuerza una versión (por ejemplo 117=4 toma reel117_v4 aunque exista una _v5)
+fija={a.split('=')[0]:int(a.split('=')[1]) for a in sys.argv[1:] if '=' in a}; solo=set(a.split('=')[0] for a in sys.argv[1:])
 from fuentes import filas
 mejor={}
 for r in filas():
     m=re.match(r'reel(\d+)_v(\d+)$',r.get('nombre',''))
     if not m or int(m.group(2))<2 or m.group(1) not in G or (solo and m.group(1) not in solo): continue
     n,v=m.group(1),int(m.group(2))
+    if n in fija and v!=fija[n]: continue
     if n not in mejor or v>=mejor[n][0]: mejor[n]=(v,r)
 for n,(v,r) in sorted(mejor.items(),key=lambda x:int(x[0])):
     try: j=json.loads(base64.b64decode(r['b64']))
