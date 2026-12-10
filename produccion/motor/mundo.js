@@ -224,7 +224,7 @@ export function barrio(o = {}) {
 
 // ───────────── PLAZA (multitud) ─────────────
 export function plaza(o = {}) {
-  const sc = base({sky: ['#04050c', '#0c1428', '#262a48'], stars: 1, fd: o.fd ?? .009, hi: .6, si: 1.0, sc: 0xcfe0ff, sp: [30, 80, 50], moon: [-200, 240, -600]}), r = rng(o.seed ?? 51), upds = [];
+  const sc = base({sky: o.sky ?? ['#04050c', '#0c1428', '#262a48'], stars: o.stars ?? 1, fd: o.fd ?? .009, hi: o.hi ?? .6, si: o.si ?? 1.0, sc: o.sc ?? 0xcfe0ff, sp: [30, 80, 50], moon: [-200, 240, -600]}), r = rng(o.seed ?? 51), upds = [];   // sky, hi, si, sc: para una plaza de día o al alba (por defecto es de noche)
   const til = ctex(256, 256, (c, w, h) => { c.fillStyle = '#23262d'; c.fillRect(0, 0, w, h); c.strokeStyle = '#2f333c'; c.lineWidth = 4; c.strokeRect(0, 0, w, h); c.strokeRect(0, 0, w / 2, h / 2); c.strokeRect(w / 2, h / 2, w / 2, h / 2); }); til.wrapS = til.wrapT = THREE.RepeatWrapping; til.repeat.set(90, 90);
   sc.add(mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshStandardMaterial({map: til, roughness: .6, metalness: .2}), [0, 0, 0], {r: [-Math.PI / 2, 0, 0]}));
   const C = o.cols ?? 20, F = o.filas ?? 5, sp = o.sep ?? 2.2, L = [], cada = o.cada ?? 4; for (let j = 0; j < F; j++) for (let i = 0; i < C; i++) { const idx = j * C + i, x = (i - (C - 1) / 2) * sp + (r() - .5) * (o.jit ?? .5), z = (j - (F - 1) / 2) * sp + (r() - .5) * (o.jit ?? .5); if (o.hueco && Math.hypot(x, z) < o.hueco) continue; const hi = o.resalta ? o.resalta(idx, i, j) : (cada ? idx % cada === 0 : false); L.push({x, z, r: (r() - .5) * .6, hi, s: hi ? (o.his ?? 1.12) : undefined}); }
@@ -432,7 +432,7 @@ const AMB = {
   noche: {sky: ['#03050b', '#0a1226', '#27335c'], suelo: 0x2c3850, sc: 0xcfe0ff, si: 1.1, hs: 0x7f8fc0, hg: 0x10121a, sol: 0xeaf2ff, sp: [130, 70, -150], luz: 0xfff0c8, pc: 0xffd890, stars: 1},
   ocaso: {sky: ['#0a0816', '#3b1d3c', '#c9703c'], suelo: 0x4a3038, sc: 0xffa869, si: 1.7, hs: 0x9a80b0, hg: 0x1c100c, sol: 0xffb070, sp: [-130, 34, -150], luz: 0xffd0a0, pc: 0xffb060},
   incendio: {sky: ['#080403', '#2a0e08', '#c8501c'], suelo: 0x3a2a24, sc: 0xff8a4a, si: 1.6, hs: 0x9a6a5a, hg: 0x1a0c08, sol: 0xff7a3a, sp: [-120, 40, -150], luz: 0xffc890, pc: 0xff9a4a},
-  alba: {sky: ['#0a0f24', '#3b3f72', '#e8a07a'], suelo: 0x4a4458, sc: 0xffc0a0, si: 1.5, hs: 0x9a9ad0, hg: 0x1a1418, sol: 0xffd0b0, sp: [120, 40, -150], luz: 0xffe0c0, pc: 0xffd0a8},
+  alba: {sky: ['#0a0f24', '#3b3f72', '#e8a07a'], suelo: 0x4a4458, sc: 0xffc0a0, si: 1.5, hs: 0x9a9ad0, hg: 0x1a1418, sol: 0xffd0b0, sp: [120, 40, -150], luz: 0xffe0c0, pc: 0xffd0a8, rayos: .12, flare: .4},
   azul: {sky: ['#02050e', '#0a1c3a', '#2a6a9a'], suelo: 0x2a3a4c, sc: 0xbfe0ff, si: 1.2, hs: 0x7fa8d0, hg: 0x0c1218, sol: 0xdff0ff, sp: [110, 60, -150], luz: 0xe8f4ff, pc: 0xcfe6ff, stars: 1},
   verde: {sky: ['#03070a', '#0a2a26', '#3a8a6a'], suelo: 0x2a4038, sc: 0xbfffe0, si: 1.2, hs: 0x7fc0a8, hg: 0x0c1410, sol: 0xdfffe8, sp: [-110, 60, -150], luz: 0xf0ffd8, pc: 0xbff0c0, stars: 1},
   violeta: {sky: ['#05030c', '#1e1040', '#7a3fb0'], suelo: 0x3a3050, sc: 0xd0b0ff, si: 1.3, hs: 0x9a80d0, hg: 0x120c18, sol: 0xe8d0ff, sp: [120, 50, -150], luz: 0xf0e0ff, pc: 0xd8b8ff, stars: 1},
@@ -725,7 +725,7 @@ export function coloso(o = {}) {
   if (o.particulas !== false) { const tp2 = o.particulas || 'brasas'; const inst = ['billetes', 'hojas', 'papeles', 'estampillas', 'lluvia', 'notas'].includes(tp2); upds.push(particulas(sc, {tipo: tp2, pal: o.pal, n: o.np ?? (tp2 === 'lluvia' ? 900 : inst ? 300 : 1500), caja: inst ? [-80, 0, -40, 80, 120, 110] : [-110, 0, -60, 110, 110, 215], color: o.pc ?? (tp2 === 'luciernagas' || tp2 === 'ceniza' ? undefined : a.pc), size: tp2 === 'brasas' ? 2.3 : tp2 === 'lluvia' ? 1.5 : inst ? 1.7 : tp2 === 'luciernagas' ? 3 : 1.5, seed: 5}));
     upds.push(particulas(sc, {tipo: 'bokeh', n: 46, caja: [-70, 2, 120, 70, 60, 230], color: a.pc, size: 7, seed: 9})); }
   sc.fog.density = o.fd ?? Math.min(.0031, .5 / Math.max(170, ancho * 2.45));
-  return {scene: sc, upd: t => upds.forEach(f => f(t)), cam: (() => { const De = Math.max(170, ancho * 2.45), Ds = De * 1.38; return {de: [-.27 * Ds, 10, .963 * Ds], a: [-.196 * De, 16, .98 * De], mira: [0, alto * .46, 0], miraA: [0, alto * .5, 0], fov: 44}; })()};
+  return {scene: sc, upd: t => upds.forEach(f => f(t)), cam: (() => { const De = Math.max(170, ancho * 2.45), Ds = De * 1.38; return {de: [-.27 * Ds, 10, .963 * Ds], a: [-.196 * De, 16, .98 * De], mira: [0, alto * .46, 0], miraA: [0, alto * .5, 0], fov: 44}; })(), rayos: a.rayos, flare: a.flare};
 }
 
 // ───────────── RUINAS (ciudad de época después de un terremoto y un incendio) ─────────────
@@ -755,7 +755,7 @@ export function ruinas(o = {}) {
       const cb = new THREE.Group(), pelo = M(0x7a5236, {roughness: .8}); cb.add(mesh(box(.85, 1.05, 2.3), pelo, [0, 1.75, 0])); for (const [x, z] of [[-.3, -.9], [.3, -.9], [-.3, .9], [.3, .9]]) cb.add(mesh(cyl(.13, .1, 1.3, 8), pelo, [x, .65, z])); cb.add(mesh(box(.5, 1.2, .6), pelo, [0, 2.6, -1.25], {r: [.5, 0, 0]})); cb.add(mesh(box(.42, .5, 1.0), pelo, [0, 3.1, -1.85], {r: [.25, 0, 0]})); cb.add(mesh(cyl(.07, .03, 1, 6), osc, [0, 1.9, 1.3], {r: [-.5, 0, 0]})); cb.position.z = -4.1; c.add(cb);
       const cond = gente([{x: 0, z: -1.45, r: Math.PI, c: 0x2c2f3a}], {seed: 2}); cond.g.position.y = 1.75; c.add(cond.g);
       c.traverse(m => { if (m.isMesh) m.castShadow = true; }); sc.add(c); const z0 = o.cz ?? 46, lc = new THREE.PointLight(0xffc08a, 160, 34, 1.4); lc.position.set(7, 6, z0 + 3); sc.add(lc); upds.push(t => { c.position.set(.6, Math.abs(Math.sin(t * 9)) * .03, z0 - t * 1.5); for (const s of [-1, 1]) c.userData['w' + s].rotation.x = -t * 1.6; cb.position.y = Math.abs(Math.sin(t * 6)) * .06; });
-      cam = {de: [10.5, 5.6, z0 + 11.5], a: [8.6, 4.5, z0 + 6], mira: [0, 2.3, z0 - 2], miraA: [0, 2.3, z0 - 6.5], fov: 40}; }
+      cam = {de: [7.3, 5.6, z0 + 11.5], a: [6.3, 4.5, z0 + 6], mira: [0, 2.3, z0 - 2], miraA: [0, 2.3, z0 - 6.5], fov: 40}; }   // la cámara va por la calle: las fachadas empiezan en x = 8 y con x mayor arranca dentro de una casa (cuadros negros)
   return {scene: sc, upd: t => upds.forEach(f => f(t)), cam};
 }
 

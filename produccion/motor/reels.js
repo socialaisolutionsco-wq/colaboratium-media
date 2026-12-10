@@ -562,7 +562,7 @@ export const REELS = {
  116: {part: {tipo: 'papeles', pal: [0x8fc8f0, 0xffffff, 0xbfe0f8]}, tomas: [
   {seg: 0, f: [0, .5], set: 'coloso', o: {obj: 'mitad', texto: 'MEDIO SUELDO · GOBERNADOR DE CUYO · ', amb: 'alba', fondo: 'pueblo', particulas: 'papeles', pal: [0x8fc8f0, 0xffffff, 0xbfe0f8]}, cam: K0('mitad', 1.28), titulo: ['San Martín se bajó', 'el sueldo a la mitad'], td: .15, td2: .6, ty: TY},
   {seg: 0, f: [.5, 1], set: 'coloso', o: {obj: 'mitad', texto: 'MEDIO SUELDO · GOBERNADOR DE CUYO · ', amb: 'alba', fondo: 'pueblo', particulas: 'papeles', pal: [0x8fc8f0, 0xffffff, 0xbfe0f8]}, cam: KG('mitad')},
-  {seg: 1, set: 'plaza', o: {cols: 30, filas: 20, cada: 0, fondo: 'pueblo'}, part: {tipo: 'polvo', color: 0xffe0d0}, cam: {de: [-18, 8.5, 36], a: [-5, 6.5, 25], mira: [0, 3, -8], fov: 46}, tag: 'Mendoza · Cuyo'},
+  {seg: 1, set: 'plaza', o: {cols: 30, filas: 20, cada: 0, fondo: 'pueblo', sky: ['#0a0f24', '#3b3f72', '#e8a07a'], stars: 0, hi: 1.6, si: 2.4, sc: 0xffc0a0, fd: .0042}, part: {tipo: 'polvo', color: 0xffe0d0}, cam: {de: [-20, 21, 48], a: [-4, 13, 34], mira: [0, 3, -10], fov: 44}, tag: 'Mendoza · Cuyo'},
   {seg: 2, set: 'coloso', o: {obj: 'cupon', texto: 'EMPRÉSTITO', sub: 'PROVINCIA DE CUYO', valor: '$', pie: 'DE GUERRA', amb: 'alba', fondo: 'pueblo', particulas: 'papeles', pal: [0x8fc8f0, 0xffffff, 0xbfe0f8]}, cam: K0('cupon', 1.2), sfx: 'papel'},
   {seg: 3, f: [0, .42], set: 'coloso', o: {obj: 'bombo', texto: 'CUYO', amb: 'alba', fondo: 'pueblo', particulas: 'papeles', pal: [0x8fc8f0, 0xffffff, 0xbfe0f8]}, cam: K0('bombo', 1.2)},
   {seg: 3, f: [.42, 1], set: 'pueblo', o: {amb: 'alba', seed: 125, carro: true, gente: 10}, part: {tipo: 'polvo', color: 0xffe0d0}, cam: PS, grande: {t: '$ 1', s: 'Por carreta', d: .9, y: 1240}},

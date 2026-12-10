@@ -80,6 +80,13 @@ El dueño de la cuenta escuchó tres pruebas y eligió: modelo nuevo con énfasi
 - La tarea de carga de las 7:37 hace ese control antes de cargar (y vacía la tabla si hace falta), reintenta una sola vez una carga fallida después de mirar que el reel no esté ya en la cola, controla que los reels de ayer figuren como publicados y manda un WhatsApp solo si algo falló.
 - La tarea de producción de la noche no lee ni escribe tablas.
 
+## Control automático de imagen (obligatorio desde el 10 dic)
+
+- Después de armar cada reel y antes de ponerlo en el calendario: `python3 revisar_imagen.py <n>` (acepta varios números). Mira todos los cuadros del video final. Tiene que decir **BIEN**. **DEFECTO** (cuadros en negro o imagen congelada) no se publica: se corrige la toma y se arma de nuevo. **MIRAR** (un segundo o más muy oscuro) obliga a mirar esos segundos y decidir. Es obligatorio aunque la tarea no lo nombre.
+- No reemplaza la hoja de cuadros: no detecta velos, encuadres malos, objetos cortados ni cosas fuera de época.
+- Por qué existe: el reel 94 tenía 0,7 s completamente en negro en el segundo 12. La cámara del carro arrancaba dentro de una casa (las fachadas de `ruinas` y `pueblo` empiezan en x = 8; la cámara tiene que ir con |x| menor que 7,5). La hoja de 18 cuadros no lo mostró porque cae entre dos cuadros.
+- Dos fallas más de la revisión del 10 dic, para no repetir: (1) `plaza` es de noche por defecto; con la cámara baja queda media pantalla negra. Usar cámara alta o pasarle `sky`, `stars: 0`, `hi`, `si`, `sc` para una plaza al alba o de día (ejemplo en el reel 116). (2) Con un cielo claro (`amb: 'alba'`) los rayos de luz por defecto (.34) ponen un velo lechoso sobre el objeto gigante; `alba` ya trae `rayos: .12, flare: .4`, y en cualquier ambiente claro se puede bajar por toma con `rayos`.
+
 ## Imagen: acabado, partículas y mundos (desde el 9 dic)
 
 - `motor/fx.js`: último paso del render. Rayos de luz y destello de lente hacia el sol o la luna del mundo, aberración cromática, gradación de color, viñeta, grano de película, y en cada corte un golpe de zoom con desenfoque radial. Por toma se ajusta con `rayos`, `flare`, `corte: false`. Cuando entra un título o un número grande la cámara da un golpe corto.

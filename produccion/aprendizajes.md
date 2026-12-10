@@ -2,6 +2,18 @@
 
 Bitácora diaria: qué se midió, qué se concluyó y qué se cambia en la tanda siguiente. Lo más nuevo va arriba. Antes de producir, leer las tres últimas entradas.
 
+## 2026-12-10 (mañana) · revisión de los reels del 10, 11 y 12 de diciembre
+
+**Reel 94 (sale hoy 20:00): defecto corregido.** Tenía 0,7 s completamente en negro en el segundo 12: la cámara de la toma del carro arrancaba dentro de una casa. Pasó la revisión del 9 de diciembre porque cae entre dos cuadros de la hoja. Se corrigió la cámara por defecto del carro en `ruinas` y `pueblo`, se volvió a renderizar esa toma y el video nuevo es `reels/reel94_tabla_y_dos_barriles_v2.mp4` (el calendario ya apunta ahí). En la cola de Instagram se reemplazó la carga de la mañana por la del video corregido.
+
+**Reel 116 (12 dic, 20:00): rehecho.** Dos fallas que la tanda dejó pasar: la toma del ejército (`plaza` de noche con cámara baja) tenía la mitad de arriba negra, y las tomas del objeto gigante con `amb: 'alba'` tenían un velo lechoso por los rayos de luz. Ahora la plaza es al alba con la cámara más alta y `alba` trae rayos más suaves. Datos del guion comprobados en las fuentes: medio sueldo (Mitre), más de 3.000 caballos y 7.000 mulas, lotería y un peso por carreta (Soria, 2017).
+
+**Reels 114 y 115 (12 dic): bien.** Mundo abierto con el objeto en gigante en la primera toma, sin tomas vacías.
+
+**Control nuevo, obligatorio:** `python3 revisar_imagen.py <n>` mira todos los cuadros del video final y avisa de cuadros en negro, imagen congelada o segundos muy oscuros. Los nueve reels del calendario dan BIEN.
+
+**Para la próxima tanda:** correr ese control en cada reel; en `plaza`, cámara alta o cielo claro; con ambientes claros, mirar si el objeto gigante queda lavado.
+
 ## 2026-12-10 (mañana) · por qué no se publicó el 9 de diciembre y cómo quedó resuelto
 
 **Qué pasó.** Las tablas de datos de n8n comparten un tope de 200 MB. La tabla "ElevenLabs - Audios" (voces, música y efectos guardados como texto) lo llenó en la madrugada del 9. Desde ese momento ninguna tabla aceptó filas: la carga de las 7:37 creó el pedido en Instagram pero la cola no pudo guardarlo, y no salió ningún reel. Nadie se enteró hasta la noche, porque la tarea de carga no avisaba.
