@@ -64,6 +64,21 @@ Bitácora diaria: qué se midió, qué se concluyó y qué se cambia en la tanda
 
 **A comprobar mañana:** los tres del 10 (103, 98 y 94) como parciales: primera lectura del formato nuevo. **El 12:** los del 11 (110, 107 y 109). **El 13 y el 14:** los del 12 (114, 115 y 116) contra la tabla de arriba.
 
+**Revisión de los diez reels terminados** (hoja de 18 cuadros, duración, volumen y voz sobre la mezcla final):
+
+| Reel | Duración | Volumen | Voz final | Corregido en la revisión |
+|---|---|---|---|---|
+| 114 Papá Noel | 33,3 s | −15,4 LUFS, pico −1,5 | BIEN 99 % | Las bolsas parecían ollas: se les puso cinta y moño rojos y se volvieron a renderizar las cinco tomas donde aparecen |
+| 115 Einstein | 34,3 s | −15,0, pico −1,5 | BIEN 99 % | La montaña de dólares dejaba media pantalla vacía (cámara de cerca); la medalla de canto se cambió por una toma desde arriba |
+| 116 San Martín | 32,2 s | −14,8, pico −1,5 | BIEN 100 % | La tropa vista de lejos era media pantalla negra (cámara baja); la ronda oscura se cambió por el vale de empréstito gigante |
+| 117 Van Gogh | 31,9 s | −15,2, pico −1,5 | BIEN 94 % | Sin cambios |
+| 118 colectivo | 33,1 s | −14,7, pico −1,5 | BIEN 97 % | Ventanas y faros quemados; ronda oscura reemplazada por el auto visto de costado |
+| 119 Julio César | 35,5 s | −14,8, pico −1,5 | BIEN 99 % | Ronda y plaza oscuras reemplazadas (moneda de cincuenta talentos, tropa con cámara baja) |
+| 120 Quijote | 32,1 s | −14,6, pico −1,5 | BIEN 100 % | Sin cambios |
+| 121 vuelta al mundo | 35,8 s | −15,1, pico −1,5 | BIEN 93 % | Los 18 sobrevivientes quedaban chicos sobre un piso vacío y el cartel «Especias» se quemaba con el sol: se volvieron a renderizar esas dos tomas |
+| 122 Gordo de Navidad | 36,2 s | −15,0, pico −1,5 | BIEN 98 % | Dos tomas pasaban de 5,5 s (se partieron) y la toma de ruinas era una mancha roja (se cambió por la calle de Cádiz). Al volver a renderizar, el motor reusó las tomas viejas porque había cambiado la cantidad de tomas: se borraron y se rehízo entero (anotado en `LEEME.md`) |
+| 123 Blancanieves | 35,6 s | −15,2, pico −1,4 | BIEN 99 % | Carrete chico y oscuro (metal más claro, cámara más cerca); montaña de cerca; sin destello en la toma de costado |
+
 **Problemas del proceso:** la herramienta para pedir el repositorio no estaba en la sesión; el repositorio ya estaba clonado y con permiso de escritura. ElevenLabs acepta tres pedidos de voz a la vez: al mandar siete juntos, cuatro volvieron con error 429 (sin audio); se repitieron de a dos y salieron bien. Regla: no más de dos voces a la vez. La voz del 117 dio REVISAR dos veces (93 %) solo por la ortografía de «Van Gogh» y «Theo»; con la comparación por sonido las dos tomas dan 96 % y se usó la primera (v4), que no tiene ningún otro desvío.
 
 ## 2026-12-09 (madrugada) · pedidos del dueño de la cuenta: voz, música, partículas, efectos y mundos
