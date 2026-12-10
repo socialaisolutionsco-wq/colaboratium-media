@@ -2,6 +2,22 @@
 
 Bitácora diaria: qué se midió, qué se concluyó y qué se cambia en la tanda siguiente. Lo más nuevo va arriba. Antes de producir, leer las tres últimas entradas.
 
+## 2026-12-10 (mañana) · por qué no se publicó el 9 de diciembre y cómo quedó resuelto
+
+**Qué pasó.** Las tablas de datos de n8n comparten un tope de 200 MB. La tabla "ElevenLabs - Audios" (voces, música y efectos guardados como texto) lo llenó en la madrugada del 9. Desde ese momento ninguna tabla aceptó filas: la carga de las 7:37 creó el pedido en Instagram pero la cola no pudo guardarlo, y no salió ningún reel. Nadie se enteró hasta la noche, porque la tarea de carga no avisaba.
+
+**Error propio.** Cuando apareció el aviso de tabla llena se dio por hecho que solo afectaba a los audios. El tope es de toda la instancia. Además, borrar las filas viejas (156 de 197) no liberó espacio: n8n siguió midiendo 201 MB hasta que la tabla quedó completamente vacía.
+
+**Qué se cambió (9 dic a la noche, con el visto bueno del dueño de la cuenta):**
+- Se vació la tabla de audios entera. n8n volvió a aceptar filas al minuto.
+- Flujo nuevo en n8n, "ElevenLabs · Vaciar audios (automático)": cada 3 horas borra las filas de más de 3 horas. Probado a mano antes de publicarlo (deja lo reciente, borra lo viejo).
+- La tarea de carga de las 7:37 ahora comprueba el espacio antes de cargar, vacía la tabla si hace falta, reintenta una vez una carga fallida sin duplicar, controla que los reels del día anterior figuren como publicados y manda un WhatsApp solo si algo falló.
+- Calendario corrido un día: 103, 98 y 94 al 10; 110, 107 y 109 al 11.
+
+**Comprobado el 10 a las 8:05.** El reel 103 se cargó la noche anterior como prueba real y quedó en la cola. La tarea de las 7:37 cargó los otros dos (98 y 94) sin tocar el 103: tres filas en estado "procesando". La limpieza automática corrió sola: las once voces que generó la tanda de la noche ya no están en la tabla.
+
+**Para mirar mañana.** Que los tres reels del 10 figuren como publicados (lo controla la tarea de carga del 11) y que la tabla de audios siga vaciándose.
+
 ## 2026-12-10 · análisis reel por reel (7, 8 y 9 de diciembre) y tanda 114–123
 
 **Lectura** (archivo `metricas/2026-12-10.json`, tomada el 9 de diciembre a las 23:45, hora de Argentina). Mediana de los últimos 20 reels: 233 vistas, 11,0 s vistos, 27 % de retención. Mejores históricos: 12 (8.729 vistas), 13 (6.268), 50 (5.958 con 23 s vistos), las cuasimonedas de 2001 (4.986), 14 (4.021).
